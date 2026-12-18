@@ -224,6 +224,56 @@ def _load_manifest_opd(manifest_path: Path) -> dict[str, Any] | None:
     }
 
 
+def _load_lora_rank_ablation(ckpt_dir: Path) -> dict[str, Any]:
+    import re
+    ranks = [4, 8, 16, 32, 64]
+    ab_path = ROOT / "outputs" / "ablations" / "lora_rank_ablation.json"
+    if ab_path.exists():
+        try:
+            raw = json.loads(ab_path.read_text(encoding="utf-8"))
+            return {"ranks": raw.get("ranks", ranks), "results": raw.get("results", []), "done": True}
+        except Exception:
+            pass
+
+    by_rank: dict[int, dict[str, Any]] = {}
+    # Seed r=32 from sft_v1_manifest if present (identical 2-epoch val NLL)
+    sft_m = ckpt_dir / "sft_v1_manifest.json"
+    if sft_m.exists():
+        try:
+            sm = json.loads(sft_m.read_text(encoding="utf-8"))
+            c1 = next((c for c in sm.get("checkpoints", []) if c.get("epoch") == 1), None)
+            c2 = next((c for c in sm.get("checkpoints", []) if c.get("epoch") == 2), None)
+            if c1 and c2:
+                by_rank[32] = {
+                    "rank": 32,
+                    "val_nll_ep0": sm.get("val_nll_epoch0", 1.5749),
+                    "val_nll_ep1": c1["val_nll"],
+                    "val_nll_ep2": c2["val_nll"],
+                    "train_nll_ep2": c2.get("train_nll"),
+                    "source": "sft_v1",
+                }
+        except Exception:
+            pass
+
+    log_path = Path("/Users/conceptguest/.gemini/antigravity/brain/5e5efdfe-5276-4fb7-ba13-6523089b5280/.system_generated/tasks/task-284.log")
+    if log_path.exists():
+        txt = log_path.read_text(encoding="utf-8", errors="ignore")
+        for m in re.finditer(r"\[r=\s*(\d+)\]\s+ep0\s+val_nll=([0-9.]+)", txt):
+            r = int(m.group(1))
+            by_rank.setdefault(r, {"rank": r})["val_nll_ep0"] = float(m.group(2))
+        for m in re.finditer(r"\[r=\s*(\d+)\]\s+ep(\d+)\s+train_nll=([0-9.]+)\s+\|\s+val_nll=([0-9.]+)\s+\|\s+([0-9.]+)s", txt):
+            r, ep = int(m.group(1)), int(m.group(2))
+            rec = by_rank.setdefault(r, {"rank": r, "val_nll_ep0": 1.5749})
+            rec[f"train_nll_ep{ep}"] = float(m.group(3))
+            rec[f"val_nll_ep{ep}"] = float(m.group(4))
+            rec["elapsed_s"] = float(m.group(5))
+            rec["source"] = "ablation"
+
+    results = [by_rank[r] for r in sorted(by_rank)]
+    done_ranks = sum(1 for r in results if "val_nll_ep2" in r)
+    return {"ranks": ranks, "results": results, "done": done_ranks >= len(ranks)}
+
+
 @app.get("/api/training-metrics")
 async def get_training_metrics():
     data: dict[str, Any] = {}
@@ -241,12 +291,30 @@ async def get_training_metrics():
             data["opd_total"] = v1["total"]
             data["opd_ckpts"] = v1["ckpts"]
 
-    # Always enrich with live Hybrid OPD v2 manifest (and future updates)
+    # Always enrich with live Hybrid OPD v2 & Cross-Model OPD v3 manifests
     v2 = _load_manifest_opd(ckpt_dir / "opd_hybrid_v2_manifest.json")
     if v2:
         data["opd_v2_steps"] = v2["steps"]
         data["opd_v2_total"] = v2["total"]
         data["opd_v2_ckpts"] = v2["ckpts"]
+
+    v3 = _load_manifest_opd(ckpt_dir / "opd_comm_v3_manifest.json")
+    if v3:
+        data["opd_v3_steps"] = v3["steps"]
+        data["opd_v3_total"] = v3["total"]
+        data["opd_v3_ckpts"] = v3["ckpts"]
+
+    base_sft_path = ckpt_dir / "base_sft_v1_manifest.json"
+    if base_sft_path.exists():
+        try:
+            bm = json.loads(base_sft_path.read_text(encoding="utf-8"))
+            data["base_sft_train"] = bm.get("train_curve", [])
+            data["base_sft_val"] = bm.get("val_curve", [])
+        except Exception:
+            pass
+
+    # Live LoRA Rank Ablation (reads final JSON or parses live sweep log)
+    data["lora_ablation"] = _load_lora_rank_ablation(ckpt_dir)
 
     if not data:
         return JSONResponse(
@@ -265,6 +333,10 @@ BENCHMARK_DESCRIPTIONS: list[dict[str, Any]] = [
         "role": "Primary Target",
         "judge": "gpt-5.4 (AB/BA LC)",
         "description": "Evaluates our core task—turning messy, fact-dense engineering briefs into publication-grade technical blog posts—via blind, position-swapped, length-controlled pairwise win rate and anti-slop metrics.",
+        "example": {
+            "meta": "thinkingmachines-lora · empirical_study · ~1,700 words",
+            "prompt": "Core angle: In a 'low-regret regime' (LoRA on all layers, especially MLP/MoE, and not capacity-limited), LoRA matches FullFT in sample efficiency and final performance, and in RL even at rank 1.\nRaw notes: PEFT/LoRA W' = W + gamma*BA; operational wins (multi-tenant serving via Punica/vLLM/SGLang); caveats on large batch sizes and hyperparameter quirks.",
+        },
     },
     {
         "key": "writingbench",
@@ -273,6 +345,10 @@ BENCHMARK_DESCRIPTIONS: list[dict[str, Any]] = [
         "role": "OOD Writing",
         "judge": "gpt-4.1 (5-item rubric)",
         "description": "Measures out-of-distribution academic and engineering writing quality across 100 English prompts scored on 5 query-specific rubric criteria (1–10 scale) covering style, format, and technical substance.",
+        "example": {
+            "meta": "wb_26 · Academic & Engineering / Conclusion · 5 rubric criteria",
+            "prompt": "Summarize the main experiences and lessons of artificial intelligence transitioning from the laboratory to industrial implementation in the past five years. Analyze from both the perspectives of technical researchers and engineering practitioners, comparing the differences and contradictions between academic research and production deployment.",
+        },
     },
     {
         "key": "arena_hard",
@@ -281,6 +357,10 @@ BENCHMARK_DESCRIPTIONS: list[dict[str, Any]] = [
         "role": "Capability Guardrail",
         "judge": "gpt-4.1 (AB/BA LC)",
         "description": "Tests general technical reasoning and complex instruction-following on 100 hard real-world prompts using length-controlled pairwise win rate against base Inkling-2-Mini to catch capability regressions.",
+        "example": {
+            "meta": "ah_64b7ce92 · Complex Coding & Systems",
+            "prompt": "Make an extremely complex Roblox Luau timer that's accurate and uses complex functions, runs on a loop with coroutines and coroutine.yield, and is implemented as a ModuleScript using metatables.",
+        },
     },
     {
         "key": "longbench_write",
@@ -289,20 +369,41 @@ BENCHMARK_DESCRIPTIONS: list[dict[str, Any]] = [
         "role": "Length & Quality",
         "judge": "gpt-4.1 (S_l & S_q)",
         "description": "Probes long-form generation from 100 to 12,000 target words, separating programmatic length adherence (S_l) from 6-dimension prose quality (S_q) to detect length collapse or filler padding.",
+        "example": {
+            "meta": "lbw_65 · Target length: 2,000+ words",
+            "prompt": "As a Java expert blogger, please write a Stack Exchange blog post about implementing hot-pluggable AOP in Spring Boot. The post should be no less than 2000 words and provide specific examples.",
+        },
+    },
+    {
+        "key": "repo_to_blog",
+        "name": "GitHub Repo → Technical Blog",
+        "sample_size": "n = 2 repos",
+        "role": "Real-Repo Stress",
+        "judge": "gpt-5.4 (rubric + AB/BA)",
+        "description": "End-to-end stress test turning two real research repositories (turtler12/kv_personal and turtler12/modded-nanogpt) into grounded engineering blog posts scored on factual accuracy, zero hallucinated numbers, and editorial voice.",
+        "example": {
+            "meta": "turtler12/kv_personal & turtler12/modded-nanogpt",
+            "prompt": "kv_personal: Synthesize cross-model KV-cache transfer wins (Ultravox 8B→1B, 70B→8B, Qwen3-8B→32B 2.089× TTFT) alongside honest k=4 FP32 collapse & V-splice diagnostics.\nmodded-nanogpt: Explain exact SVD spectral maps (affine, y-clip, overshoot) and Chebyshev x-clips inside Muon without fabricating unlogged loss curves.",
+        },
     },
 ]
 
 MODEL_META: dict[str, dict[str, Any]] = {
     "base_inkling_2_mini": {"label": "Base Inkling-2-Mini", "tag": "Anchor", "effort": "0.25", "order": 1},
-    "prompted_inkling_2_mini": {"label": "Prompted Inkling-2-Mini", "tag": "Prompt Eng", "effort": "0.25", "order": 2},
-    "frontier_claude_sonnet_5_5": {"label": "Claude Sonnet 5.5", "tag": "Frontier", "effort": "—", "order": 3},
-    "sft_v1_ep1_e25": {"label": "SFT v1 (ep1)", "tag": "Post-Train", "effort": "0.25", "order": 4},
-    "sft_v1_ep3": {"label": "SFT v1 (ep3)", "tag": "Post-Train", "effort": "0.0", "order": 5},
-    "sft_v1": {"label": "SFT v1 (ep3)", "tag": "Post-Train", "effort": "0.0", "order": 5},
-    "opd_v1": {"label": "OPD v1 (vanilla)", "tag": "Post-Train", "effort": "0.25", "order": 6},
-    "opd_v1_prompted": {"label": "OPD v1 (prompted)", "tag": "Post-Train", "effort": "0.25", "order": 7},
-    "opd_hybrid_v2": {"label": "Hybrid OPD v2 (vanilla)", "tag": "Post-Train", "effort": "0.25", "order": 8},
-    "opd_hybrid_v2_prompted": {"label": "Hybrid OPD v2 (prompted)", "tag": "Best", "effort": "0.25", "order": 9},
+    "prompted_inkling_2_mini": {"label": "System Prompt v1", "tag": "Prompt Eng", "effort": "0.25", "order": 2},
+    "prompted_v2_inkling_2_mini": {"label": "System Prompt v2 (Craft)", "tag": "Prompt Eng", "effort": "0.25", "order": 3},
+    "base_sft_v1": {"label": "Base SFT v1", "tag": "Post-Train", "effort": "—", "order": 4},
+    "base_dpo_v1": {"label": "Base SFT+DPO", "tag": "Post-Train", "effort": "—", "order": 5},
+    "sft_v1": {"label": "SFT v1 (e=0.0)", "tag": "Post-Train", "effort": "0.0", "order": 6},
+    "sft_v1_ep3": {"label": "SFT v1 (ep3)", "tag": "Post-Train", "effort": "0.0", "order": 7},
+    "sft_v1_ep1_e25": {"label": "SFT v1 (ep1)", "tag": "Post-Train", "effort": "0.25", "order": 8},
+    "opd_v1": {"label": "OPD v1 (vanilla)", "tag": "Post-Train", "effort": "0.25", "order": 9},
+    "opd_v1_prompted": {"label": "OPD v1 (+Prompt v1)", "tag": "Post-Train", "effort": "0.25", "order": 10},
+    "opd_hybrid_v2": {"label": "Hybrid OPD v2 (vanilla)", "tag": "Post-Train", "effort": "0.25", "order": 11},
+    "opd_hybrid_v2_prompted": {"label": "Hybrid OPD v2 (+Prompt v1)", "tag": "Post-Train", "effort": "0.25", "order": 12},
+    "opd_comm_v3": {"label": "Cross-Model OPD v3", "tag": "Best", "effort": "0.25", "order": 13},
+    "opd_comm_v3_comm": {"label": "Cross-Model OPD v3 (+v2)", "tag": "Best", "effort": "0.25", "order": 14},
+    "frontier_claude_sonnet_5_5": {"label": "Claude Sonnet 5.5", "tag": "Frontier", "effort": "—", "order": 15},
 }
 
 
@@ -315,12 +416,40 @@ def _read_json_safe(path: Path) -> dict[str, Any] | None:
         return None
 
 
+def _se_of_values(vals: list[float]) -> float | None:
+    clean = [float(v) for v in vals if isinstance(v, (int, float))]
+    n = len(clean)
+    if n < 2:
+        return None
+    mean = sum(clean) / n
+    var = sum((x - mean) ** 2 for x in clean) / (n - 1)
+    return round((var ** 0.5) / (n ** 0.5), 4)
+
+
+def _se_of_pairwise(pw: dict[str, Any] | None) -> float | None:
+    if not pw:
+        return None
+    details = pw.get("details")
+    if isinstance(details, list) and len(details) >= 2:
+        ys = [
+            1.0 if d.get("outcome") == "WIN" else (0.5 if d.get("outcome") == "TIE" else 0.0)
+            for d in details
+        ]
+        return _se_of_values(ys)
+    n = pw.get("n")
+    p = pw.get("length_controlled_win_rate") or pw.get("raw_win_rate")
+    if isinstance(n, int) and n >= 2 and isinstance(p, (int, float)):
+        return round(((max(0.0, p * (1.0 - p))) / n) ** 0.5, 4)
+    return None
+
+
 def _collect_benchmark_results() -> dict[str, Any]:
     test_dir = ROOT / "outputs" / "evals" / "test"
     ext_dir = ROOT / "outputs" / "evals" / "external"
     wb_dir = ext_dir / "writingbench"
     ah_dir = ext_dir / "arena_hard"
     lbw_dir = ext_dir / "longbench_write"
+    repo_dir = ext_dir / "repo_to_blog"
 
     discovered: set[str] = set()
     for folder, suffix in [
@@ -328,6 +457,7 @@ def _collect_benchmark_results() -> dict[str, Any]:
         (wb_dir, "_eval.json"),
         (lbw_dir, "_eval.json"),
         (ah_dir, "_det.json"),
+        (repo_dir, "_eval.json"),
     ]:
         if folder.exists():
             for p in folder.glob(f"*{suffix}"):
@@ -352,21 +482,29 @@ def _collect_benchmark_results() -> dict[str, Any]:
         blog_pw_prompted = _read_json_safe(test_dir / f"pairwise_{name}_vs_prompted_inkling_2_mini.json")
         if name == "base_inkling_2_mini":
             lc_vs_base = 0.500
+            se_vs_base = None
             pw_inv = _read_json_safe(test_dir / "pairwise_prompted_inkling_2_mini_vs_base_inkling_2_mini.json")
             lc_vs_prompted = round(1.0 - pw_inv["length_controlled_win_rate"], 3) if pw_inv and pw_inv.get("length_controlled_win_rate") is not None else None
+            se_vs_prompted = _se_of_pairwise(pw_inv)
         elif name == "prompted_inkling_2_mini":
             lc_vs_base = blog_pw_base.get("length_controlled_win_rate") if blog_pw_base else None
+            se_vs_base = _se_of_pairwise(blog_pw_base)
             lc_vs_prompted = 0.500
+            se_vs_prompted = None
         else:
             lc_vs_base = blog_pw_base.get("length_controlled_win_rate") if blog_pw_base else None
+            se_vs_base = _se_of_pairwise(blog_pw_base)
             lc_vs_prompted = blog_pw_prompted.get("length_controlled_win_rate") if blog_pw_prompted else None
+            se_vs_prompted = _se_of_pairwise(blog_pw_prompted)
 
         blog_block = None
         if blog_eval:
             s = blog_eval.get("summary", {})
             blog_block = {
                 "lc_wr_vs_base": lc_vs_base,
+                "se_vs_base": se_vs_base,
                 "lc_wr_vs_prompted": lc_vs_prompted,
+                "se_vs_prompted": se_vs_prompted,
                 "slop_per_1k": s.get("avg_slop_per_1k"),
                 "avg_words": s.get("avg_words"),
             }
@@ -376,8 +514,14 @@ def _collect_benchmark_results() -> dict[str, Any]:
         wb_block = None
         if wb_eval:
             s = wb_eval.get("summary", {})
+            wb_vals = [
+                r["wb_score_10pt"] / 10.0
+                for r in wb_eval.get("per_item", [])
+                if isinstance(r.get("wb_score_10pt"), (int, float))
+            ]
             wb_block = {
                 "score_10pt": s.get("wb_score_10pt"),
+                "se": _se_of_values(wb_vals),
                 "slop_per_1k": s.get("avg_slop_per_1k"),
                 "bold_bullets": s.get("avg_bold_colon_bullets"),
                 "avg_words": s.get("avg_words"),
@@ -391,6 +535,7 @@ def _collect_benchmark_results() -> dict[str, Any]:
             ah_block = {
                 "raw_wr": 0.500,
                 "lc_wr": 0.500,
+                "se": None,
                 "avg_words": ah_det.get("avg_words"),
                 "anchor": True,
             }
@@ -398,6 +543,7 @@ def _collect_benchmark_results() -> dict[str, Any]:
             ah_block = {
                 "raw_wr": ah_pw.get("raw_win_rate"),
                 "lc_wr": ah_pw.get("length_controlled_win_rate"),
+                "se": _se_of_pairwise(ah_pw),
                 "wins": ah_pw.get("wins"),
                 "losses": ah_pw.get("losses"),
                 "ties": ah_pw.get("ties"),
@@ -409,11 +555,37 @@ def _collect_benchmark_results() -> dict[str, Any]:
         lbw_block = None
         if lbw_eval:
             s = lbw_eval.get("summary", {})
+            lbw_vals = [
+                0.5 * (r["length_score_Sl"] + r["quality_score_Sq"]) / 100.0
+                for r in lbw_eval.get("per_item", [])
+                if isinstance(r.get("length_score_Sl"), (int, float)) and isinstance(r.get("quality_score_Sq"), (int, float))
+            ]
             lbw_block = {
                 "overall": s.get("overall_score"),
+                "se": _se_of_values(lbw_vals),
                 "length_Sl": s.get("length_score_Sl"),
                 "quality_Sq": s.get("quality_score_Sq"),
                 "slop_per_1k": s.get("avg_slop_per_1k"),
+            }
+
+        # 5. GitHub Repo -> Blog
+        repo_eval = _read_json_safe(repo_dir / f"{name}_eval.json")
+        repo_pw = _read_json_safe(repo_dir / f"pairwise_{name}_vs_base_inkling_2_mini.json")
+        repo_block = None
+        if repo_eval:
+            s = repo_eval.get("summary", {})
+            repo_vals = [
+                r["rubric"]["editorial_score"] / 5.0
+                for r in repo_eval.get("per_item", [])
+                if isinstance(r.get("rubric", {}).get("editorial_score"), (int, float))
+            ]
+            repo_block = {
+                "editorial_5pt": s.get("editorial_score_5pt"),
+                "se": _se_of_values(repo_vals),
+                "rubric_pass": s.get("rubric_pass_rate"),
+                "slop_per_1k": s.get("avg_slop_per_1k"),
+                "novel_metrics": s.get("avg_novel_metrics"),
+                "raw_wr_vs_base": 0.500 if name == "base_inkling_2_mini" else (repo_pw.get("raw_win_rate") if repo_pw else None),
             }
 
         rows.append(
@@ -426,6 +598,7 @@ def _collect_benchmark_results() -> dict[str, Any]:
                 "writingbench": wb_block,
                 "arena_hard": ah_block,
                 "longbench_write": lbw_block,
+                "repo_to_blog": repo_block,
             }
         )
 

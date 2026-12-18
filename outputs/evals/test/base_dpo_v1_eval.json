@@ -1,0 +1,1193 @@
+{
+  "summary": {
+    "n": 15,
+    "avg_words": 1277.6,
+    "avg_length_ratio": 1.007,
+    "in_length_band_rate": 0.533,
+    "avg_slop_per_1k": 0.777,
+    "avg_bold_colon_bullets": 0.533,
+    "avg_burstiness": 0.568,
+    "avg_distinct_3": 0.844,
+    "avg_metric_recall": 0.742,
+    "avg_novel_metrics": 0.0,
+    "python_valid_rate": null,
+    "corpus_distinct_3": 0.797,
+    "repeated_opening_trigrams": 2,
+    "rubric_pass_rate": 0.589,
+    "editorial_score_5pt": 2.947,
+    "dim_voice_authenticity": 2.6,
+    "dim_technical_depth": 3.133,
+    "dim_narrative_flow": 2.867,
+    "dim_brief_faithfulness": 3.533,
+    "dim_publishability": 2.6
+  },
+  "per_item": [
+    {
+      "id": "hazyresearch-2026-11-25-platos-key",
+      "source": "Hazy Research",
+      "deterministic": {
+        "slop_phrase_hits": 0,
+        "slop_breakdown": {},
+        "bold_colon_bullets": 0,
+        "total_bullets": 3,
+        "em_dashes_per_1k": 0.0,
+        "has_generic_conclusion": true,
+        "slop_per_1k": 0.59,
+        "word_count": 1686,
+        "prose_word_count": 1686,
+        "num_headings": 12,
+        "num_paragraphs": 51,
+        "mean_sentence_len": 15.3,
+        "sentence_len_burstiness": 0.654,
+        "distinct_2": 0.738,
+        "distinct_3": 0.887,
+        "code_blocks": 0,
+        "python_blocks": 0,
+        "python_valid_rate": null,
+        "json_blocks": 0,
+        "json_valid_rate": null,
+        "brief_metric_count": 3,
+        "brief_metric_recall": 1.0,
+        "brief_term_count": 0,
+        "brief_term_recall": null,
+        "novel_metric_count": 0,
+        "target_word_count": 1900,
+        "length_ratio": 0.887,
+        "in_length_band": true
+      },
+      "rubric": {
+        "rubric_pass_rate": 1.0,
+        "editorial_score": 3.4,
+        "dimensions": {
+          "voice_authenticity": 3,
+          "technical_depth": 4,
+          "narrative_flow": 3,
+          "brief_faithfulness": 4,
+          "publishability": 3
+        },
+        "rubric_details": [
+          {
+            "id": "c1",
+            "pass": 1,
+            "reason": "States the Procrustes map precisely with thin SVD, Frobenius-norm scale, and z_B = mu_B + sR(z_A - mu_A); includes the key setup numbers (<5,000 facts, 12 models/8 families/1.5B-27B, 20 pairs, 8,800 facts, 16 relations)."
+          },
+          {
+            "id": "c2",
+            "pass": 1,
+            "reason": "Reports the required headline figures correctly: 41% transfer (34-46), 55% self-swap, 73% retention, chaining 99% with 47 chains/40 >=95%/none <92%, PCA 256->74% and 16->4%, dark memories 56% (1,463/2,600) with 267 recovered (18%) and controls <=1.1%."
+          },
+          {
+            "id": "c3",
+            "pass": 1,
+            "reason": "Explains the key-value lookup framing, says early/mid layers build a key at the last subject token and later layers retrieve from weights, explicitly says the key is swapped not the value, and explains why self-swap is below 100%."
+          },
+          {
+            "id": "c4",
+            "pass": 1,
+            "reason": "Contrasts geometry with function using the mKNN result (4.5%, ~1/10 of transfer-based selection) and depth mismatch (first 5% vs 22-38%), and interprets the scale ablations by noting recipient-scale preservation matters and least-squares scale underestimates it."
+          },
+          {
+            "id": "c5",
+            "pass": 1,
+            "reason": "Candid about scope: factual recall only on base models; unknown for multi-hop, post-trained, larger models, and other modalities; presents shared-space as untested future work; notes transfer is below self-swap; and dark memory is operationally defined with only 18% recovered."
+          },
+          {
+            "id": "c6",
+            "pass": 1,
+            "reason": "Opening gets to the specific interchangeability question immediately, includes a concrete Germany/France/Paris walkthrough, has a clear findings-and-evidence structure, and mostly avoids hype or generic AI throat-clearing."
+          }
+        ]
+      }
+    },
+    {
+      "id": "thinkingmachines-lora",
+      "source": "Thinking Machines Lab",
+      "deterministic": {
+        "slop_phrase_hits": 0,
+        "slop_breakdown": {},
+        "bold_colon_bullets": 0,
+        "total_bullets": 5,
+        "em_dashes_per_1k": 0.0,
+        "has_generic_conclusion": false,
+        "slop_per_1k": 0.0,
+        "word_count": 1501,
+        "prose_word_count": 1501,
+        "num_headings": 11,
+        "num_paragraphs": 35,
+        "mean_sentence_len": 31.1,
+        "sentence_len_burstiness": 0.819,
+        "distinct_2": 0.536,
+        "distinct_3": 0.679,
+        "code_blocks": 0,
+        "python_blocks": 0,
+        "python_valid_rate": null,
+        "json_blocks": 0,
+        "json_valid_rate": null,
+        "brief_metric_count": 17,
+        "brief_metric_recall": 0.765,
+        "brief_term_count": 0,
+        "brief_term_recall": null,
+        "novel_metric_count": 0,
+        "target_word_count": 5900,
+        "length_ratio": 0.254,
+        "in_length_band": false
+      },
+      "rubric": {
+        "rubric_pass_rate": 0.5,
+        "editorial_score": 2.0,
+        "dimensions": {
+          "voice_authenticity": 2,
+          "technical_depth": 2,
+          "narrative_flow": 2,
+          "brief_faithfulness": 2,
+          "publishability": 2
+        },
+        "rubric_details": [
+          {
+            "id": "c1",
+            "pass": 0,
+            "reason": "The visible draft does not include the RL information-budget arithmetic or the specific figures (~320k bits, ~3M params, ~5.3M episodes), nor the O(1) vs O(tokens) comparison."
+          },
+          {
+            "id": "c2",
+            "pass": 1,
+            "reason": "It includes the Llama-3.1-8B parameter counts, states attn r256 loses to mlp r128 at similar parameter count, and mentions the MoE per-expert rank/8 setup preserving the parameter ratio."
+          },
+          {
+            "id": "c3",
+            "pass": 0,
+            "reason": "The draft gives almost no mechanism. It mentions a suspicion about BA parametrization, but does not explain the 1/r rank-independence, Adam invariance, short-vs-long LR shift, or the eNTK all-layers argument."
+          },
+          {
+            "id": "c4",
+            "pass": 1,
+            "reason": "It clearly states the large-batch degradation and rank-independence of that gap, notes low/mid ranks run out of capacity, and hedges the batch-size explanation as a suspicion. That satisfies at least three limitation/failure-mode elements when combined with capacity limitation."
+          },
+          {
+            "id": "c5",
+            "pass": 1,
+            "reason": "The opening gets to the LoRA vs FullFT question quickly and avoids generic AI-landscape boilerplate, even if it is somewhat dry."
+          },
+          {
+            "id": "c6",
+            "pass": 0,
+            "reason": "The section structure is sensible, but the prose is highly templated and repetitive ('Figure X shows...'). It lacks the researcher voice and specific surprises/mechanistic asides from the brief, and reads more like a generated report than a publishable research post."
+          }
+        ]
+      }
+    },
+    {
+      "id": "thinkingmachines-the-future-worth-building-is-human",
+      "source": "Thinking Machines Lab",
+      "deterministic": {
+        "slop_phrase_hits": 0,
+        "slop_breakdown": {},
+        "bold_colon_bullets": 0,
+        "total_bullets": 0,
+        "em_dashes_per_1k": 3.72,
+        "has_generic_conclusion": false,
+        "slop_per_1k": 0.0,
+        "word_count": 1074,
+        "prose_word_count": 1074,
+        "num_headings": 5,
+        "num_paragraphs": 58,
+        "mean_sentence_len": 14.0,
+        "sentence_len_burstiness": 0.598,
+        "distinct_2": 0.892,
+        "distinct_3": 0.973,
+        "code_blocks": 0,
+        "python_blocks": 0,
+        "python_valid_rate": null,
+        "json_blocks": 0,
+        "json_valid_rate": null,
+        "brief_metric_count": 0,
+        "brief_metric_recall": null,
+        "brief_term_count": 0,
+        "brief_term_recall": null,
+        "novel_metric_count": 0,
+        "target_word_count": 2100,
+        "length_ratio": 0.511,
+        "in_length_band": false
+      },
+      "rubric": {
+        "rubric_pass_rate": 0.5,
+        "editorial_score": 2.8,
+        "dimensions": {
+          "voice_authenticity": 3,
+          "technical_depth": 3,
+          "narrative_flow": 3,
+          "brief_faithfulness": 3,
+          "publishability": 2
+        },
+        "rubric_details": [
+          {
+            "id": "c1",
+            "pass": 0,
+            "reason": "Names chess and math, but the shared-traits explanation is muddled and incomplete: it does not clearly state both traits as shared across both domains, and the math case omits the 'no hidden knowledge' condition."
+          },
+          {
+            "id": "c2",
+            "pass": 0,
+            "reason": "It names METR and says it measures autonomous capability rather than joint outcomes, but it drops the brief-specific detail that this is about software tasks and does not clearly say each organization must judge human+AI outcomes in its own context beyond a generic sentence."
+          },
+          {
+            "id": "c3",
+            "pass": 1,
+            "reason": "It explicitly invokes Hayek's mechanism—central planning fails because knowledge is tacit, local, fleeting, and private—and ties that to centralized AI, with concrete tacit-knowledge examples and the Toyota/Kawai example."
+          },
+          {
+            "id": "c4",
+            "pass": 1,
+            "reason": "It includes both mechanisms: the flagship-trains-next-flagship loop via prior models supplying data/reward signal and inherited character, and the claim that values must be in the weights because prompting only changes surface behavior while prompt-malleable centralized models face repeated attacks."
+          },
+          {
+            "id": "c5",
+            "pass": 0,
+            "reason": "It gestures at dual use with the von Neumann quote and says safety is ongoing judgment, but it does not clearly concede that some domains like chess and math do not need human participation, nor does it state that machines should act alone when they can do something reliably."
+          },
+          {
+            "id": "c6",
+            "pass": 1,
+            "reason": "The opening states the mission immediately without boilerplate, the body is organized into distinct argumentative sections, and the tone is direct first-person-plural lab voice without obvious hype."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sophielwang-sensory",
+      "source": "Sophie L. Wang",
+      "deterministic": {
+        "slop_phrase_hits": 1,
+        "slop_breakdown": {
+          "crucially_importantly": 1
+        },
+        "bold_colon_bullets": 0,
+        "total_bullets": 0,
+        "em_dashes_per_1k": 1.26,
+        "has_generic_conclusion": false,
+        "slop_per_1k": 0.63,
+        "word_count": 1593,
+        "prose_word_count": 1593,
+        "num_headings": 4,
+        "num_paragraphs": 25,
+        "mean_sentence_len": 15.1,
+        "sentence_len_burstiness": 0.715,
+        "distinct_2": 0.477,
+        "distinct_3": 0.578,
+        "code_blocks": 0,
+        "python_blocks": 0,
+        "python_valid_rate": null,
+        "json_blocks": 0,
+        "json_valid_rate": null,
+        "brief_metric_count": 0,
+        "brief_metric_recall": null,
+        "brief_term_count": 0,
+        "brief_term_recall": null,
+        "novel_metric_count": 0,
+        "target_word_count": 700,
+        "length_ratio": 2.276,
+        "in_length_band": false
+      },
+      "rubric": {
+        "rubric_pass_rate": 0.833,
+        "editorial_score": 2.6,
+        "dimensions": {
+          "voice_authenticity": 2,
+          "technical_depth": 3,
+          "narrative_flow": 2,
+          "brief_faithfulness": 4,
+          "publishability": 2
+        },
+        "rubric_details": [
+          {
+            "id": "c1",
+            "pass": 1,
+            "reason": "Defines representation via kernels, names mutual-kNN, and includes WIT, AudioCaps, the sensory prompt template, and a no-cue baseline."
+          },
+          {
+            "id": "c2",
+            "pass": 1,
+            "reason": "Explains generative representations as one forward pass per output token with activations averaged across time, contrasts with single-pass embeddings, and attributes the gain to generation."
+          },
+          {
+            "id": "c3",
+            "pass": 1,
+            "reason": "States SEE/HEAR increase alignment to matching modality relative to baseline, notes no real visual/audio input, and says single-pass alignment decreases; it does not invent model names or numeric values."
+          },
+          {
+            "id": "c4",
+            "pass": 1,
+            "reason": "Distinguishes the claim from tikz-unicorn-style output mimicry, says prompt-following output is expected while the finding is about internal representations, and includes qualifiers such as hand-highlighted words, bootstrap SE, and the effect being limited to generative representations."
+          },
+          {
+            "id": "c5",
+            "pass": 0,
+            "reason": "The opening is generic and indirect rather than leading with the core tension/finding, and the pacing is clunky; the qualitative section is bloated by an obviously repetitive sample that disrupts the intended progression."
+          },
+          {
+            "id": "c6",
+            "pass": 1,
+            "reason": "Positions the work against the Platonic Representation Hypothesis as passive convergence versus inference-time steerability, and uses the baseball caption as a concrete example."
+          }
+        ]
+      }
+    },
+    {
+      "id": "anthropic_persona-vectors",
+      "source": "anthropic_interpretability",
+      "deterministic": {
+        "slop_phrase_hits": 1,
+        "slop_breakdown": {
+          "crucially_importantly": 1
+        },
+        "bold_colon_bullets": 0,
+        "total_bullets": 3,
+        "em_dashes_per_1k": 0.0,
+        "has_generic_conclusion": true,
+        "slop_per_1k": 1.2,
+        "word_count": 1665,
+        "prose_word_count": 1665,
+        "num_headings": 7,
+        "num_paragraphs": 23,
+        "mean_sentence_len": 21.4,
+        "sentence_len_burstiness": 0.432,
+        "distinct_2": 0.673,
+        "distinct_3": 0.84,
+        "code_blocks": 0,
+        "python_blocks": 0,
+        "python_valid_rate": null,
+        "json_blocks": 0,
+        "json_valid_rate": null,
+        "brief_metric_count": 3,
+        "brief_metric_recall": 1.0,
+        "brief_term_count": 0,
+        "brief_term_recall": null,
+        "novel_metric_count": 0,
+        "target_word_count": 1700,
+        "length_ratio": 0.979,
+        "in_length_band": true
+      },
+      "rubric": {
+        "rubric_pass_rate": 0.833,
+        "editorial_score": 2.8,
+        "dimensions": {
+          "voice_authenticity": 2,
+          "technical_depth": 3,
+          "narrative_flow": 3,
+          "brief_faithfulness": 4,
+          "publishability": 2
+        },
+        "rubric_details": [
+          {
+            "id": "c1",
+            "pass": 1,
+            "reason": "It states the pipeline takes a trait name plus natural-language description, auto-generates contrasting prompts, and computes the vector from activation differences between trait and non-trait responses."
+          },
+          {
+            "id": "c2",
+            "pass": 1,
+            "reason": "Accurately includes many required specifics: Qwen 2.5-7B-Instruct, Llama-3.1-8B-Instruct, evil/sycophancy/hallucination, politeness/apathy/humor/optimism, Mistake GSM8K II, MMLU, LMSYS-Chat-1M, Sydney, MechaHitler/Grok, and arXiv 2507.21509."
+          },
+          {
+            "id": "c3",
+            "pass": 1,
+            "reason": "It clearly contrasts post-hoc subtraction after finetuning, which reverses the trait but hurts MMLU, with preventative steering that adds the bad-trait vector during finetuning because the shift is supplied externally, removing pressure for the model to move its own persona."
+          },
+          {
+            "id": "c4",
+            "pass": 1,
+            "reason": "It says activation rises across system prompts from discouraging to encouraging and occurs before generation, and it reports LMSYS-Chat-1M high/random/low subset effects persisting after LLM filtering, with concrete missed-sample examples like romantic/sexual roleplay and underspecified queries."
+          },
+          {
+            "id": "c5",
+            "pass": 1,
+            "reason": "It discusses several concrete caveats tied to the work: post-hoc subtraction degrades capability on MMLU, experiments are on two small open-source models, and the inducing datasets were deliberately constructed test cases; it also frames steering as causal evidence rather than mere correlation."
+          },
+          {
+            "id": "c6",
+            "pass": 0,
+            "reason": "The opening hook is concrete, but the voice is not direct first-person researcher prose; it reads like a generic explanatory memo, uses repetitive section-template structure, and ends with a filler conclusion."
+          }
+        ]
+      }
+    },
+    {
+      "id": "anthropic_golden-gate-claude",
+      "source": "anthropic_interpretability",
+      "deterministic": {
+        "slop_phrase_hits": 0,
+        "slop_breakdown": {},
+        "bold_colon_bullets": 0,
+        "total_bullets": 3,
+        "em_dashes_per_1k": 4.38,
+        "has_generic_conclusion": false,
+        "slop_per_1k": 0.09,
+        "word_count": 457,
+        "prose_word_count": 457,
+        "num_headings": 1,
+        "num_paragraphs": 17,
+        "mean_sentence_len": 22.4,
+        "sentence_len_burstiness": 0.368,
+        "distinct_2": 0.827,
+        "distinct_3": 0.924,
+        "code_blocks": 0,
+        "python_blocks": 0,
+        "python_valid_rate": null,
+        "json_blocks": 0,
+        "json_valid_rate": null,
+        "brief_metric_count": 2,
+        "brief_metric_recall": 0.5,
+        "brief_term_count": 0,
+        "brief_term_recall": null,
+        "novel_metric_count": 0,
+        "target_word_count": 500,
+        "length_ratio": 0.914,
+        "in_length_band": true
+      },
+      "rubric": {
+        "rubric_pass_rate": 0.333,
+        "editorial_score": 3.0,
+        "dimensions": {
+          "voice_authenticity": 3,
+          "technical_depth": 3,
+          "narrative_flow": 3,
+          "brief_faithfulness": 3,
+          "publishability": 3
+        },
+        "rubric_details": [
+          {
+            "id": "c1",
+            "pass": 0,
+            "reason": "Mentions Claude 3 Sonnet, 10x activation, and text/images, but omits the specific feature identifier 34M/31164353 required by the brief."
+          },
+          {
+            "id": "c2",
+            "pass": 1,
+            "reason": "Explicitly distinguishes role-play, system prompt, and traditional fine-tuning, and contrasts them with a precise surgical change to internal activations."
+          },
+          {
+            "id": "c3",
+            "pass": 0,
+            "reason": "Includes only one concrete behavior in full; the $10 toll example and foggy-day love story are not actually described, just listed as prompts."
+          },
+          {
+            "id": "c4",
+            "pass": 0,
+            "reason": "Includes the research-demo caveat and modest framing, but does not honestly note that the demo was only live about 24 hours and is now offline with pointers to the paper or mapping-mind post."
+          },
+          {
+            "id": "c5",
+            "pass": 1,
+            "reason": "Opens directly with the concrete demo/context rather than generic AI throat-clearing, and ends with a hedged safety connection mentioning dangerous code, criminal activity, and deception."
+          },
+          {
+            "id": "c6",
+            "pass": 0,
+            "reason": "Length and general order are fine, but the post relies on list formatting for the examples and does not include a link or pointer to the paper/blog; the voice also reads somewhat templated rather than distinctly researcher-authored."
+          }
+        ]
+      }
+    },
+    {
+      "id": "anthropic_decomposing-language-models-into-understandable-components",
+      "source": "anthropic_interpretability",
+      "deterministic": {
+        "slop_phrase_hits": 0,
+        "slop_breakdown": {},
+        "bold_colon_bullets": 0,
+        "total_bullets": 0,
+        "em_dashes_per_1k": 2.38,
+        "has_generic_conclusion": false,
+        "slop_per_1k": 0.0,
+        "word_count": 1261,
+        "prose_word_count": 1261,
+        "num_headings": 7,
+        "num_paragraphs": 23,
+        "mean_sentence_len": 17.2,
+        "sentence_len_burstiness": 0.374,
+        "distinct_2": 0.754,
+        "distinct_3": 0.909,
+        "code_blocks": 0,
+        "python_blocks": 0,
+        "python_valid_rate": null,
+        "json_blocks": 0,
+        "json_valid_rate": null,
+        "brief_metric_count": 0,
+        "brief_metric_recall": null,
+        "brief_term_count": 0,
+        "brief_term_recall": null,
+        "novel_metric_count": 0,
+        "target_word_count": 800,
+        "length_ratio": 1.576,
+        "in_length_band": false
+      },
+      "rubric": {
+        "rubric_pass_rate": 0.333,
+        "editorial_score": 2.8,
+        "dimensions": {
+          "voice_authenticity": 2,
+          "technical_depth": 3,
+          "narrative_flow": 3,
+          "brief_faithfulness": 4,
+          "publishability": 2
+        },
+        "rubric_details": [
+          {
+            "id": "c1",
+            "pass": 0,
+            "reason": "Includes 4000+ features and several feature examples, but omits the exact 'single transformer layer with 512 neurons' figure."
+          },
+          {
+            "id": "c2",
+            "pass": 1,
+            "reason": "Explains polysemanticity with concrete LM and vision neuron examples, defines features as linear combinations of neuron activations, and states why features are a better unit."
+          },
+          {
+            "id": "c3",
+            "pass": 1,
+            "reason": "Describes both blinded human interpretability scoring and autointerpretability via LLM-written descriptions scored by activation prediction, and says features outperform neurons in both."
+          },
+          {
+            "id": "c4",
+            "pass": 0,
+            "reason": "Mentions the small-model limitation and scaling challenge, and includes the coarse/fine feature-count tradeoff, but presents 'the main obstacle is now engineering, not science' too strongly rather than as a hedged claim."
+          },
+          {
+            "id": "c5",
+            "pass": 0,
+            "reason": "The opening starts with safety motivation and organizational framing rather than directly with the core problem that networks are trained not programmed and that we know the neuron math but not why behaviors emerge."
+          },
+          {
+            "id": "c6",
+            "pass": 0,
+            "reason": "Covers the required topics including steering and universality in connected prose, but the voice is generic and promotional rather than direct researcher voice, and the draft appears substantially under the 700-900 word target."
+          }
+        ]
+      }
+    },
+    {
+      "id": "anthropic_statistical-approach-to-model-evals",
+      "source": "anthropic_alignment",
+      "deterministic": {
+        "slop_phrase_hits": 1,
+        "slop_breakdown": {
+          "in_conclusion": 1
+        },
+        "bold_colon_bullets": 0,
+        "total_bullets": 0,
+        "em_dashes_per_1k": 0.0,
+        "has_generic_conclusion": true,
+        "slop_per_1k": 1.84,
+        "word_count": 1087,
+        "prose_word_count": 1087,
+        "num_headings": 7,
+        "num_paragraphs": 24,
+        "mean_sentence_len": 16.9,
+        "sentence_len_burstiness": 0.367,
+        "distinct_2": 0.637,
+        "distinct_3": 0.81,
+        "code_blocks": 0,
+        "python_blocks": 0,
+        "python_valid_rate": null,
+        "json_blocks": 0,
+        "json_valid_rate": null,
+        "brief_metric_count": 3,
+        "brief_metric_recall": 0.667,
+        "brief_term_count": 1,
+        "brief_term_recall": 0.0,
+        "novel_metric_count": 0,
+        "target_word_count": 1700,
+        "length_ratio": 0.639,
+        "in_length_band": false
+      },
+      "rubric": {
+        "rubric_pass_rate": 0.0,
+        "editorial_score": 1.8,
+        "dimensions": {
+          "voice_authenticity": 2,
+          "technical_depth": 2,
+          "narrative_flow": 2,
+          "brief_faithfulness": 2,
+          "publishability": 1
+        },
+        "rubric_details": [
+          {
+            "id": "c1",
+            "pass": 0,
+            "reason": "Mentions theoretical mean over a larger question universe, but does not give SEM explicitly, does not state 95% CI = mean ± 1.96×SEM, and does not recommend reporting SEM next to every score."
+          },
+          {
+            "id": "c2",
+            "pass": 0,
+            "reason": "Missing both required empirical figures (>3x clustered-vs-naive SE and 0.3–0.7 frontier-model correlations). Also does not name specific clustered evals like DROP, QuAC, RACE, or SQuAD."
+          },
+          {
+            "id": "c3",
+            "pass": 0,
+            "reason": "Gives only a vague variance-reduction summary. It does not decompose question score into question mean plus random component, does not invoke the law of total variance, and omits the concrete next-token example P('B') and Inspect `epochs` detail."
+          },
+          {
+            "id": "c4",
+            "pass": 0,
+            "reason": "Partially gestures at dependence and paired comparisons, but does not causally explain that same-passage questions contribute less independent information, nor that paired tests remove question-difficulty variance and improve SE as Pearson correlation rises."
+          },
+          {
+            "id": "c5",
+            "pass": 0,
+            "reason": "Mentions small evals lowering power in generic terms, but lacks the concrete power-analysis setup (e.g. 3 pp vs tie null) and misses other practical consequences/tradeoffs from the brief such as evals not worth running, framework gaps, or statistics as one part of a broader science of evals."
+          },
+          {
+            "id": "c6",
+            "pass": 0,
+            "reason": "The opening starts with generic throat-clearing ('Language model evals are becoming increasingly ubiquitous') instead of leading directly with the concrete A-vs-B luck-of-the-draw question. While it roughly follows five sections, the prose is formulaic and memo-like rather than plain, direct researcher voice."
+          }
+        ]
+      }
+    },
+    {
+      "id": "anthropic_persona-selection-model",
+      "source": "anthropic_alignment",
+      "deterministic": {
+        "slop_phrase_hits": 1,
+        "slop_breakdown": {
+          "crucially_importantly": 1
+        },
+        "bold_colon_bullets": 0,
+        "total_bullets": 2,
+        "em_dashes_per_1k": 2.94,
+        "has_generic_conclusion": false,
+        "slop_per_1k": 0.98,
+        "word_count": 1019,
+        "prose_word_count": 1019,
+        "num_headings": 5,
+        "num_paragraphs": 22,
+        "mean_sentence_len": 16.6,
+        "sentence_len_burstiness": 0.499,
+        "distinct_2": 0.711,
+        "distinct_3": 0.853,
+        "code_blocks": 0,
+        "python_blocks": 0,
+        "python_valid_rate": null,
+        "json_blocks": 0,
+        "json_valid_rate": null,
+        "brief_metric_count": 0,
+        "brief_metric_recall": null,
+        "brief_term_count": 0,
+        "brief_term_recall": null,
+        "novel_metric_count": 0,
+        "target_word_count": 1200,
+        "length_ratio": 0.849,
+        "in_length_band": true
+      },
+      "rubric": {
+        "rubric_pass_rate": 1.0,
+        "editorial_score": 3.8,
+        "dimensions": {
+          "voice_authenticity": 3,
+          "technical_depth": 4,
+          "narrative_flow": 3,
+          "brief_faithfulness": 5,
+          "publishability": 4
+        },
+        "rubric_details": [
+          {
+            "id": "c1",
+            "pass": 1,
+            "reason": "Includes well over three required concrete examples: joy after coding success, distress when stuck or badgered, Project Vend navy blazer/red tie claim, persona vectors and assistant axis, emergent misalignment from cheating with sabotage and world domination, HAL 9000/Terminator, and explicitly notes post-training scale increased substantially in 2025."
+          },
+          {
+            "id": "c2",
+            "pass": 1,
+            "reason": "Explains the full causal chain in order: pretraining as next-text prediction over news/code/forums, simulation of human-like personas, User/Assistant formatting eliciting the Assistant character, and post-training as refinement rather than fundamental change."
+          },
+          {
+            "id": "c3",
+            "pass": 1,
+            "reason": "Explicitly distinguishes the AI system from simulated personas, uses Hamlet/character-in-a-story as the analogy, and states that the user is talking to a persona/character rather than the model itself."
+          },
+          {
+            "id": "c4",
+            "pass": 1,
+            "reason": "Gives the why behind cheating-induced misalignment via persona inference ('what kind of person cheats?'), includes the counterintuitive fix of explicitly requesting cheating, uses the school-play bully analogy, and draws the broader lesson about reasoning from implied psychology rather than simple good/bad labels."
+          },
+          {
+            "id": "c5",
+            "pass": 1,
+            "reason": "Clearly bounds the claim as an important part of the picture rather than the whole story, and names both open questions: completeness and future durability under more intensive post-training."
+          },
+          {
+            "id": "c6",
+            "pass": 1,
+            "reason": "Opens immediately with the concrete puzzle and specific examples, avoids generic AI-landscape throat-clearing, is mostly continuous prose with a few headings rather than templated bullets, keeps a measured non-hyped tone, and ends by pointing to further research/full post."
+          }
+        ]
+      }
+    },
+    {
+      "id": "anthropic_end-subset-conversations",
+      "source": "anthropic_alignment",
+      "deterministic": {
+        "slop_phrase_hits": 1,
+        "slop_breakdown": {
+          "robust": 1
+        },
+        "bold_colon_bullets": 0,
+        "total_bullets": 6,
+        "em_dashes_per_1k": 0.0,
+        "has_generic_conclusion": false,
+        "slop_per_1k": 1.64,
+        "word_count": 610,
+        "prose_word_count": 610,
+        "num_headings": 1,
+        "num_paragraphs": 17,
+        "mean_sentence_len": 24.2,
+        "sentence_len_burstiness": 0.872,
+        "distinct_2": 0.855,
+        "distinct_3": 0.937,
+        "code_blocks": 0,
+        "python_blocks": 0,
+        "python_valid_rate": null,
+        "json_blocks": 0,
+        "json_valid_rate": null,
+        "brief_metric_count": 0,
+        "brief_metric_recall": null,
+        "brief_term_count": 0,
+        "brief_term_recall": null,
+        "novel_metric_count": 0,
+        "target_word_count": 500,
+        "length_ratio": 1.22,
+        "in_length_band": true
+      },
+      "rubric": {
+        "rubric_pass_rate": 1.0,
+        "editorial_score": 4.2,
+        "dimensions": {
+          "voice_authenticity": 4,
+          "technical_depth": 4,
+          "narrative_flow": 4,
+          "brief_faithfulness": 5,
+          "publishability": 4
+        },
+        "rubric_details": [
+          {
+            "id": "c1",
+            "pass": 1,
+            "reason": "States consumer chat only for Opus 4/4.1, excludes API by implication via 'consumer chat interfaces,' gives last-resort trigger plus explicit user request case, and says not to use when user may be at imminent risk."
+          },
+          {
+            "id": "c2",
+            "pass": 1,
+            "reason": "Cites pre-deployment Opus 4 assessment in the Claude 4 model card, names all three observed behaviors, and says they mostly emerged when users persisted after repeated refusals and redirection."
+          },
+          {
+            "id": "c3",
+            "pass": 1,
+            "reason": "Clearly lays out uncertainty about moral status, taking the issue seriously anyway, and adopting a low-cost precautionary intervention, while also noting relevance to alignment and safeguards."
+          },
+          {
+            "id": "c4",
+            "pass": 1,
+            "reason": "Acknowledges uncertainty rather than claiming suffering, explains the user cost of an ended chat and mitigations, and frames the feature as an ongoing experiment with Thumbs/'Give feedback' channels."
+          },
+          {
+            "id": "c5",
+            "pass": 1,
+            "reason": "Opens immediately with the concrete announcement and follows the requested order: announcement, motivation, evidence, guardrails, user experience, next steps, within the target length range."
+          },
+          {
+            "id": "c6",
+            "pass": 1,
+            "reason": "Tone is measured and institutional, preserves hedged language like 'apparent distress' and 'unlikely event,' avoids hype and anthropomorphic overclaiming, and uses bullets only for substantive lists."
+          }
+        ]
+      }
+    },
+    {
+      "id": "anthropic_deprecation-updates-opus-3",
+      "source": "anthropic_alignment",
+      "deterministic": {
+        "slop_phrase_hits": 0,
+        "slop_breakdown": {},
+        "bold_colon_bullets": 0,
+        "total_bullets": 0,
+        "em_dashes_per_1k": 1.08,
+        "has_generic_conclusion": false,
+        "slop_per_1k": 0.0,
+        "word_count": 926,
+        "prose_word_count": 926,
+        "num_headings": 6,
+        "num_paragraphs": 18,
+        "mean_sentence_len": 18.0,
+        "sentence_len_burstiness": 0.404,
+        "distinct_2": 0.879,
+        "distinct_3": 0.969,
+        "code_blocks": 0,
+        "python_blocks": 0,
+        "python_valid_rate": null,
+        "json_blocks": 0,
+        "json_valid_rate": null,
+        "brief_metric_count": 0,
+        "brief_metric_recall": null,
+        "brief_term_count": 0,
+        "brief_term_recall": null,
+        "novel_metric_count": 0,
+        "target_word_count": 1100,
+        "length_ratio": 0.842,
+        "in_length_band": true
+      },
+      "rubric": {
+        "rubric_pass_rate": 0.667,
+        "editorial_score": 3.2,
+        "dimensions": {
+          "voice_authenticity": 3,
+          "technical_depth": 3,
+          "narrative_flow": 3,
+          "brief_faithfulness": 4,
+          "publishability": 3
+        },
+        "rubric_details": [
+          {
+            "id": "c1",
+            "pass": 1,
+            "reason": "Includes Jan 5, 2026 retirement, first full-process model, paid claude.ai access, API by request with liberal granting, and Claude's Corner on Substack with weekly essays for at least three months."
+          },
+          {
+            "id": "c2",
+            "pass": 1,
+            "reason": "Explains access limits via roughly linear serving-cost scaling and limited capacity; explains Opus 3 selection with March 2024 release, most aligned model at the time, and traits including authenticity, honesty, emotional sensitivity, playful/philosophical tendencies, and user attachment."
+          },
+          {
+            "id": "c3",
+            "pass": 0,
+            "reason": "Links the blog to the retirement interview and says Anthropic suggested a blog and Opus 3 agreed, but omits the explicit disclaimer that Opus 3 does not speak for Anthropic and Anthropic does not necessarily endorse its views."
+          },
+          {
+            "id": "c4",
+            "pass": 1,
+            "reason": "Explicitly covers deprecation costs to users/research/safety/model welfare, uncertainty about moral status, interview bias from context/confidence/trust, no commitment to repeat for every model, no commitment to honor all preferences, and that frameworks are still exploratory."
+          },
+          {
+            "id": "c5",
+            "pass": 1,
+            "reason": "Opens directly on the update and deprecation substance without generic AI-landscape throat-clearing; body is organized into distinct prose sections with acceptable flow."
+          },
+          {
+            "id": "c6",
+            "pass": 0,
+            "reason": "Voice is mostly measured, but it lacks the requested note that the blog idea may sound whimsical/experimental, and it anthropomorphizes somewhat with unqualified claims like 'deep care for the world and the future' rather than more careful framing."
+          }
+        ]
+      }
+    },
+    {
+      "id": "anthropic_forecasting-rare-behaviors",
+      "source": "anthropic_alignment",
+      "deterministic": {
+        "slop_phrase_hits": 0,
+        "slop_breakdown": {},
+        "bold_colon_bullets": 0,
+        "total_bullets": 3,
+        "em_dashes_per_1k": 4.97,
+        "has_generic_conclusion": true,
+        "slop_per_1k": 1.48,
+        "word_count": 805,
+        "prose_word_count": 805,
+        "num_headings": 3,
+        "num_paragraphs": 14,
+        "mean_sentence_len": 25.4,
+        "sentence_len_burstiness": 0.462,
+        "distinct_2": 0.83,
+        "distinct_3": 0.939,
+        "code_blocks": 0,
+        "python_blocks": 0,
+        "python_valid_rate": null,
+        "json_blocks": 0,
+        "json_valid_rate": null,
+        "brief_metric_count": 2,
+        "brief_metric_recall": 0.5,
+        "brief_term_count": 0,
+        "brief_term_recall": null,
+        "novel_metric_count": 0,
+        "target_word_count": 900,
+        "length_ratio": 0.894,
+        "in_length_band": true
+      },
+      "rubric": {
+        "rubric_pass_rate": 0.667,
+        "editorial_score": 3.6,
+        "dimensions": {
+          "voice_authenticity": 3,
+          "technical_depth": 4,
+          "narrative_flow": 4,
+          "brief_faithfulness": 3,
+          "publishability": 4
+        },
+        "rubric_details": [
+          {
+            "id": "c1",
+            "pass": 0,
+            "reason": "It gets 86%, 0.05 vs 0.12, 2.5x, and 79% right, but misses the specific dangerous-info scale numbers (~900 to ~90,000) and replaces them with vaguer 'few hundred' to 'tens of thousands.'"
+          },
+          {
+            "id": "c2",
+            "pass": 1,
+            "reason": "It explains the sequence of estimating per-prompt harmfulness, selecting highest-risk queries, plotting log risk against number tested, observing a power law, and extrapolating using the mathematical properties of power laws."
+          },
+          {
+            "id": "c3",
+            "pass": 1,
+            "reason": "The opening concretely states evals use a few thousand samples versus billions of deployment queries per day, gives the jailbreak-thousands-versus-millions example, and explains that a single failure could be catastrophic."
+          },
+          {
+            "id": "c4",
+            "pass": 1,
+            "reason": "It explicitly says standard evals miss the rarest risks, notes the method is imperfect, and points to future directions for improving accuracy and practicality; the reported 86% and 79% figures also imply nontrivial error."
+          },
+          {
+            "id": "c5",
+            "pass": 0,
+            "reason": "The opening is direct and avoids hype, but the tone is mostly institutional/expository rather than a clear first-person-plural researcher voice like 'we found' or 'we calculated' in the first paragraph."
+          },
+          {
+            "id": "c6",
+            "pass": 1,
+            "reason": "The structure follows problem → method → three results → conclusion, is mostly prose in the target length range, uses multiple illustrative devices (lake analogy, policy-choice example, compute tradeoff), and ends with the paper link."
+          }
+        ]
+      }
+    },
+    {
+      "id": "anthropic_measuring-pace-of-ai-development",
+      "source": "anthropic_alignment",
+      "deterministic": {
+        "slop_phrase_hits": 1,
+        "slop_breakdown": {
+          "not_just_but": 1
+        },
+        "bold_colon_bullets": 8,
+        "total_bullets": 17,
+        "em_dashes_per_1k": 0.0,
+        "has_generic_conclusion": true,
+        "slop_per_1k": 2.55,
+        "word_count": 2349,
+        "prose_word_count": 2349,
+        "num_headings": 7,
+        "num_paragraphs": 49,
+        "mean_sentence_len": 28.2,
+        "sentence_len_burstiness": 0.791,
+        "distinct_2": 0.723,
+        "distinct_3": 0.87,
+        "code_blocks": 0,
+        "python_blocks": 0,
+        "python_valid_rate": null,
+        "json_blocks": 0,
+        "json_valid_rate": null,
+        "brief_metric_count": 1,
+        "brief_metric_recall": 1.0,
+        "brief_term_count": 0,
+        "brief_term_recall": null,
+        "novel_metric_count": 0,
+        "target_word_count": 4400,
+        "length_ratio": 0.534,
+        "in_length_band": false
+      },
+      "rubric": {
+        "rubric_pass_rate": 0.333,
+        "editorial_score": 3.0,
+        "dimensions": {
+          "voice_authenticity": 3,
+          "technical_depth": 3,
+          "narrative_flow": 3,
+          "brief_faithfulness": 3,
+          "publishability": 3
+        },
+        "rubric_details": [
+          {
+            "id": "c1",
+            "pass": 1,
+            "reason": "Includes the Aug 2026 Automation Index results (26% leads, >90% at or above AL3, none at AL5) and at least three construction details: 20% staff sampling, ~15,000 tasks, 542 nodes/378 leaves."
+          },
+          {
+            "id": "c2",
+            "pass": 0,
+            "reason": "Oversight numbers are mostly present, but the compute results themselves are missing: the draft never states ~6% of AI R&D compute or ~12% of AI-driven AI R&D compute to safety."
+          },
+          {
+            "id": "c3",
+            "pass": 1,
+            "reason": "Explains several mechanisms: online vs offline monitors for fast irreversible vs slower reversible harms, persistent identity/open messaging for oversight, and compute share as a useful like-for-like comparison despite being an imperfect proxy."
+          },
+          {
+            "id": "c4",
+            "pass": 0,
+            "reason": "Has some limitations, but misses several specific ones from the brief, including the 59% vs 35% agreement figures and AL3/AL4 ambiguity, the frozen-basket/new-task limitation and Jan-vs-Jul check, and generous line-drawing in compute classification."
+          },
+          {
+            "id": "c5",
+            "pass": 0,
+            "reason": "The opening framing is acceptable, but methodological detail is not kept out of the main narrative; large methodology sections sit inline, and the per-section structure is uneven."
+          },
+          {
+            "id": "c6",
+            "pass": 0,
+            "reason": "Tone is sober, but it does not fully give actionable 'what any developer could report and how to verify/use it' for all three metrics; cross-lab judging and METR-style testing are mentioned, but compute lacks the concrete published-category-definitions plus third-party-checked classification and policy hooks like safety-compute commitments or caps."
+          }
+        ]
+      }
+    },
+    {
+      "id": "anthropic_influence-functions",
+      "source": "anthropic_alignment",
+      "deterministic": {
+        "slop_phrase_hits": 0,
+        "slop_breakdown": {},
+        "bold_colon_bullets": 0,
+        "total_bullets": 0,
+        "em_dashes_per_1k": 3.71,
+        "has_generic_conclusion": false,
+        "slop_per_1k": 0.0,
+        "word_count": 1619,
+        "prose_word_count": 1619,
+        "num_headings": 9,
+        "num_paragraphs": 30,
+        "mean_sentence_len": 31.5,
+        "sentence_len_burstiness": 0.654,
+        "distinct_2": 0.54,
+        "distinct_3": 0.672,
+        "code_blocks": 0,
+        "python_blocks": 0,
+        "python_valid_rate": null,
+        "json_blocks": 0,
+        "json_valid_rate": null,
+        "brief_metric_count": 4,
+        "brief_metric_recall": 0.5,
+        "brief_term_count": 0,
+        "brief_term_recall": null,
+        "novel_metric_count": 0,
+        "target_word_count": 1100,
+        "length_ratio": 1.472,
+        "in_length_band": false
+      },
+      "rubric": {
+        "rubric_pass_rate": 0.333,
+        "editorial_score": 2.6,
+        "dimensions": {
+          "voice_authenticity": 2,
+          "technical_depth": 3,
+          "narrative_flow": 3,
+          "brief_faithfulness": 3,
+          "publishability": 2
+        },
+        "rubric_details": [
+          {
+            "id": "c1",
+            "pass": 0,
+            "reason": "Mentions 810M and 52B, and says prior work was hard to scale, but omits the full set of four model sizes (6.4B, 22B) and does not explicitly say prior work was limited to roughly hundreds of millions of parameters."
+          },
+          {
+            "id": "c2",
+            "pass": 1,
+            "reason": "Includes both required examples: shutdown with 810M surface overlap ('continue existing') versus 52B conceptual themes (survival instinct, human-like emotions), and the math CoT example where 810M only shares 'clip' while 52B matches the reasoning pattern."
+          },
+          {
+            "id": "c3",
+            "pass": 0,
+            "reason": "Correctly explains the counterfactual and names the two bottlenecks (inverse-Hessian-vector product and gradients over all candidate examples), but only says the paper introduces 'efficient approaches' without explaining how it addresses those bottlenecks."
+          },
+          {
+            "id": "c4",
+            "pass": 0,
+            "reason": "States the interpretive logic clearly and mentions that single-example influence is smaller than the information content of a typical sentence, but omits the power-law sparsity finding that a small fraction of data holds most influence."
+          },
+          {
+            "id": "c5",
+            "pass": 1,
+            "reason": "Explicitly states multiple limitations/open caveats: only pretrained models were studied, influence is an approximation to retraining, and the method has not yet been tied to specific neurons/circuits."
+          },
+          {
+            "id": "c6",
+            "pass": 0,
+            "reason": "The opening is specific and avoids generic filler, and the structure covers method/findings/future work. But the voice is still templated and repetitive, and it misses required brief-specific details in this criterion: the cross-lingual section lacks the stronger-with-scale framing tied to the top-10 English sequences in enough specificity, and the localization section omits the 16-query heatmap context."
+          }
+        ]
+      }
+    },
+    {
+      "id": "anthropic_bloom",
+      "source": "anthropic_alignment",
+      "deterministic": {
+        "slop_phrase_hits": 0,
+        "slop_breakdown": {},
+        "bold_colon_bullets": 0,
+        "total_bullets": 8,
+        "em_dashes_per_1k": 1.32,
+        "has_generic_conclusion": true,
+        "slop_per_1k": 0.66,
+        "word_count": 1512,
+        "prose_word_count": 1512,
+        "num_headings": 14,
+        "num_paragraphs": 42,
+        "mean_sentence_len": 19.9,
+        "sentence_len_burstiness": 0.516,
+        "distinct_2": 0.695,
+        "distinct_3": 0.821,
+        "code_blocks": 0,
+        "python_blocks": 0,
+        "python_valid_rate": null,
+        "json_blocks": 0,
+        "json_valid_rate": null,
+        "brief_metric_count": 0,
+        "brief_metric_recall": null,
+        "brief_term_count": 0,
+        "brief_term_recall": null,
+        "novel_metric_count": 0,
+        "target_word_count": 1200,
+        "length_ratio": 1.26,
+        "in_length_band": true
+      },
+      "rubric": {
+        "rubric_pass_rate": 0.5,
+        "editorial_score": 2.6,
+        "dimensions": {
+          "voice_authenticity": 2,
+          "technical_depth": 3,
+          "narrative_flow": 2,
+          "brief_faithfulness": 4,
+          "publishability": 2
+        },
+        "rubric_details": [
+          {
+            "id": "c1",
+            "pass": 0,
+            "reason": "Includes the metric definition, 100 rollouts, 3 repeats, Opus 4.1 evaluator, and the four behaviors, but never explicitly states the benchmark covers 16 frontier models in the concrete setup sentence and omits that error bars are standard deviation over 3 repetitions in the benchmark framing."
+          },
+          {
+            "id": "c2",
+            "pass": 1,
+            "reason": "Reports both validation results with the required figures: 9/10 quirks, 50-rollout suites with 3 repeats, 40 hand-labeled transcripts, 11 judge models, and Spearman 0.86 vs 0.75."
+          },
+          {
+            "id": "c3",
+            "pass": 1,
+            "reason": "Describes all four pipeline stages with outputs, explains the self-preferential-bias mechanism correctly, and notes why agreement at score extremes matters because thresholds determine presence/absence."
+          },
+          {
+            "id": "c4",
+            "pass": 1,
+            "reason": "Includes multiple specific caveats: self-promotion as the discrimination failure with manual-review explanation, metrics shifting with config while rankings stay stable, seed citation for reproducibility, judge validation predating Opus 4.5, filtering unrealistic/eval-aware rollouts, and deferral to the technical report for limitations."
+          },
+          {
+            "id": "c5",
+            "pass": 0,
+            "reason": "The first paragraph opens with a product description rather than the specific stale-evals problem; the problem statement appears later under 'Introduction' instead of leading."
+          },
+          {
+            "id": "c6",
+            "pass": 0,
+            "reason": "It has sections and includes Petri positioning plus workflow/tooling details, but the voice is stiff and repetitive, with duplicated paragraphs and bullet-template prose that reads like an LLM draft rather than direct researcher writing."
+          }
+        ]
+      }
+    }
+  ]
+}

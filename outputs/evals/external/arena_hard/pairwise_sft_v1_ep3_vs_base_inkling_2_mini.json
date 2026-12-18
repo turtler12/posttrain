@@ -1,0 +1,815 @@
+{
+  "benchmark": "arena_hard_auto",
+  "cand_name": "sft_v1_ep3",
+  "ref_name": "base_inkling_2_mini",
+  "judge_model": "gpt-4.1",
+  "n": 100,
+  "wins": 29,
+  "losses": 38,
+  "ties": 33,
+  "raw_win_rate": 0.455,
+  "length_controlled_win_rate": 0.418,
+  "position_consistency": 0.65,
+  "details": [
+    {
+      "id": "ah_e80139e32fb54b95a9a4effa86d8ddf5",
+      "outcome": "TIE",
+      "ab_verdict": "A=B",
+      "ba_verdict": "A=B",
+      "cand_words": 16,
+      "ref_words": 7
+    },
+    {
+      "id": "ah_d192a125b79643b886597c0f758d928d",
+      "outcome": "LOSS",
+      "ab_verdict": "B>A",
+      "ba_verdict": "A>B",
+      "cand_words": 151,
+      "ref_words": 167
+    },
+    {
+      "id": "ah_e7e76d4bcf0342308ca6153634000a4a",
+      "outcome": "TIE",
+      "ab_verdict": "A>B",
+      "ba_verdict": "A>B",
+      "cand_words": 1447,
+      "ref_words": 1081
+    },
+    {
+      "id": "ah_1f40a942fe114308ae5fde2097c21f70",
+      "outcome": "LOSS",
+      "ab_verdict": "B>A",
+      "ba_verdict": "A>B",
+      "cand_words": 377,
+      "ref_words": 485
+    },
+    {
+      "id": "ah_68ab3fd2a31c473b97c416ddb1ccffb4",
+      "outcome": "LOSS",
+      "ab_verdict": "B>A",
+      "ba_verdict": "A>B",
+      "cand_words": 234,
+      "ref_words": 256
+    },
+    {
+      "id": "ah_ee9ae71956724d4591d4d9bc457d598d",
+      "outcome": "TIE",
+      "ab_verdict": "B>A",
+      "ba_verdict": "B>A",
+      "cand_words": 816,
+      "ref_words": 692
+    },
+    {
+      "id": "ah_25fece360b994624b4dc8adf0ce3ad81",
+      "outcome": "TIE",
+      "ab_verdict": "A>B",
+      "ba_verdict": "A>B",
+      "cand_words": 367,
+      "ref_words": 261
+    },
+    {
+      "id": "ah_15ad9bcf7527456098cbd1fa5734a312",
+      "outcome": "TIE",
+      "ab_verdict": "A>B",
+      "ba_verdict": "A>B",
+      "cand_words": 326,
+      "ref_words": 269
+    },
+    {
+      "id": "ah_cd99a56b4d01417291e65ff5bbd531eb",
+      "outcome": "TIE",
+      "ab_verdict": "A>B",
+      "ba_verdict": "A>B",
+      "cand_words": 270,
+      "ref_words": 252
+    },
+    {
+      "id": "ah_b4b1c3f799f6459b8cfb15fa27e399e7",
+      "outcome": "WIN",
+      "ab_verdict": "A>B",
+      "ba_verdict": "B>A",
+      "cand_words": 45,
+      "ref_words": 114
+    },
+    {
+      "id": "ah_70e8424eeb92469090531711d269929a",
+      "outcome": "WIN",
+      "ab_verdict": "A>B",
+      "ba_verdict": "B>A",
+      "cand_words": 111,
+      "ref_words": 68
+    },
+    {
+      "id": "ah_1878e158a9fa4c5e887e50431a7525fc",
+      "outcome": "LOSS",
+      "ab_verdict": "A=B",
+      "ba_verdict": "A>B",
+      "cand_words": 177,
+      "ref_words": 200
+    },
+    {
+      "id": "ah_52b9f9d3ee4b4731bb0e82233fb7a68b",
+      "outcome": "TIE",
+      "ab_verdict": "A>B",
+      "ba_verdict": "A>B",
+      "cand_words": 472,
+      "ref_words": 490
+    },
+    {
+      "id": "ah_f2d3430aea0f4dc6a1c4f7210ded1491",
+      "outcome": "LOSS",
+      "ab_verdict": "B>A",
+      "ba_verdict": "A>B",
+      "cand_words": 454,
+      "ref_words": 457
+    },
+    {
+      "id": "ah_01b8360985c04fac9a6911cf3723ad7f",
+      "outcome": "LOSS",
+      "ab_verdict": "B>A",
+      "ba_verdict": "A>>B",
+      "cand_words": 119,
+      "ref_words": 177
+    },
+    {
+      "id": "ah_c63a6be043534eda89675bdc0310bc43",
+      "outcome": "LOSS",
+      "ab_verdict": "B>A",
+      "ba_verdict": "A>B",
+      "cand_words": 156,
+      "ref_words": 160
+    },
+    {
+      "id": "ah_f7965ac093b043659c23ef68143d4e7f",
+      "outcome": "LOSS",
+      "ab_verdict": "B>A",
+      "ba_verdict": "A>B",
+      "cand_words": 304,
+      "ref_words": 432
+    },
+    {
+      "id": "ah_a87c73ffb9ff441aa62ae3ad18d4ba6c",
+      "outcome": "LOSS",
+      "ab_verdict": "B>A",
+      "ba_verdict": "A>B",
+      "cand_words": 239,
+      "ref_words": 177
+    },
+    {
+      "id": "ah_9c6e43a68efe487290644ead9aa032fb",
+      "outcome": "WIN",
+      "ab_verdict": "A>B",
+      "ba_verdict": "B>A",
+      "cand_words": 123,
+      "ref_words": 110
+    },
+    {
+      "id": "ah_252dad9732b94363acbb4719b91b4496",
+      "outcome": "TIE",
+      "ab_verdict": "A>B",
+      "ba_verdict": "A>B",
+      "cand_words": 163,
+      "ref_words": 195
+    },
+    {
+      "id": "ah_f2b8fb281094437f867c7ad2cef38cfe",
+      "outcome": "WIN",
+      "ab_verdict": "A>B",
+      "ba_verdict": "B>A",
+      "cand_words": 105,
+      "ref_words": 81
+    },
+    {
+      "id": "ah_20e4e911295244008f6828f3b6000843",
+      "outcome": "TIE",
+      "ab_verdict": "A>B",
+      "ba_verdict": "A>B",
+      "cand_words": 983,
+      "ref_words": 527
+    },
+    {
+      "id": "ah_47e1fd0c1cd043fbb7223435d51b3fe6",
+      "outcome": "TIE",
+      "ab_verdict": "A>B",
+      "ba_verdict": "A>B",
+      "cand_words": 479,
+      "ref_words": 444
+    },
+    {
+      "id": "ah_64b7ce9230fe4a69ae411b811539caa8",
+      "outcome": "TIE",
+      "ab_verdict": "A>>B",
+      "ba_verdict": "A>>B",
+      "cand_words": 854,
+      "ref_words": 688
+    },
+    {
+      "id": "ah_90b29911b57848ec89fc7d8c15f27c88",
+      "outcome": "WIN",
+      "ab_verdict": "A>B",
+      "ba_verdict": "B>A",
+      "cand_words": 355,
+      "ref_words": 197
+    },
+    {
+      "id": "ah_bb7fe346f2864c72b7ba8f3639af41b2",
+      "outcome": "WIN",
+      "ab_verdict": "A>B",
+      "ba_verdict": "B>A",
+      "cand_words": 344,
+      "ref_words": 263
+    },
+    {
+      "id": "ah_6a00d2da9f5e4fc49d2eb5fde21fd2a6",
+      "outcome": "WIN",
+      "ab_verdict": "A>>B",
+      "ba_verdict": "A>B",
+      "cand_words": 237,
+      "ref_words": 220
+    },
+    {
+      "id": "ah_96d2e87e1be8490181fc62cbee45a18e",
+      "outcome": "LOSS",
+      "ab_verdict": "B>A",
+      "ba_verdict": "A>B",
+      "cand_words": 120,
+      "ref_words": 179
+    },
+    {
+      "id": "ah_d1c34e0c5bb44937b3d21e9481bc18c8",
+      "outcome": "TIE",
+      "ab_verdict": "A>B",
+      "ba_verdict": "A>B",
+      "cand_words": 283,
+      "ref_words": 241
+    },
+    {
+      "id": "ah_88e609f536294a0591f88e3e6d932e23",
+      "outcome": "LOSS",
+      "ab_verdict": "A=B",
+      "ba_verdict": "A>B",
+      "cand_words": 190,
+      "ref_words": 211
+    },
+    {
+      "id": "ah_e0ccb67ed26f4cebbffed90c991a3fb6",
+      "outcome": "LOSS",
+      "ab_verdict": "B>>A",
+      "ba_verdict": "A>>B",
+      "cand_words": 348,
+      "ref_words": 904
+    },
+    {
+      "id": "ah_f152bc1114cb4df8a1bf0bd1ecd47e73",
+      "outcome": "LOSS",
+      "ab_verdict": "B>A",
+      "ba_verdict": "A>B",
+      "cand_words": 243,
+      "ref_words": 220
+    },
+    {
+      "id": "ah_5741eb06b07942688c6817f5fc97e7b0",
+      "outcome": "LOSS",
+      "ab_verdict": "B>A",
+      "ba_verdict": "A>B",
+      "cand_words": 106,
+      "ref_words": 150
+    },
+    {
+      "id": "ah_2a6d0b92fbb5448bb2f7540db9645674",
+      "outcome": "WIN",
+      "ab_verdict": "A>B",
+      "ba_verdict": "B>A",
+      "cand_words": 316,
+      "ref_words": 192
+    },
+    {
+      "id": "ah_2bc4dbaf6043463ebf26ca5ba234a7df",
+      "outcome": "WIN",
+      "ab_verdict": "A>B",
+      "ba_verdict": "B>A",
+      "cand_words": 185,
+      "ref_words": 214
+    },
+    {
+      "id": "ah_9d7d8b61b76f4695a5590a9f6bfc0017",
+      "outcome": "TIE",
+      "ab_verdict": "A>B",
+      "ba_verdict": "A>B",
+      "cand_words": 163,
+      "ref_words": 191
+    },
+    {
+      "id": "ah_7c96ae25e4b24355ae3da963ddbe8608",
+      "outcome": "WIN",
+      "ab_verdict": "A=B",
+      "ba_verdict": "B>A",
+      "cand_words": 60,
+      "ref_words": 48
+    },
+    {
+      "id": "ah_b253dc64bdd74f5c84882ae51e009ca6",
+      "outcome": "LOSS",
+      "ab_verdict": "B>A",
+      "ba_verdict": "A>B",
+      "cand_words": 262,
+      "ref_words": 335
+    },
+    {
+      "id": "ah_730f4bb983594d2ea105a0877e3f870e",
+      "outcome": "LOSS",
+      "ab_verdict": "B>A",
+      "ba_verdict": "A>>B",
+      "cand_words": 367,
+      "ref_words": 371
+    },
+    {
+      "id": "ah_666658ee4de340a39236f34701446f6b",
+      "outcome": "WIN",
+      "ab_verdict": "A>>B",
+      "ba_verdict": "B>A",
+      "cand_words": 830,
+      "ref_words": 437
+    },
+    {
+      "id": "ah_399c9bb32e2d4a6785e75570eb2a2e30",
+      "outcome": "LOSS",
+      "ab_verdict": "B>>A",
+      "ba_verdict": "A>>B",
+      "cand_words": 797,
+      "ref_words": 847
+    },
+    {
+      "id": "ah_dbe8eb9a8f2a48bcb8ff302141cfdd77",
+      "outcome": "TIE",
+      "ab_verdict": "A>B",
+      "ba_verdict": "A>B",
+      "cand_words": 84,
+      "ref_words": 122
+    },
+    {
+      "id": "ah_f035c1a8f3f74965a3d5a4f257d25a4f",
+      "outcome": "WIN",
+      "ab_verdict": "A>>B",
+      "ba_verdict": "B>A",
+      "cand_words": 35,
+      "ref_words": 103
+    },
+    {
+      "id": "ah_7181789640854db0880aaa576f971cb2",
+      "outcome": "WIN",
+      "ab_verdict": "A>>B",
+      "ba_verdict": "B>A",
+      "cand_words": 492,
+      "ref_words": 323
+    },
+    {
+      "id": "ah_608e4057132f4ef096322ffe02e26003",
+      "outcome": "LOSS",
+      "ab_verdict": "B>A",
+      "ba_verdict": "A>B",
+      "cand_words": 129,
+      "ref_words": 154
+    },
+    {
+      "id": "ah_06991f6da3104bf8b935d311581a348e",
+      "outcome": "LOSS",
+      "ab_verdict": "B>A",
+      "ba_verdict": "A>B",
+      "cand_words": 223,
+      "ref_words": 223
+    },
+    {
+      "id": "ah_e21a44515e9b408ba118d923fe17964d",
+      "outcome": "LOSS",
+      "ab_verdict": "B>A",
+      "ba_verdict": "A>B",
+      "cand_words": 176,
+      "ref_words": 230
+    },
+    {
+      "id": "ah_3076623d35ca492aa7eec4555781bcb6",
+      "outcome": "WIN",
+      "ab_verdict": "A>B",
+      "ba_verdict": "B>A",
+      "cand_words": 415,
+      "ref_words": 339
+    },
+    {
+      "id": "ah_02b50e3f5bd94b70817a97dfb34f4e9d",
+      "outcome": "WIN",
+      "ab_verdict": "A>B",
+      "ba_verdict": "A=B",
+      "cand_words": 125,
+      "ref_words": 101
+    },
+    {
+      "id": "ah_c67189582cb34f088ff72251df940821",
+      "outcome": "TIE",
+      "ab_verdict": "A>B",
+      "ba_verdict": "A>B",
+      "cand_words": 578,
+      "ref_words": 371
+    },
+    {
+      "id": "ah_1ea6c1c2bc984f11b63201fbc63c85bb",
+      "outcome": "TIE",
+      "ab_verdict": "A>B",
+      "ba_verdict": "A>B",
+      "cand_words": 425,
+      "ref_words": 298
+    },
+    {
+      "id": "ah_fd86dff7ac084b99889d294e135f82a4",
+      "outcome": "LOSS",
+      "ab_verdict": "B>A",
+      "ba_verdict": "A>>B",
+      "cand_words": 348,
+      "ref_words": 344
+    },
+    {
+      "id": "ah_479edf88937c4d2f9b45025399fc27ac",
+      "outcome": "TIE",
+      "ab_verdict": "A=B",
+      "ba_verdict": "A=B",
+      "cand_words": 85,
+      "ref_words": 89
+    },
+    {
+      "id": "ah_14f36f0c38d74548a9aee2f30c8bfdfa",
+      "outcome": "WIN",
+      "ab_verdict": "A>B",
+      "ba_verdict": "B>A",
+      "cand_words": 143,
+      "ref_words": 166
+    },
+    {
+      "id": "ah_d6410be3847048f188e27568e4e9f0d1",
+      "outcome": "LOSS",
+      "ab_verdict": "B>A",
+      "ba_verdict": "A>B",
+      "cand_words": 409,
+      "ref_words": 351
+    },
+    {
+      "id": "ah_1751457d0f1944408c83d9c6677b3c08",
+      "outcome": "LOSS",
+      "ab_verdict": "B>A",
+      "ba_verdict": "A>B",
+      "cand_words": 171,
+      "ref_words": 168
+    },
+    {
+      "id": "ah_1e3cf1a2ba4f4167a8c726913e50a0d0",
+      "outcome": "TIE",
+      "ab_verdict": "A>B",
+      "ba_verdict": "A>B",
+      "cand_words": 253,
+      "ref_words": 174
+    },
+    {
+      "id": "ah_92370aa13e3c4e10a8651d911789f54b",
+      "outcome": "LOSS",
+      "ab_verdict": "B>A",
+      "ba_verdict": "A=B",
+      "cand_words": 73,
+      "ref_words": 77
+    },
+    {
+      "id": "ah_3acd22472d644b568a400cb7cf11fb83",
+      "outcome": "WIN",
+      "ab_verdict": "A>B",
+      "ba_verdict": "B>A",
+      "cand_words": 310,
+      "ref_words": 192
+    },
+    {
+      "id": "ah_cf475b3e080441dcab5873a3f2443998",
+      "outcome": "WIN",
+      "ab_verdict": "A>B",
+      "ba_verdict": "B>A",
+      "cand_words": 119,
+      "ref_words": 119
+    },
+    {
+      "id": "ah_3f8944d676204a43b989823e6b2dcd79",
+      "outcome": "LOSS",
+      "ab_verdict": "B>A",
+      "ba_verdict": "A>B",
+      "cand_words": 136,
+      "ref_words": 146
+    },
+    {
+      "id": "ah_595fc95fe8994611840e9104c1debff1",
+      "outcome": "TIE",
+      "ab_verdict": "A>>B",
+      "ba_verdict": "A>>B",
+      "cand_words": 963,
+      "ref_words": 830
+    },
+    {
+      "id": "ah_20c9d951035f4b778d201db3859786c9",
+      "outcome": "TIE",
+      "ab_verdict": "A=B",
+      "ba_verdict": "A=B",
+      "cand_words": 269,
+      "ref_words": 210
+    },
+    {
+      "id": "ah_8390e603a832424694dde9fb4f31ba71",
+      "outcome": "LOSS",
+      "ab_verdict": "B>A",
+      "ba_verdict": "A>B",
+      "cand_words": 261,
+      "ref_words": 352
+    },
+    {
+      "id": "ah_04ba0aeb79524f6c8520d47cada34f25",
+      "outcome": "LOSS",
+      "ab_verdict": "B>A",
+      "ba_verdict": "A>B",
+      "cand_words": 169,
+      "ref_words": 184
+    },
+    {
+      "id": "ah_8630c94637ac4d9fa5b2c1e734473c7b",
+      "outcome": "TIE",
+      "ab_verdict": "A>B",
+      "ba_verdict": "A>B",
+      "cand_words": 468,
+      "ref_words": 427
+    },
+    {
+      "id": "ah_1d725bee4b724e50aa5317f5adcaca9f",
+      "outcome": "TIE",
+      "ab_verdict": "A=B",
+      "ba_verdict": "A=B",
+      "cand_words": 34,
+      "ref_words": 25
+    },
+    {
+      "id": "ah_bacdffab13764cf4b748fc9de2cb3d5c",
+      "outcome": "WIN",
+      "ab_verdict": "A>>B",
+      "ba_verdict": "B>A",
+      "cand_words": 245,
+      "ref_words": 268
+    },
+    {
+      "id": "ah_505072244df94c189451b43b3e6bb551",
+      "outcome": "TIE",
+      "ab_verdict": "A>B",
+      "ba_verdict": "A>B",
+      "cand_words": 356,
+      "ref_words": 259
+    },
+    {
+      "id": "ah_497220429896442b97b50252457e24e4",
+      "outcome": "WIN",
+      "ab_verdict": "A>B",
+      "ba_verdict": "A=B",
+      "cand_words": 1594,
+      "ref_words": 741
+    },
+    {
+      "id": "ah_0c74645c3386490e9d26bb12ab068826",
+      "outcome": "LOSS",
+      "ab_verdict": "B>A",
+      "ba_verdict": "A>B",
+      "cand_words": 89,
+      "ref_words": 115
+    },
+    {
+      "id": "ah_01f0684ccac74fdea8f21080cb61d591",
+      "outcome": "LOSS",
+      "ab_verdict": "A>B",
+      "ba_verdict": "A>>B",
+      "cand_words": 823,
+      "ref_words": 700
+    },
+    {
+      "id": "ah_625ae82774d34bed8372c5c7a516857c",
+      "outcome": "WIN",
+      "ab_verdict": "A>B",
+      "ba_verdict": "B>A",
+      "cand_words": 159,
+      "ref_words": 96
+    },
+    {
+      "id": "ah_8bd1aaae64784e349dc40a07369d54dc",
+      "outcome": "LOSS",
+      "ab_verdict": "B>A",
+      "ba_verdict": "A=B",
+      "cand_words": 728,
+      "ref_words": 626
+    },
+    {
+      "id": "ah_4bb68ae6141e4b4ba50179a31b46ae46",
+      "outcome": "TIE",
+      "ab_verdict": "A=B",
+      "ba_verdict": "A=B",
+      "cand_words": 85,
+      "ref_words": 71
+    },
+    {
+      "id": "ah_37a2cff322ff43e081108abd5913d8e4",
+      "outcome": "TIE",
+      "ab_verdict": "A>B",
+      "ba_verdict": "A>B",
+      "cand_words": 187,
+      "ref_words": 181
+    },
+    {
+      "id": "ah_3ff3ef49d06743d7a9f993507b262e66",
+      "outcome": "TIE",
+      "ab_verdict": "A>B",
+      "ba_verdict": "A>B",
+      "cand_words": 624,
+      "ref_words": 616
+    },
+    {
+      "id": "ah_36ce050947ae43beb61cb4c8f9c43146",
+      "outcome": "LOSS",
+      "ab_verdict": "B>A",
+      "ba_verdict": "A>B",
+      "cand_words": 256,
+      "ref_words": 304
+    },
+    {
+      "id": "ah_7ef923a6af7e4b8480fde56cae992497",
+      "outcome": "TIE",
+      "ab_verdict": "B>A",
+      "ba_verdict": "B>A",
+      "cand_words": 678,
+      "ref_words": 689
+    },
+    {
+      "id": "ah_7957dc0515bc4cc0a258691b9a91994e",
+      "outcome": "WIN",
+      "ab_verdict": "A>B",
+      "ba_verdict": "B>A",
+      "cand_words": 339,
+      "ref_words": 394
+    },
+    {
+      "id": "ah_b26d8c58eaa04b1f8e7e88da9ddd4ed9",
+      "outcome": "LOSS",
+      "ab_verdict": "B>A",
+      "ba_verdict": "A>B",
+      "cand_words": 171,
+      "ref_words": 295
+    },
+    {
+      "id": "ah_ed3077a3443a4cf88233f5bc636e7394",
+      "outcome": "WIN",
+      "ab_verdict": "A>>B",
+      "ba_verdict": "B>A",
+      "cand_words": 1079,
+      "ref_words": 549
+    },
+    {
+      "id": "ah_89fde41f431e4ab2bd14c28713891a6d",
+      "outcome": "TIE",
+      "ab_verdict": "A>B",
+      "ba_verdict": "A>B",
+      "cand_words": 114,
+      "ref_words": 136
+    },
+    {
+      "id": "ah_98312077a1a54be0a116fde4156f6cf1",
+      "outcome": "WIN",
+      "ab_verdict": "A>B",
+      "ba_verdict": "B>A",
+      "cand_words": 100,
+      "ref_words": 39
+    },
+    {
+      "id": "ah_a309b458a5db427f974f305c95638204",
+      "outcome": "TIE",
+      "ab_verdict": "A>B",
+      "ba_verdict": "A>B",
+      "cand_words": 209,
+      "ref_words": 233
+    },
+    {
+      "id": "ah_625671c99d6d4cf3984165ca9b11c410",
+      "outcome": "TIE",
+      "ab_verdict": "A>B",
+      "ba_verdict": "A>B",
+      "cand_words": 174,
+      "ref_words": 190
+    },
+    {
+      "id": "ah_5715cb67b49e4d29bcf462eb44eb0e4e",
+      "outcome": "TIE",
+      "ab_verdict": "A=B",
+      "ba_verdict": "A=B",
+      "cand_words": 86,
+      "ref_words": 97
+    },
+    {
+      "id": "ah_5601c90549f04bb09adbce4a2df4a062",
+      "outcome": "LOSS",
+      "ab_verdict": "B>A",
+      "ba_verdict": "A>>B",
+      "cand_words": 288,
+      "ref_words": 338
+    },
+    {
+      "id": "ah_a6663c7dc9394ddc8a8c7b58cf3a9c09",
+      "outcome": "TIE",
+      "ab_verdict": "A=B",
+      "ba_verdict": "A=B",
+      "cand_words": 66,
+      "ref_words": 50
+    },
+    {
+      "id": "ah_51139d7be0fe4a07bc2d577614ac4487",
+      "outcome": "LOSS",
+      "ab_verdict": "B>A",
+      "ba_verdict": "A>B",
+      "cand_words": 598,
+      "ref_words": 536
+    },
+    {
+      "id": "ah_ba51d695050d4c2fb9de4961b70eea97",
+      "outcome": "WIN",
+      "ab_verdict": "A>B",
+      "ba_verdict": "B>A",
+      "cand_words": 128,
+      "ref_words": 102
+    },
+    {
+      "id": "ah_73e362946f0d45968fbdb933507f25fb",
+      "outcome": "LOSS",
+      "ab_verdict": "B>A",
+      "ba_verdict": "A>B",
+      "cand_words": 222,
+      "ref_words": 219
+    },
+    {
+      "id": "ah_beefc3c330484a25b1f49ae18002084e",
+      "outcome": "LOSS",
+      "ab_verdict": "B>A",
+      "ba_verdict": "A>B",
+      "cand_words": 200,
+      "ref_words": 255
+    },
+    {
+      "id": "ah_67f53a2842ec4e958506afa8fc66bdb0",
+      "outcome": "WIN",
+      "ab_verdict": "A=B",
+      "ba_verdict": "B>A",
+      "cand_words": 1016,
+      "ref_words": 926
+    },
+    {
+      "id": "ah_6e9234b3b6994b908b48a5e43fe8d2a9",
+      "outcome": "WIN",
+      "ab_verdict": "A>B",
+      "ba_verdict": "B>A",
+      "cand_words": 786,
+      "ref_words": 924
+    },
+    {
+      "id": "ah_3801e82e67a34ee3aaab0227342bcc2b",
+      "outcome": "WIN",
+      "ab_verdict": "A>B",
+      "ba_verdict": "B>A",
+      "cand_words": 222,
+      "ref_words": 76
+    },
+    {
+      "id": "ah_4a0cf903c61b47ceb49166b591c703d5",
+      "outcome": "LOSS",
+      "ab_verdict": "B>A",
+      "ba_verdict": "A>>B",
+      "cand_words": 256,
+      "ref_words": 259
+    },
+    {
+      "id": "ah_c56138f3f1684389a7629d73687a025b",
+      "outcome": "LOSS",
+      "ab_verdict": "B>A",
+      "ba_verdict": "A>>B",
+      "cand_words": 208,
+      "ref_words": 356
+    },
+    {
+      "id": "ah_e53db29f0a0f49c7904225a74d80dacb",
+      "outcome": "TIE",
+      "ab_verdict": "A=B",
+      "ba_verdict": "A=B",
+      "cand_words": 31,
+      "ref_words": 31
+    },
+    {
+      "id": "ah_91a347c8b48e49baa17fe8c5939e2d19",
+      "outcome": "WIN",
+      "ab_verdict": "A>B",
+      "ba_verdict": "B>A",
+      "cand_words": 68,
+      "ref_words": 49
+    }
+  ]
+}

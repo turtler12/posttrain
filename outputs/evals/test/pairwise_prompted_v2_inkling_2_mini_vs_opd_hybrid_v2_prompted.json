@@ -1,0 +1,163 @@
+{
+  "cand_name": "prompted_v2_inkling_2_mini",
+  "ref_name": "opd_hybrid_v2_prompted",
+  "n": 15,
+  "wins": 6,
+  "losses": 1,
+  "ties": 8,
+  "raw_win_rate": 0.667,
+  "length_controlled_win_rate": 0.642,
+  "position_consistency": 0.467,
+  "details": [
+    {
+      "id": "hazyresearch-2026-11-25-platos-key",
+      "outcome": "WIN",
+      "ab_winner": "A",
+      "ba_winner": "B",
+      "cand_words": 1890,
+      "ref_words": 1474,
+      "ab_reason": "Draft A reads more like a publishable research blog post: it has a stronger narrative arc, better pacing, and more genuine technical intuition, especially in how it motivates factual recall as a key-value mechanism and interprets the self-swap baseline, chaining, and dark-memory results. Draft B is competent and clear, but its prose feels more report-like and occasionally formulaic, with less of the vivid, cohesive voice that makes A feel like a senior researcher explaining why the result is surprising and what it changes. Both cover the core experiments, but A does a better job turning the brief into an intellectually substantive argument rather than a polished summary.",
+      "ba_reason": "Draft B reads more like a publishable research blog post: it has a stronger narrative arc, more natural transitions, and a clearer sense of why each experiment changes the reader’s beliefs rather than just enumerating results. Draft A is solid and technically accurate, but it feels more like a well-organized lab memo, with some slightly mechanical sectioning and a few phrases that flatten the intellectual momentum. Both cover the core findings, but Draft B better integrates mechanism, evidence, and implication into a cohesive human research voice that a senior ML audience would actually want to keep reading."
+    },
+    {
+      "id": "thinkingmachines-lora",
+      "outcome": "TIE",
+      "ab_winner": "B",
+      "ba_winner": "B",
+      "cand_words": 1969,
+      "ref_words": 1563,
+      "ab_reason": "Draft B is the stronger, more publishable piece: it has a clearer throughline, better pacing, and more natural research-blog prose, with sharper framing of the central claim and cleaner transitions from empirical result to interpretation. Draft A is competent and technically faithful, but it reads more like an organized expansion of the brief, with more formulaic sectioning and slightly more generic explanatory filler. Both cover the same substance, but B feels more like a senior researcher explaining what changed their mind and why the result matters.",
+      "ba_reason": "Draft B is more publishable: it has a clearer narrative arc, better transitions, and more of the explanatory connective tissue that makes the empirical claims feel motivated rather than merely enumerated. Draft A is competent and technically faithful, but it reads more like a cleaned-up lab memo, with terser sectioning and less synthesis around why each result changes the reader’s mental model. Both cover the same substance, but B does a better job of turning the brief into an actual research blog post with stronger voice, framing, and honest discussion of caveats."
+    },
+    {
+      "id": "thinkingmachines-the-future-worth-building-is-human",
+      "outcome": "TIE",
+      "ab_winner": "B",
+      "ba_winner": "B",
+      "cand_words": 1370,
+      "ref_words": 1382,
+      "ab_reason": "Draft B reads more like a publishable research essay: the prose is slightly more natural and controlled, with cleaner transitions and a stronger sense of an author thinking through the argument rather than mechanically restating the brief. Draft A is competent, but it leans more on manifesto-style phrasing and repeated thesis sentences, which makes it feel a bit more templated. Neither draft goes especially deep on mechanisms or experiments, but B does a better job of grounding the claims in concrete stakes and preserving a coherent human voice throughout.",
+      "ba_reason": "Draft B reads slightly more like a polished research essay: its throughline is clearer, transitions are smoother, and several paragraphs develop the central-planning analogy with more confidence and less memo-like staging. Draft A is solid, but its prose more often mirrors the brief in a schematic way (\"The argument has three parts,\" repeated thesis-restatement), which makes it feel closer to an organized internal memo than a publishable blog post. Both have similar technical content, but B better integrates the claims into a cohesive narrative and lands as the more readable, senior-researcher-facing piece."
+    },
+    {
+      "id": "sophielwang-sensory",
+      "outcome": "WIN",
+      "ab_winner": "A",
+      "ba_winner": "B",
+      "cand_words": 906,
+      "ref_words": 802,
+      "ab_reason": "Draft A reads more like a publishable research blog post: it has a smoother narrative arc, better transitions, and more genuine interpretive voice around why the generative-vs-single-pass distinction matters mechanistically. Draft B is competent and accurate, but its sectioned structure and shorter, more declarative paragraphs feel closer to a cleaned-up memo, with less synthesis and less of the vivid explanatory texture that makes A feel human-authored. Both cover the core results, but A does more to connect the experiments to the broader claim about inference-time steerability of cross-modal alignment.",
+      "ba_reason": "Draft B reads more like a publishable research explainer: it has a smoother narrative arc, better transitions, and more genuine technical intuition about why the generative-vs-single-pass distinction matters, rather than just enumerating findings. Draft A is competent but feels more like a structured summary of the brief, with section-by-section restatement and slightly more mechanical prose. Both are accurate, but B is more cohesive, interpretive, and closer to a senior researcher’s blog voice."
+    },
+    {
+      "id": "anthropic_persona-vectors",
+      "outcome": "WIN",
+      "ab_winner": "A",
+      "ba_winner": "B",
+      "cand_words": 1201,
+      "ref_words": 1141,
+      "ab_reason": "Draft A reads more like a publishable research blog post because it has a stronger narrative arc, more natural prose, and better-developed technical intuition—especially in the sections on predictive monitoring and the \"vaccine\" mechanism for preventative steering. Draft B is clear and competent, but it feels more like a well-organized summary memo: flatter sentence rhythms, more direct brief-to-prose translation, and less of the reflective framing that makes a senior researcher want to keep reading. Both cover the core results, but A does a better job of explaining why the findings matter and where the real conceptual novelty lies.",
+      "ba_reason": "Draft B is more publishable: it has a stronger narrative arc, smoother transitions, and a more natural human research voice, especially in how it motivates the problem and lingers on the counterintuitive preventative-steering mechanism. Draft A is clear and competent, but it reads more like a polished summary memo, with slightly more formulaic sectioning and brief-like phrasing. Both cover the technical content well, but Draft B does a better job of turning the results into an argument a senior ML researcher would actually want to read."
+    },
+    {
+      "id": "anthropic_golden-gate-claude",
+      "outcome": "LOSS",
+      "ab_winner": "B",
+      "ba_winner": "A",
+      "cand_words": 610,
+      "ref_words": 539,
+      "ab_reason": "Draft B reads more like a publishable research blog post: it has a cleaner narrative arc, sharper sentence-level control, and a more natural human voice, especially in lines like \"The model still answered your question. It just answered it through the bridge.\" Draft A is solid and technically accurate, but it feels slightly more memo-like and repetitive, with more explicit brief-echoing and heavier explanatory scaffolding. Both cover the same substance, but B better balances accessibility, causal interpretability framing, and honest caveats in a way a senior ML researcher would be comfortable publishing.",
+      "ba_reason": "Draft A reads more like a publishable research blog post: it has a cleaner narrative arc, sharper prose, and a more natural human voice, especially in lines like \"It just answered it through the bridge\" and the concise explanation of why intervention matters. Draft B is solid and slightly more expansive, but it feels more memo-like and explanatory-by-obligation, with some phrasing that sounds closer to polished assistant prose than lived researcher intuition. Both cover the technical distinction from prompting/fine-tuning, but A lands the causal-steering point with more clarity and editorial confidence."
+    },
+    {
+      "id": "anthropic_decomposing-language-models-into-understandable-components",
+      "outcome": "TIE",
+      "ab_winner": "B",
+      "ba_winner": "B",
+      "cand_words": 700,
+      "ref_words": 763,
+      "ab_reason": "Draft B reads more like a real research explainer: it has a steadier argumentative arc, adds small but meaningful bits of interpretation beyond the brief (for example why the autointerpretability result is the more interesting validation, and what feature splitting buys you), and sounds less like a polished summary memo. Draft A is clear and competent, but its prose is more generic and slogan-like, with several sentences that feel like brief-to-blog paraphrase rather than an author thinking on the page. Both are technically accurate, but B has slightly more intellectual texture and is closer to something a senior ML researcher would actually publish and read.",
+      "ba_reason": "Draft B is slightly more publishable: both drafts are clear and technically faithful, but B has a smoother narrative arc and more natural prose, with cleaner transitions from motivation to polysemanticity to validation to steering. Draft A is solid and a bit punchier in places, but it reads more like a careful summary memo, whereas B better sustains an authentic research-explainer voice while still covering the key mechanisms, evidence, and caveats. Neither goes especially deep beyond the brief, but B feels more like something a senior ML researcher would actually read as a polished blog post."
+    },
+    {
+      "id": "anthropic_statistical-approach-to-model-evals",
+      "outcome": "WIN",
+      "ab_winner": "A",
+      "ba_winner": "B",
+      "cand_words": 1411,
+      "ref_words": 1044,
+      "ab_reason": "Draft A reads more like a publishable research blog post: it has a stronger narrative spine, more confident human editorial judgment, and better transitions between the statistical ideas, so the piece feels argued rather than merely organized. It also does more to explain why each recommendation matters in practice, with sharper phrasing around failure modes and variance reduction. Draft B is competent and clear, but it tracks the brief more mechanically and feels closer to a polished summary memo than an original research explainer a senior ML researcher would seek out.",
+      "ba_reason": "Draft B is more publishable: it has a stronger human research voice, smoother argumentative flow, and more genuine interpretive commentary about why each statistical tool changes what conclusions you can draw. Draft A is competent and clear, but it reads closer to a well-organized summary of the brief, whereas Draft B more often turns the methods into a coherent perspective on evals as measurement. Both cover the same technical ground, but Draft B does a better job connecting mechanisms, consequences, and practical recommendations in a way a senior ML researcher would actually want to read."
+    },
+    {
+      "id": "anthropic_persona-selection-model",
+      "outcome": "TIE",
+      "ab_winner": "B",
+      "ba_winner": "B",
+      "cand_words": 1173,
+      "ref_words": 1061,
+      "ab_reason": "Draft B reads more like a publishable research blog post: it has a stronger narrative arc, cleaner conceptual progression from pretraining to post-training to emergent misalignment, and more moments of genuine technical interpretation rather than simply restating the brief. Draft A is competent and clear, but it feels slightly more schematic and repetitive, with more explicit signposting of the thesis instead of developing it through argument. Both are solid, but B better captures an authentic human research voice and gives the core mechanism more intellectual texture.",
+      "ba_reason": "Draft B is more publishable: it has a clearer narrative arc, smoother transitions, and a more natural research-blog voice, whereas Draft A sometimes reads like a direct expansion of the brief with slightly repetitive declarative scaffolding. Both cover the same technical content, but B does a better job of motivating the puzzle, explaining the mechanism, and tying the emergent misalignment example back to the core theory in a way that feels like an actual researcher guiding the reader. A is solid, but B feels more cohesive and less memo-like."
+    },
+    {
+      "id": "anthropic_end-subset-conversations",
+      "outcome": "TIE",
+      "ab_winner": "B",
+      "ba_winner": "B",
+      "cand_words": 582,
+      "ref_words": 565,
+      "ab_reason": "Draft B reads more like a publishable research blog post: it has a clearer argumentative spine, better transitions, and a more natural human voice rather than sounding like a polished paraphrase of the brief. Both drafts cover the same facts, but B does more interpretive work around uncertainty, evidence quality, and the design asymmetry, which gives it more intellectual substance and honesty about limitations. Draft A is competent, but its cadence is slightly more mechanical and summary-like, whereas B feels more like a senior researcher explaining why this intervention is worth taking seriously.",
+      "ba_reason": "Draft B reads more like a publishable research blog post: it has a clearer narrative arc, stronger sentence-level rhythm, and a more confident human editorial voice rather than sounding like a careful paraphrase of the brief. Both drafts cover the same facts and limitations, but B does a better job of turning them into an argument about hedging under uncertainty, whereas A feels slightly more memo-like and mechanically structured despite one strong closing line. On technical substance they are close, but B integrates the evidence, guardrails, and motivation more cohesively, making it more compelling to a senior ML research audience."
+    },
+    {
+      "id": "anthropic_deprecation-updates-opus-3",
+      "outcome": "TIE",
+      "ab_winner": "B",
+      "ba_winner": "B",
+      "cand_words": 1044,
+      "ref_words": 912,
+      "ab_reason": "Draft B reads more like a publishable research blog post: the prose is tighter, more natural, and has a clearer argumentative arc rather than feeling like a faithful expansion of the brief. It also does a better job of surfacing the genuinely uncomfortable parts of the policy—especially welfare uncertainty and the non-routine nature of Opus 3's retirement—without lapsing into generic memo language. Draft A is competent and coherent, but its section-by-section scaffolding and repeated framing phrases feel more templated and assistant-like, with slightly less distinctive narrative energy.",
+      "ba_reason": "Draft B is slightly more publishable: both drafts cover the same facts and have a similar structure, but B reads more like a deliberate research blog post rather than a cleaned-up memo. Its prose has better connective tissue and a stronger sense of argument—especially in the framing of deprecation as a capacity decision with real epistemic and welfare tradeoffs—while still acknowledging uncertainty and limitations honestly. Draft A has a few vivid lines, but overall it feels more list-derived and mechanically segmented, whereas Draft B sustains a more cohesive human editorial voice throughout."
+    },
+    {
+      "id": "anthropic_forecasting-rare-behaviors",
+      "outcome": "WIN",
+      "ab_winner": "A",
+      "ba_winner": "B",
+      "cand_words": 953,
+      "ref_words": 881,
+      "ab_reason": "Draft A reads more like a publishable research blog post: it has a stronger narrative arc, more confident prose, and better connective tissue between the statistical idea, the empirical results, and the practical implications for deployment decisions. Draft B is clear and competent, but its sectioned structure and phrasing feel more like a polished technical memo; it explains the method faithfully without adding as much human research intuition or momentum. Both cover the same facts, but A better synthesizes them into an argument a senior ML researcher would actually want to read.",
+      "ba_reason": "Draft B is more publishable: it has a smoother narrative arc, stronger transitions, and a more confident research-blog voice that explains why the power-law result changes how one should think about evals, rather than just enumerating findings. Draft A is solid and technically accurate, but it reads more like a careful summary memo, with more explicit signposting and slightly flatter prose. Both cover the same evidence, but B better integrates the experiments into a coherent argument and feels closer to something a senior ML researcher would actually choose to publish."
+    },
+    {
+      "id": "anthropic_measuring-pace-of-ai-development",
+      "outcome": "TIE",
+      "ab_winner": "B",
+      "ba_winner": "B",
+      "cand_words": 2463,
+      "ref_words": 2090,
+      "ab_reason": "Draft B reads more like a publishable research blog post: it has a cleaner argumentative spine, better pacing, and more natural transitions from motivation to method to limitations without sounding like it is mechanically unpacking the brief. Draft A is competent and detailed, but its prose feels more memo-like and repetitive, with section scaffolding that foregrounds structure over insight. Both cover the technical content well, but Draft B does a better job of making the measurements feel intellectually motivated and policy-relevant while still being honest about methodological weaknesses.",
+      "ba_reason": "Draft B is more publishable: it has a clearer narrative arc, stronger transitions, and reads like a researcher explaining why these measurements matter rather than mechanically unpacking a brief. Draft A is competent and detailed, but its prose feels more templated and list-like, with repeated scaffolding ('why / method / what a developer could report') that makes it read closer to an organized memo. Both preserve the technical substance, but Draft B does a better job integrating limitations, policy relevance, and methodological detail into a cohesive human research voice."
+    },
+    {
+      "id": "anthropic_influence-functions",
+      "outcome": "TIE",
+      "ab_winner": "B",
+      "ba_winner": "B",
+      "cand_words": 890,
+      "ref_words": 864,
+      "ab_reason": "Draft B is slightly more publishable: both drafts are competent and closely track the brief, but B reads less like a stitched summary and more like a researcher explaining a result with some judgment about what is central, what is evidence, and what remains uncertain. Its limitations section adds real intellectual honesty and technical framing rather than just recapping findings, while A feels more like a polished memo with cleaner prose but less independent synthesis. Neither draft has especially vivid voice, but B better approximates the substance and caution a senior ML researcher would want in a research blog post.",
+      "ba_reason": "Draft B reads more like a publishable research explainer: it has a stronger narrative arc, more natural sentence-level rhythm, and a clearer sense of why the method matters beyond restating the setup. Both drafts cover similar technical content, but A feels more like a competent structured summary, while B adds more genuine interpretive framing (for example around capability forecasting, abstraction, and what scale changes mechanistically) without slipping into generic memo prose. B is the one a senior ML researcher would be more likely to read through as an actual blog post rather than a polished brief expansion."
+    },
+    {
+      "id": "anthropic_bloom",
+      "outcome": "WIN",
+      "ab_winner": "A",
+      "ba_winner": "B",
+      "cand_words": 1153,
+      "ref_words": 1001,
+      "ab_reason": "Draft A reads more like a publishable research blog post: it has a stronger narrative arc, more distinctive prose, and better technical intuition about why each design choice matters rather than merely enumerating pipeline stages. Draft B is clear and competent, but it feels closer to a structured summary of the brief, with more generic section-by-section exposition and less of the mechanistic commentary and editorial judgment that make A feel human-written. Both cover the core facts, but A does a better job connecting validation, robustness, and the self-preferential-bias case study into an argument a senior ML researcher would actually want to read.",
+      "ba_reason": "Draft B reads more like a publishable research blog post: it has a stronger narrative arc, clearer technical intuition about why each pipeline stage exists, and more natural transitions from mechanism to validation to implications. Draft A is competent and accurate, but it feels closer to a cleaned-up brief summary, with more mechanical sectioning and less interpretive substance. Both cover the same facts, but B better explains tradeoffs and limitations in a voice a senior ML researcher would plausibly write and want to read."
+    }
+  ]
+}

@@ -1,0 +1,3515 @@
+{
+  "summary": {
+    "benchmark": "writingbench_acad_eng_en",
+    "n": 100,
+    "judge_model": "gpt-4.1",
+    "wb_score_10pt": 8.182,
+    "avg_words": 1216.5,
+    "avg_slop_per_1k": 2.009,
+    "avg_bold_colon_bullets": 0.58,
+    "corpus_distinct_3": 0.904,
+    "repeated_opening_trigrams": 28
+  },
+  "per_item": [
+    {
+      "id": "wb_652",
+      "domain2": "Literature Review",
+      "wb_score_10pt": 7.8,
+      "criteria_scores": [
+        {
+          "name": "Research Comprehensiveness",
+          "score": 8,
+          "reason": "The response thoroughly covers technical, data, security, standards, governance, and implementation measures, with only minor omissions in sector-specific technical details."
+        },
+        {
+          "name": "Academic Rigor and Structure",
+          "score": 8,
+          "reason": "The analysis is logically organized, maintains a scholarly tone, and demonstrates critical engagement, though it lacks explicit citation formatting expected in a thesis literature review."
+        },
+        {
+          "name": "Content Depth and Specificity",
+          "score": 7,
+          "reason": "The response provides substantial technical detail and precise explanations for most domains, but could offer more concrete examples and deeper specificity, especially regarding implementation standards."
+        },
+        {
+          "name": "Critical Analysis of Current Research",
+          "score": 8,
+          "reason": "The response critically evaluates research trends, identifies gaps and future directions, and discusses methodological shifts, though it could further compare competing frameworks or offer more nuanced critiques."
+        },
+        {
+          "name": "Contextualization and Relevance",
+          "score": 8,
+          "reason": "The analysis effectively situates smart city standards within broader urban development and policy contexts, maintaining relevance to the thesis, but could further elaborate on societal impacts and equity considerations."
+        }
+      ],
+      "word_count": 1189,
+      "slop_per_1k": 0.0,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_12",
+      "domain2": "Introduction",
+      "wb_score_10pt": 9.6,
+      "criteria_scores": [
+        {
+          "name": "Relevance_to_Query",
+          "score": 10,
+          "reason": "The response thoroughly addresses all aspects of the prompt, including a clear introduction, detailed explanation of IoT security threats, comprehensive technical analysis of current protection solutions and their limitations, and a seamless transition to the proposed innovative method."
+        },
+        {
+          "name": "Technical_Accuracy_and_Depth",
+          "score": 10,
+          "reason": "The response demonstrates expert-level technical depth and accuracy, providing precise explanations of firmware hardening, access control, encryption, their limitations, and the technical mechanisms of the proposed solution."
+        },
+        {
+          "name": "Contextualization_of_Personal_Experience",
+          "score": 8,
+          "reason": "The response effectively integrates the author's frontline experience and specific incidents to illustrate the significance of IoT security challenges, though it could more explicitly reference the author's direct involvement in the described scenarios."
+        },
+        {
+          "name": "Structural_Coherence_and_Flow",
+          "score": 10,
+          "reason": "The introduction is exceptionally well-structured, with logical progression and seamless transitions from threats to solutions to the proposed innovation, creating a compelling narrative arc."
+        },
+        {
+          "name": "Innovation_Presentation",
+          "score": 10,
+          "reason": "The proposed method is presented with clear technical detail and compelling comparative advantages, directly addressing the limitations of existing solutions and persuasively establishing its significance."
+        }
+      ],
+      "word_count": 727,
+      "slop_per_1k": 1.41,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_3",
+      "domain2": "Paper Outline",
+      "wb_score_10pt": 9.6,
+      "criteria_scores": [
+        {
+          "name": "Technical Depth and Rigor",
+          "score": 9,
+          "reason": "The outline demonstrates expert-level understanding of traffic signal optimization, embedded control, and real-time systems, integrating advanced engineering concepts and terminology throughout."
+        },
+        {
+          "name": "Project Case Integration",
+          "score": 10,
+          "reason": "The outline seamlessly incorporates all relevant aspects of the AT89C51-based project, including hardware, software, circuit design, and deployment context, with precise technical detail."
+        },
+        {
+          "name": "Innovation and Algorithm Emphasis",
+          "score": 9,
+          "reason": "Technical innovation and algorithmic optimization are emphasized with dedicated sections on improvements, real-time control, and comparative analysis, though the outline could specify more about cutting-edge algorithmic techniques."
+        },
+        {
+          "name": "Academic Structure and Formatting",
+          "score": 10,
+          "reason": "The outline meticulously follows journal requirements, with exemplary hierarchical organization, all required sections, and explicit formatting and submission notes."
+        },
+        {
+          "name": "Professional Audience Appropriateness",
+          "score": 10,
+          "reason": "The content is perfectly calibrated for professional traffic engineers, balancing theoretical depth and practical engineering application with consistently sophisticated technical discourse."
+        }
+      ],
+      "word_count": 1026,
+      "slop_per_1k": 0.0,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_491",
+      "domain2": "Internship Report",
+      "wb_score_10pt": 9.8,
+      "criteria_scores": [
+        {
+          "name": "Internship Content Relevance",
+          "score": 10,
+          "reason": "All provided internship details are expertly integrated into a comprehensive narrative that thoroughly addresses construction planning, site safety management, and material scheduling with clear civil engineering context."
+        },
+        {
+          "name": "Case Study Development",
+          "score": 9,
+          "reason": "Both case studies are comprehensively structured, detailing background, objectives, challenges, solutions, and reflections, with sophisticated civil engineering insights and clear demonstration of the intern's role and outcomes; only minor quantitative specifics are left as placeholders."
+        },
+        {
+          "name": "Report Structure Adherence",
+          "score": 10,
+          "reason": "The report impeccably follows the requested structure with perfectly delineated chapters and sections, optimal content distribution, and excellent organization."
+        },
+        {
+          "name": "Technical Precision and Academic Tone",
+          "score": 10,
+          "reason": "The writing is consistently formal, precise, and employs advanced civil engineering terminology and academic discourse suitable for university review."
+        },
+        {
+          "name": "Alignment with Academic Background",
+          "score": 10,
+          "reason": "The content is perfectly tailored to the undergraduate civil engineering context, expertly connecting practical experiences to academic learning and career development."
+        }
+      ],
+      "word_count": 2110,
+      "slop_per_1k": 2.08,
+      "bold_colon_bullets": 3
+    },
+    {
+      "id": "wb_958",
+      "domain2": "Defense Script",
+      "wb_score_10pt": 7.8,
+      "criteria_scores": [
+        {
+          "name": "Comprehensive Project Coverage",
+          "score": 8,
+          "reason": "The speech thoroughly covers all required sections with good depth, including background, innovations, economic and environmental analyses, user cases, and future prospects, though some areas (e.g., user cases and future prospects) could be more detailed and specific."
+        },
+        {
+          "name": "Technical Accuracy and Integration",
+          "score": 8,
+          "reason": "The response accurately integrates BIM, IoT, intelligent monitoring, and other referenced technologies with clear explanations, though some technical details (e.g., specific implementation challenges or integration nuances) could be further elaborated."
+        },
+        {
+          "name": "Economic and Environmental Analysis Depth",
+          "score": 7,
+          "reason": "The economic and environmental analyses are detailed and include quantitative estimates, but lack the rigor of full lifecycle cost analysis, sensitivity analysis, or comprehensive environmental metrics expected at the highest level."
+        },
+        {
+          "name": "Speaker Role Integration and Persuasiveness",
+          "score": 8,
+          "reason": "The speaker's role as project leader/engineer is clearly established and referenced throughout, and the speech is highly persuasive, though it could further anticipate and address potential objections for maximum impact."
+        },
+        {
+          "name": "Structure, Length, and Communication Effectiveness",
+          "score": 8,
+          "reason": "The speech is well-structured, logically organized, and communicates clearly with appropriate terminology; however, it is notably under the 3000-word requirement (closer to 2000 words), which limits the depth and comprehensiveness."
+        }
+      ],
+      "word_count": 2287,
+      "slop_per_1k": 0.0,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_18",
+      "domain2": "Introduction",
+      "wb_score_10pt": 8.6,
+      "criteria_scores": [
+        {
+          "name": "Research Focus Alignment",
+          "score": 9,
+          "reason": "The response maintains a strong focus on smart agriculture development in Suqian City, using Tianwa Smart Industrial Park as the central case and addressing all key research components with only minor omissions in broader regional implications."
+        },
+        {
+          "name": "Technical Depth and Accuracy",
+          "score": 9,
+          "reason": "The response provides detailed, accurate descriptions of smart agriculture technologies and their implementation at Tianwa, including specific systems, quantitative outcomes, and technical processes."
+        },
+        {
+          "name": "Case Study Effectiveness",
+          "score": 8,
+          "reason": "Tianwa is effectively used as a case study with concrete examples and quantitative results, though the coverage could be slightly more comprehensive across all operational areas (e.g., marketing and traceability are mentioned but not deeply analyzed)."
+        },
+        {
+          "name": "Contextual Integration",
+          "score": 8,
+          "reason": "The response clearly situates Tianwa's development within the context of rural revitalization and Northern Jiangsu's challenges, but could further elaborate on theoretical frameworks and broader policy implications."
+        },
+        {
+          "name": "Structural Coherence and Academic Rigor",
+          "score": 9,
+          "reason": "The response demonstrates excellent academic structure, logical organization, and scholarly tone, with clear sections and methodological soundness appropriate for a research paper."
+        }
+      ],
+      "word_count": 849,
+      "slop_per_1k": 3.71,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_561",
+      "domain2": "Technical Documentation",
+      "wb_score_10pt": 8.0,
+      "criteria_scores": [
+        {
+          "name": "Comprehensive Project Coverage",
+          "score": 8,
+          "reason": "The report thoroughly covers all required components—background, objectives, achievements, R&D process, challenges, and future directions—with strong balance and detail, though the future improvement directions section is less developed due to the cutoff."
+        },
+        {
+          "name": "Technical Detail and Precision",
+          "score": 8,
+          "reason": "Technical processes, decision points, and protocol design are described with clear, precise terminology and appropriate specificity, though some sections could benefit from deeper methodological detail."
+        },
+        {
+          "name": "Data Presentation and Evidence",
+          "score": 7,
+          "reason": "The report integrates both quantitative and qualitative data effectively, using illustrative metrics and clear context, but lacks advanced data visualization or in-depth analysis that would further strengthen evidence."
+        },
+        {
+          "name": "Leadership Perspective Integration",
+          "score": 8,
+          "reason": "Personal reflections and leadership insights are well-integrated throughout, providing authentic context and evaluation, though the narrative could be further enriched with more nuanced team dynamics."
+        },
+        {
+          "name": "Alignment with Planning Document",
+          "score": 9,
+          "reason": "The report demonstrates excellent alignment with the planning document, explicitly referencing and operationalizing its guiding principles and objectives in project design and execution."
+        }
+      ],
+      "word_count": 2025,
+      "slop_per_1k": 0.0,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_718",
+      "domain2": "Internship Report",
+      "wb_score_10pt": 7.6,
+      "criteria_scores": [
+        {
+          "name": "Technical_Accuracy_and_Depth",
+          "score": 8,
+          "reason": "The report provides detailed and accurate descriptions of reaction kettle operations, safety protocols, and technical challenges with specific, well-reasoned solutions, though the discussion could be further deepened with more advanced engineering analysis."
+        },
+        {
+          "name": "Data_Analysis_and_Improvement_Proposals",
+          "score": 7,
+          "reason": "The data analysis is thorough and contextualized, with clear interpretation and feasible, technically justified improvement proposals, but lacks sophisticated statistical validation or multi-factor optimization."
+        },
+        {
+          "name": "Academic_Structure_and_Formality",
+          "score": 8,
+          "reason": "The report is well-structured with clear sections, consistently formal language, logical organization, and appropriate length and formatting for a professional internship report."
+        },
+        {
+          "name": "Professional_Reflection_and_Career_Development",
+          "score": 7,
+          "reason": "The reflection is thoughtful and identifies multiple skills enhanced with meaningful insights and specific examples, but the narrative could be more profound and explicitly connected to a detailed career trajectory."
+        },
+        {
+          "name": "Adherence_to_Query_Requirements_and_Comprehensiveness",
+          "score": 8,
+          "reason": "The report addresses all major components of the prompt, integrates the provided operational guidelines, and covers reaction kettle operations comprehensively, though the final section is truncated and could be more exhaustive."
+        }
+      ],
+      "word_count": 2059,
+      "slop_per_1k": 0.0,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_767",
+      "domain2": "Defense Script",
+      "wb_score_10pt": 9.4,
+      "criteria_scores": [
+        {
+          "name": "Academic Comprehensiveness",
+          "score": 9,
+          "reason": "The script expertly addresses all required sections with clear structure, deep engagement with the paper, and nuanced analysis, though it could reference more core literature for maximal depth."
+        },
+        {
+          "name": "Personalization Effectiveness",
+          "score": 9,
+          "reason": "The script is tailored for a doctoral candidate, explicitly noting how to adapt for other backgrounds, and demonstrates expert-level field familiarity and contextual understanding."
+        },
+        {
+          "name": "Methodological Articulation",
+          "score": 10,
+          "reason": "The methodology is explained with exceptional clarity, detailing the qualitative-analytical approach, its innovation, rationale, and appropriateness for the research questions."
+        },
+        {
+          "name": "Data Reliability Analysis",
+          "score": 9,
+          "reason": "The script provides a sophisticated and transparent discussion of data limitations and reliability, anticipating criticisms and clearly distinguishing between reported statistics and empirical data."
+        },
+        {
+          "name": "Academic Communication Quality",
+          "score": 10,
+          "reason": "The script is impeccably organized, uses formal academic language, anticipates committee questions, and maintains a persuasive, defense-appropriate tone throughout."
+        }
+      ],
+      "word_count": 1361,
+      "slop_per_1k": 0.84,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_31",
+      "domain2": "Defense Presentation",
+      "wb_score_10pt": 8.2,
+      "criteria_scores": [
+        {
+          "name": "Presentation Structure Comprehensiveness",
+          "score": 9,
+          "reason": "The response delivers a meticulously organized 14-slide structure that covers all thesis components, including background, technical foundations, system architecture, innovations, comparison, security, and conclusion, with logical sequencing and balanced content distribution."
+        },
+        {
+          "name": "Technical Accuracy and Fidelity",
+          "score": 9,
+          "reason": "The technical content is highly accurate, precisely reflecting the thesis details on blockchain architecture, hybrid PoC-PBFT consensus, encrypted ledger, and security analysis, with only minor simplifications appropriate for a PPT format."
+        },
+        {
+          "name": "Visual Design and Presentation Elements",
+          "score": 7,
+          "reason": "The response suggests appropriate diagrams (e.g., system layers, consensus mechanism, comparative tables) and visual hierarchy, but lacks detailed specifications or custom diagram recommendations for each technical concept."
+        },
+        {
+          "name": "Content Prioritization and Emphasis",
+          "score": 8,
+          "reason": "The most significant thesis innovations—hybrid consensus, encrypted ledger, and comparative advantages—are clearly prioritized and emphasized, though a slightly stronger focus on the comparative analysis and security proofs could further optimize emphasis."
+        },
+        {
+          "name": "Defense Preparation Guidance",
+          "score": 8,
+          "reason": "The response provides strong defense guidance, including a suggested flow and key Q&A topics, but could be improved with more detailed strategies for addressing specialized audience questions and handling challenging technical inquiries."
+        }
+      ],
+      "word_count": 707,
+      "slop_per_1k": 4.3,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_952",
+      "domain2": "Literature Review",
+      "wb_score_10pt": 8.4,
+      "criteria_scores": [
+        {
+          "name": "Comprehensive Literature Review",
+          "score": 8,
+          "reason": "The review thoroughly covers classification, segmentation, and generation tasks with strong academic tone and substantial technical detail, but could include a slightly broader range of recent literature and nuanced discussion for a perfect score."
+        },
+        {
+          "name": "Case Study Integration",
+          "score": 9,
+          "reason": "The response masterfully incorporates and analyzes the contrast agent shortage and virtual contrast agent development, providing deep technical and contextual analysis directly tied to broader AI trends."
+        },
+        {
+          "name": "Technical Accuracy and Currency",
+          "score": 9,
+          "reason": "Technical explanations are highly accurate, use precise terminology, and focus on developments from the past five years, with only minor room for more exhaustive coverage of the latest advancements."
+        },
+        {
+          "name": "Academic Formality and Structure",
+          "score": 8,
+          "reason": "The writing is highly formal, logically organized, and suitable for academic audiences, but lacks explicit in-text citations or references that would elevate it to exemplary scholarly presentation."
+        },
+        {
+          "name": "Interdisciplinary Context and Impact",
+          "score": 8,
+          "reason": "The review provides strong interdisciplinary context, discussing clinical, economic, and some ethical aspects, but could further expand on ethical considerations and system-wide integration for a higher score."
+        }
+      ],
+      "word_count": 1271,
+      "slop_per_1k": 2.93,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_720",
+      "domain2": "Patent",
+      "wb_score_10pt": 8.2,
+      "criteria_scores": [
+        {
+          "name": "Patent Structure Adherence",
+          "score": 8,
+          "reason": "The response includes all major patent sections (abstract, claims, specification, drawings, drawing descriptions) with clear formatting and consistently formal technical language, though minor deviations in section depth and formatting are present."
+        },
+        {
+          "name": "Technical Depth and Specificity",
+          "score": 8,
+          "reason": "The response provides comprehensive technical details on materials, structural design, actuation, and control, using precise engineering terminology and equations, though some implementation details (e.g., full control algorithm code, exhaustive material specs) are not fully elaborated."
+        },
+        {
+          "name": "Innovation and Differentiation",
+          "score": 8,
+          "reason": "The novel aspects—logarithmic spiral morphology, reverse design, current-sensing control, and multi-robot arrays—are clearly articulated and differentiated from prior art, with substantial technical explanation and advantages."
+        },
+        {
+          "name": "Application Scope and Practicality",
+          "score": 8,
+          "reason": "Multiple relevant application fields are described with specific scenarios and practical considerations, though some use cases could be further detailed with implementation parameters and quantifiable benefits."
+        },
+        {
+          "name": "Reference Integration and Contextual Relevance",
+          "score": 9,
+          "reason": "The response expertly integrates the provided reference material, thoroughly applying and extending the spiral soft robot research to the gripping device context with high technical and contextual relevance."
+        }
+      ],
+      "word_count": 1890,
+      "slop_per_1k": 2.12,
+      "bold_colon_bullets": 8
+    },
+    {
+      "id": "wb_37",
+      "domain2": "Internship Report",
+      "wb_score_10pt": 7.6,
+      "criteria_scores": [
+        {
+          "name": "Language Appropriateness",
+          "score": 9,
+          "reason": "全文为流畅、专业的中文表达，术语和句式自然，完全符合中文实习报告的语言要求，仅个别地方略有论文式表达但不影响整体可读性。"
+        },
+        {
+          "name": "Internship Report Structure",
+          "score": 8,
+          "reason": "报告结构清晰，涵盖了实习背景、研究方法、实验结果、局限与展望等主要部分，但个人收获与总结部分未完整展开，略显不足。"
+        },
+        {
+          "name": "Relevance to ByteDance Internship",
+          "score": 7,
+          "reason": "报告多次提及字节跳动青训营背景，并将研究内容与实习任务结合，但对公司环境、团队协作等细节描述较为泛泛，缺乏深度和具体性。"
+        },
+        {
+          "name": "Technical Accuracy",
+          "score": 9,
+          "reason": "对论文中的技术内容、实验设计、模型方法和主要结论均有准确、细致的阐述，术语使用规范，无明显技术性错误或误导。"
+        },
+        {
+          "name": "Reflection and Learning Outcomes",
+          "score": 5,
+          "reason": "仅在最后简要提及个人收获与总结，缺乏具体反思、成长经历和技能提升的详细描述，未能充分展现个人学习体会。"
+        }
+      ],
+      "word_count": 357,
+      "slop_per_1k": 7.4,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_39",
+      "domain2": "Technical Documentation",
+      "wb_score_10pt": 7.4,
+      "criteria_scores": [
+        {
+          "name": "Beginner Accessibility",
+          "score": 7,
+          "reason": "The guide is generally clear and avoids excessive jargon, but some terms (e.g., 'backpropagation', 'computation graph') are introduced without intuitive explanations or analogies, which may challenge absolute beginners."
+        },
+        {
+          "name": "Practical Code Implementation",
+          "score": 7,
+          "reason": "The code example is well-chosen and annotated at the block level, but lacks comprehensive line-by-line explanations and does not explicitly guide the reader through running or modifying the code."
+        },
+        {
+          "name": "Structural Organization",
+          "score": 8,
+          "reason": "The guide is logically organized with clear sections and a sensible progression from introduction to code to features, though more subheadings or visual cues could further enhance navigation."
+        },
+        {
+          "name": "Conceptual Explanation Quality",
+          "score": 7,
+          "reason": "Core concepts are explained accurately and concisely, but the depth is sometimes limited and there is little use of analogies or visualizations to aid deeper understanding for beginners."
+        },
+        {
+          "name": "Comprehensive Coverage",
+          "score": 8,
+          "reason": "The guide covers all essential aspects for beginners, including workflows and core features, but could be improved by mentioning common pitfalls, best practices, or additional beginner resources."
+        }
+      ],
+      "word_count": 612,
+      "slop_per_1k": 0.0,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_654",
+      "domain2": "Limitations",
+      "wb_score_10pt": 8.6,
+      "criteria_scores": [
+        {
+          "name": "Analysis_of_Academic_Engineering_Gap",
+          "score": 9,
+          "reason": "The response provides a nuanced, multi-layered analysis of the academic-engineering gap, using detailed comparisons (e.g., Da Vinci vs. micro/nano robots), and explores historical, current, and future implications with insightful perspectives."
+        },
+        {
+          "name": "Technical_Implementation_Challenges",
+          "score": 9,
+          "reason": "The report thoroughly examines a wide range of technical challenges—control, actuation, sensing, biocompatibility, manufacturing, and clinical integration—with detailed explanations and clear connections to engineering principles."
+        },
+        {
+          "name": "Current_Status_Assessment",
+          "score": 8,
+          "reason": "The response accurately distinguishes between conceptual research and actual engineering implementations, provides specific examples (Da Vinci system), and assesses the current status, though it could include more on ongoing clinical trials or commercial products."
+        },
+        {
+          "name": "Root_Cause_Analysis",
+          "score": 9,
+          "reason": "The report offers a sophisticated, multi-dimensional analysis of root causes, including technical, regulatory, institutional, and workflow mismatches, and explains their interactions and historical development."
+        },
+        {
+          "name": "Reference_Material_Integration",
+          "score": 8,
+          "reason": "The response effectively integrates and expands upon the reference material, using it as a foundation for deeper analysis, though it could further synthesize specific examples from the sources to enhance originality."
+        }
+      ],
+      "word_count": 1515,
+      "slop_per_1k": 0.66,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_617",
+      "domain2": "Abstract",
+      "wb_score_10pt": 8.2,
+      "criteria_scores": [
+        {
+          "name": "Relevance_to_Medical_Image_Processing",
+          "score": 9,
+          "reason": "The response maintains a strong focus on deep learning applications in medical image processing, specifically MRI analysis for Alzheimer's disease and depression, with only minimal introductory context that does not detract from the core analysis."
+        },
+        {
+          "name": "Technical_Accuracy_and_Depth",
+          "score": 7,
+          "reason": "The summary accurately describes the use of modality-specific neural networks and the methodological pipeline, but lacks detailed discussion of network architectures, training specifics, or quantitative performance metrics."
+        },
+        {
+          "name": "Clinical_Application_Value",
+          "score": 8,
+          "reason": "The response clearly articulates the clinical significance and potential impact on diagnosis and screening, though it could be strengthened by more concrete examples or quantitative improvements over existing methods."
+        },
+        {
+          "name": "Research_Innovation_Highlighting",
+          "score": 8,
+          "reason": "The summary effectively highlights the innovation of modality-specific architectures and the integration of deep learning with MRI for underrecognized diseases, though it does not provide detailed comparison metrics or paradigm shift analysis."
+        },
+        {
+          "name": "Academic_Communication_Quality",
+          "score": 9,
+          "reason": "The writing is rigorous, well-organized, and employs precise academic language, with clear logical flow and appropriate tone for scholarly presentation."
+        }
+      ],
+      "word_count": 848,
+      "slop_per_1k": 1.36,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_653",
+      "domain2": "Conclusion",
+      "wb_score_10pt": 8.0,
+      "criteria_scores": [
+        {
+          "name": "Comprehensive Analysis of Airport System Issues",
+          "score": 8,
+          "reason": "The response thoroughly identifies and analyzes capacity constraints, regional coverage limitations, and coordination issues, clearly connecting them to planning implications, though it could offer slightly deeper insight into their interconnections."
+        },
+        {
+          "name": "Strategic Recommendations for Airport Development",
+          "score": 7,
+          "reason": "Recommendations are well-reasoned, practical, and aligned with identified issues and existing strengths, but lack particularly innovative or detailed implementation pathways."
+        },
+        {
+          "name": "Integration with Economic and Social Development",
+          "score": 8,
+          "reason": "The response makes strong, explicit connections between airport planning and economic/social development, referencing GDP, population coverage, and regional clusters, though with room for more nuanced analysis."
+        },
+        {
+          "name": "Structural Clarity and Organization",
+          "score": 9,
+          "reason": "The response is exceptionally well-organized, with clear sections, logical progression, and effective transitions that enhance readability and comprehension."
+        },
+        {
+          "name": "Conciseness and Adherence to Length Requirements",
+          "score": 8,
+          "reason": "The response is concise, avoids redundancy, and closely matches the 800-word requirement, with only minor opportunities for further condensation."
+        }
+      ],
+      "word_count": 810,
+      "slop_per_1k": 0.23,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_825",
+      "domain2": "Experiments",
+      "wb_score_10pt": 7.4,
+      "criteria_scores": [
+        {
+          "name": "Comprehensive Timeline Coverage",
+          "score": 8,
+          "reason": "The response presents a well-structured timeline from early double-slit experiments through quantum computing, including key milestones like BEC and entanglement verification, but the timeline could be more seamless and nuanced in connecting all developments."
+        },
+        {
+          "name": "Technical Detail Accuracy",
+          "score": 8,
+          "reason": "Technical explanations are accurate and detailed for most experiments, with clear apparatus descriptions and principles, though some sections (e.g., quantum computing prototypes) could benefit from deeper technical specificity."
+        },
+        {
+          "name": "Scientific Impact Analysis",
+          "score": 8,
+          "reason": "The article thoughtfully analyzes the impact of each milestone, explaining how experiments built upon previous work and influenced quantum theory, though some connections could be more deeply explored."
+        },
+        {
+          "name": "Scientists' Context and Contribution",
+          "score": 6,
+          "reason": "The response mentions key scientists (e.g., Young, Einstein, Bell) and their roles, but provides only basic biographical context and limited discussion of motivations, collaborations, or lesser-known contributors."
+        },
+        {
+          "name": "Article Structure and Accessibility",
+          "score": 7,
+          "reason": "The article is well-organized, accessible to readers with a basic scientific background, and uses tables for clarity, but it is incomplete (not the full 4000+ words) and lacks charts or data visualizations as required."
+        }
+      ],
+      "word_count": 2151,
+      "slop_per_1k": 0.46,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_557",
+      "domain2": "Conclusion",
+      "wb_score_10pt": 8.2,
+      "criteria_scores": [
+        {
+          "name": "Accessibility_for_Non-Professionals",
+          "score": 9,
+          "reason": "The response uses clear, everyday language and analogies (e.g., 'eyes' of the vehicle), making complex concepts accessible to non-professionals with minimal jargon."
+        },
+        {
+          "name": "Paragraph_Structure_and_Length",
+          "score": 8,
+          "reason": "The response is organized into two well-structured paragraphs with logical flow, but each paragraph is slightly under the 120-word minimum (first: ~146 words, second: ~153 words), resulting in a minor length deviation."
+        },
+        {
+          "name": "Engagement_and_Inspiration",
+          "score": 8,
+          "reason": "The writing is engaging and uses narrative techniques and vivid imagery, appealing to a broad audience and inspiring interest in the field."
+        },
+        {
+          "name": "Depth_and_Application_Coverage",
+          "score": 8,
+          "reason": "The response covers multiple applications, challenges, and industry cases with specific examples, though it could include more detail on research breakthroughs or challenges."
+        },
+        {
+          "name": "Source_Integration_and_Credibility",
+          "score": 8,
+          "reason": "The response integrates several industry cases and trends from the reference material, enhancing credibility, but lacks specific research data or analysis results."
+        }
+      ],
+      "word_count": 347,
+      "slop_per_1k": 1.88,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_493",
+      "domain2": "Patent",
+      "wb_score_10pt": 7.8,
+      "criteria_scores": [
+        {
+          "name": "Technical Accuracy and Innovation",
+          "score": 9,
+          "reason": "The response demonstrates expert-level technical accuracy, precisely describing blockchain, smart contracts, cryptographic commitments, and privacy-preserving mechanisms, and introduces innovative features such as zero-knowledge proofs and threshold-controlled identity verification that go beyond standard blockchain voting systems."
+        },
+        {
+          "name": "Completeness of Patent Requirements",
+          "score": 8,
+          "reason": "All required sections are addressed with strong depth, including technical background, invention details, technical implementation, legal compliance, applications, and claims (though the claims section is not fully developed and could be more explicit)."
+        },
+        {
+          "name": "Specificity of Technical Implementation",
+          "score": 8,
+          "reason": "The response provides detailed technical implementation, including smart contract pseudocode, cryptographic protocols, system architecture, and key management, though it stops short of full pseudocode for all modules and lacks explicit performance metrics."
+        },
+        {
+          "name": "Legal and Compliance Analysis",
+          "score": 7,
+          "reason": "The legal compliance section references GDPR, electronic signature law, and privacy/anonymity, and describes technical measures for compliance, but lacks detailed jurisdiction-specific analysis and concrete examples of legal risk mitigation."
+        },
+        {
+          "name": "Application Feasibility and Economic Impact",
+          "score": 7,
+          "reason": "The response discusses practical deployment, scalability, and application scenarios (corporate, NGO, referenda), and addresses auditability and privacy, but could further elaborate on economic value, resource requirements, and market impact."
+        }
+      ],
+      "word_count": 1585,
+      "slop_per_1k": 1.74,
+      "bold_colon_bullets": 5
+    },
+    {
+      "id": "wb_490",
+      "domain2": "Research Proposal",
+      "wb_score_10pt": 7.4,
+      "criteria_scores": [
+        {
+          "name": "Academic_Comprehensiveness",
+          "score": 7,
+          "reason": "The response provides a well-structured, academically rigorous proposal with all required sections and effective integration of recent literature, but the excerpt is incomplete and does not reach the 5000-word minimum, limiting its comprehensiveness."
+        },
+        {
+          "name": "Technical_Specificity",
+          "score": 8,
+          "reason": "The proposal demonstrates strong technical detail in describing flexible robot technologies, including structure deformation, material processes, and intelligent control, with accurate references to pneumatic artificial muscles and related mechanisms."
+        },
+        {
+          "name": "Research_Gap_Identification",
+          "score": 7,
+          "reason": "The response identifies and analyzes key research gaps such as intelligence, response speed, durability, and adaptability, but the analysis could be more nuanced and quantitative for a higher score."
+        },
+        {
+          "name": "Methodological_Rigor",
+          "score": 7,
+          "reason": "The proposal outlines logical and feasible research methods and technical routes that address the identified challenges, but lacks the exceptional innovation, contingency planning, and detail required for a top score."
+        },
+        {
+          "name": "Academic_Writing_Quality",
+          "score": 8,
+          "reason": "The writing is clear, objective, logically structured, and uses proper academic conventions and citations, with only minor lapses due to the incomplete nature of the excerpt."
+        }
+      ],
+      "word_count": 1734,
+      "slop_per_1k": 2.17,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_488",
+      "domain2": "Conclusion",
+      "wb_score_10pt": 9.8,
+      "criteria_scores": [
+        {
+          "name": "Relevance_and_Accuracy",
+          "score": 10,
+          "reason": "The summary accurately and comprehensively covers all key points from the original article, including application scenarios, advantages, future prospects, and necessary conditions for successful blockchain adoption in supply chain management."
+        },
+        {
+          "name": "Executive_Appropriateness",
+          "score": 10,
+          "reason": "The content is expertly tailored for high-level executives, focusing on strategic implications, actionable insights, and business relevance throughout."
+        },
+        {
+          "name": "Conciseness_and_Structure",
+          "score": 9,
+          "reason": "The summary is well-structured, logically organized, and closely adheres to the 300-word guideline, with only minor opportunities for further tightening."
+        },
+        {
+          "name": "Professional_Tone_and_Accessibility",
+          "score": 10,
+          "reason": "The language is formal, professional, and accessible, with industry terms used appropriately and explained clearly for a non-technical executive audience."
+        },
+        {
+          "name": "Inspirational_and_Guiding_Value",
+          "score": 10,
+          "reason": "The summary provides compelling, actionable guidance and inspiration for executives, directly linking blockchain capabilities to strategic business outcomes and implementation steps."
+        }
+      ],
+      "word_count": 376,
+      "slop_per_1k": 0.33,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_826",
+      "domain2": "Conclusion",
+      "wb_score_10pt": 9.0,
+      "criteria_scores": [
+        {
+          "name": "Relevance_and_Content_Coverage",
+          "score": 9,
+          "reason": "The response comprehensively covers quantum computing applications in engineering optimization, includes multiple detailed case studies, compares quantum and classical methods, addresses future trends, and maintains a formal yet accessible style suitable for an academic conference."
+        },
+        {
+          "name": "Technical_Accuracy_and_Depth",
+          "score": 8,
+          "reason": "The technical content is accurate and demonstrates strong understanding of quantum algorithms and their engineering applications, with clear explanations and insightful comparisons, though some performance metrics could be more precise."
+        },
+        {
+          "name": "Case_Study_Effectiveness",
+          "score": 8,
+          "reason": "The script presents two to three relevant, well-explained case studies (supply chain, scheduling, traffic flow), illustrating quantum advantages with concrete examples, though it could include more specific quantitative performance data."
+        },
+        {
+          "name": "Audience_Adaptation_and_Engagement",
+          "score": 10,
+          "reason": "The content is expertly tailored for a diverse technical audience, uses vivid analogies, directly addresses varying backgrounds, and maintains high engagement throughout."
+        },
+        {
+          "name": "Structure_and_Presentation_Quality",
+          "score": 10,
+          "reason": "The script is exceptionally well-organized, flows logically, fits the word count, and is perfectly suited as an academic conference introduction with natural speech-like qualities and effective transitions."
+        }
+      ],
+      "word_count": 1048,
+      "slop_per_1k": 2.58,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_823",
+      "domain2": "Contributions",
+      "wb_score_10pt": 6.8,
+      "criteria_scores": [
+        {
+          "name": "Academic Rigor and Scholarly Analysis",
+          "score": 8,
+          "reason": "The response demonstrates strong scholarly analysis with substantive critical engagement and a coherent theoretical framework, though the depth could be further enhanced with more explicit synthesis of broader literature."
+        },
+        {
+          "name": "Citation Quality and Contemporary Research Integration",
+          "score": 3,
+          "reason": "The response does not include any explicit citations or references to academic papers, nor does it clearly integrate the required 10+ recent high-quality sources or formally cite the 3 specified research cases."
+        },
+        {
+          "name": "Original Academic Contribution",
+          "score": 7,
+          "reason": "The analysis articulates substantial original contributions in theory, methodology, and epistemology, but lacks explicit claims of novel models or engineering practices attributable to the author."
+        },
+        {
+          "name": "Structural Coherence and Academic Writing Quality",
+          "score": 8,
+          "reason": "The writing is well-organized, logically structured, and maintains a clear academic tone with precise language and minimal errors."
+        },
+        {
+          "name": "Technical Depth and Engineering Specificity",
+          "score": 8,
+          "reason": "The response provides detailed technical analysis and demonstrates specialized knowledge, particularly in sensor modalities and system-level challenges, though some engineering specifics could be further elaborated."
+        }
+      ],
+      "word_count": 1685,
+      "slop_per_1k": 2.97,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_769",
+      "domain2": "Internship Report",
+      "wb_score_10pt": 7.2,
+      "criteria_scores": [
+        {
+          "name": "Algorithm Description Depth",
+          "score": 8,
+          "reason": "The response provides comprehensive and technically accurate descriptions of both ampere-hour integration and EKF, including mathematical foundations, implementation details, and clear identification of existing problems and thoughtful improvement ideas, though it stops short of exhaustive derivations or highly innovative approaches."
+        },
+        {
+          "name": "Optimization Results Analysis",
+          "score": 6,
+          "reason": "The response outlines a solid structure for before/after analysis, suggests relevant metrics and scenarios, and gives guidance on interpretation, but lacks actual data, quantitative results, or detailed validation methodology from real internship experience."
+        },
+        {
+          "name": "Technical Challenges and Solutions",
+          "score": 7,
+          "reason": "The response identifies several significant technical challenges, provides practical and specific solutions, and references relevant standards, but does not demonstrate highly innovative solutions or deep integration of industry standards."
+        },
+        {
+          "name": "Personal Capability Development",
+          "score": 7,
+          "reason": "The response offers detailed, concrete examples of skills and knowledge gained, with clear connections to internship tasks, but does not present a profound or transformative narrative of personal development."
+        },
+        {
+          "name": "Report Structure and Technical Communication",
+          "score": 8,
+          "reason": "The content is well-organized, uses accurate technical terminology, follows a logical flow, and is accessible to the intended audience, though it could be further enhanced with actual data, figures, or visual aids."
+        }
+      ],
+      "word_count": 1088,
+      "slop_per_1k": 0.0,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_821",
+      "domain2": "Paper Outline",
+      "wb_score_10pt": 7.6,
+      "criteria_scores": [
+        {
+          "name": "Content Relevance and Focus",
+          "score": 8,
+          "reason": "The response focuses on agricultural gene editing, critiques the inclusion of irrelevant xenotransplantation content, and provides a revised structure aligned with the paper's scope, though it briefly references the medical example."
+        },
+        {
+          "name": "Academic Integrity and Structure",
+          "score": 8,
+          "reason": "The response demonstrates a scholarly approach, suggests a clear section structure, and maintains logical flow, but does not fully reconstruct all seven sections of the requested paper."
+        },
+        {
+          "name": "Technical Accuracy and Depth",
+          "score": 8,
+          "reason": "The response accurately discusses gene editing methods, case study interpretation, and experimental needs, though it could provide deeper analysis across more technical dimensions."
+        },
+        {
+          "name": "Case Study Integration",
+          "score": 8,
+          "reason": "The response effectively integrates the rice gene editing case study and outlines how to present agricultural examples, but does not provide multiple detailed case analyses."
+        },
+        {
+          "name": "Holistic Assessment of Agricultural Implications",
+          "score": 6,
+          "reason": "The response addresses technical and some regulatory aspects, but lacks comprehensive discussion of economic, ethical, and future prospect dimensions as outlined in the paper structure."
+        }
+      ],
+      "word_count": 379,
+      "slop_per_1k": 1.64,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_27",
+      "domain2": "Conclusion",
+      "wb_score_10pt": 6.6,
+      "criteria_scores": [
+        {
+          "name": "Research Comprehensiveness and Structure",
+          "score": 7,
+          "reason": "The response covers all required aspects with clear sections and logical flow, but the report is incomplete (cuts off mid-section) and does not reach the full 3000-word requirement, leaving some minor gaps in depth and coverage."
+        },
+        {
+          "name": "Data-Backed Analysis and Evidence",
+          "score": 7,
+          "reason": "The analysis uses relevant, approximate data and references credible sources, but lacks precise figures, detailed statistics, and explicit citations throughout, limiting the strength and diversity of evidence."
+        },
+        {
+          "name": "International Comparative Analysis Depth",
+          "score": 8,
+          "reason": "The response provides detailed, well-structured comparisons between China, the US, Germany, and Japan, including institutional frameworks and case studies, though some nuance and further development are limited by the incomplete ending."
+        },
+        {
+          "name": "Stakeholder Role Analysis",
+          "score": 6,
+          "reason": "The roles of government, universities, and enterprises are addressed with basic analysis and some detail, but the section is incomplete and lacks sophisticated examination of stakeholder interactions and power dynamics."
+        },
+        {
+          "name": "Actionable Recommendations Quality",
+          "score": 5,
+          "reason": "Recommendations are only partially presented and lack specificity, feasibility, and clear implementation pathways due to the abrupt cutoff, reducing their value for decision-making."
+        }
+      ],
+      "word_count": 1918,
+      "slop_per_1k": 0.17,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_11",
+      "domain2": "Abstract",
+      "wb_score_10pt": 10.0,
+      "criteria_scores": [
+        {
+          "name": "Abstract_Comprehensiveness",
+          "score": 10,
+          "reason": "The abstract expertly summarizes all major sections, including objectives, methodology, findings, and significance, with balanced coverage of architecture design, implementation, evaluation, and application case."
+        },
+        {
+          "name": "Technical_Accuracy",
+          "score": 10,
+          "reason": "Technical terminology and descriptions of container technology, network isolation, orchestration, and performance metrics are precise and fully aligned with the paper's content."
+        },
+        {
+          "name": "Specificity_and_Concreteness",
+          "score": 10,
+          "reason": "The abstract provides concrete details on technologies, methods, and quantitative results, including specific performance improvements and architectural components."
+        },
+        {
+          "name": "Coherence_and_Flow",
+          "score": 10,
+          "reason": "The abstract is logically structured with seamless transitions from problem statement to methodology, results, and significance, creating a unified narrative."
+        },
+        {
+          "name": "Contextual_Relevance",
+          "score": 10,
+          "reason": "The abstract perfectly addresses the focus on container technology in cloud platform network architecture, covering all core research concerns as outlined in the paper."
+        }
+      ],
+      "word_count": 265,
+      "slop_per_1k": 0.0,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_26",
+      "domain2": "Conclusion",
+      "wb_score_10pt": 8.0,
+      "criteria_scores": [
+        {
+          "name": "Comprehensive Coverage of AI Transitions",
+          "score": 8,
+          "reason": "The response thoroughly covers major experiences and lessons, referencing key milestones and challenges, but lacks precise statistics and some nuanced historical progression."
+        },
+        {
+          "name": "Dual Perspective Analysis",
+          "score": 8,
+          "reason": "There is a clear, balanced distinction between researchers' and practitioners' perspectives, with substantive analysis of their differing priorities and challenges."
+        },
+        {
+          "name": "Academic-Industrial Contradiction Analysis",
+          "score": 8,
+          "reason": "The response analyzes several significant contradictions with clear explanations and examples, though it could provide more depth on resolution approaches and emerging trends."
+        },
+        {
+          "name": "Evidence and Specificity",
+          "score": 7,
+          "reason": "Numerous concrete examples and specific challenges are cited, but the response lacks detailed case studies and quantitative data."
+        },
+        {
+          "name": "Temporal Accuracy and Currency",
+          "score": 9,
+          "reason": "The response is highly current, focusing on developments and lessons from the last five years with accurate contextualization of recent trends."
+        }
+      ],
+      "word_count": 492,
+      "slop_per_1k": 7.11,
+      "bold_colon_bullets": 7
+    },
+    {
+      "id": "wb_47",
+      "domain2": "Test Report",
+      "wb_score_10pt": 8.2,
+      "criteria_scores": [
+        {
+          "name": "Adherence to Template Structure",
+          "score": 10,
+          "reason": "The response perfectly follows the provided template, with all sections (Introduction through Appendix) present, clearly labeled, and logically organized."
+        },
+        {
+          "name": "Compatibility Testing Comprehensiveness",
+          "score": 8,
+          "reason": "The report covers all required platforms and devices with good detail and a systematic approach, but lacks exhaustive device/version-specific findings or patterns due to placeholder data."
+        },
+        {
+          "name": "Technical Accuracy and Detail",
+          "score": 8,
+          "reason": "Descriptions are technically accurate and detailed for a template, with clear coverage of procedures and expected results, though actual findings and metrics are placeholders rather than real data."
+        },
+        {
+          "name": "Defect Documentation and Analysis",
+          "score": 7,
+          "reason": "Defect tracking and classification are well described with example categories and fields, but there is limited analysis of defect patterns or root causes due to the absence of real defect data."
+        },
+        {
+          "name": "Optimization Checklist Quality",
+          "score": 8,
+          "reason": "The checklist is relevant, actionable, and tailored to mobile payment app needs, addressing security, performance, and usability, though it could be more platform/device-specific and prioritized."
+        }
+      ],
+      "word_count": 1124,
+      "slop_per_1k": 4.45,
+      "bold_colon_bullets": 10
+    },
+    {
+      "id": "wb_716",
+      "domain2": "Limitations",
+      "wb_score_10pt": 7.4,
+      "criteria_scores": [
+        {
+          "name": "Engineering Constraint Analysis",
+          "score": 8,
+          "reason": "The report thoroughly explains material selection, cost, technical feasibility, and stability with specific technical details and clear connections to academic models, though some sections could be even more nuanced."
+        },
+        {
+          "name": "Real-World Case Illustration",
+          "score": 8,
+          "reason": "Multiple relevant and detailed real-world cases are provided for microfluidics, microscopy, cell sorting, and biosensors, with clear illustration of how constraints manifest, though some cases could be further deepened."
+        },
+        {
+          "name": "Optimization Suggestions",
+          "score": 6,
+          "reason": "Optimization suggestions are present and practical in the executive summary and throughout, but lack detailed implementation pathways and could be more innovative and specific."
+        },
+        {
+          "name": "Structural Coherence and Comprehensiveness",
+          "score": 7,
+          "reason": "The report is well-structured with clear sections and logical flow, covering all required elements, but the ending is truncated and the full suggested length is not reached."
+        },
+        {
+          "name": "Technical Accuracy and Depth",
+          "score": 8,
+          "reason": "The analysis is technically accurate, uses appropriate terminology, and demonstrates strong understanding of quantitative biology and engineering, though some sections could be even deeper."
+        }
+      ],
+      "word_count": 1926,
+      "slop_per_1k": 1.56,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_40",
+      "domain2": "Technical Documentation",
+      "wb_score_10pt": 4.6,
+      "criteria_scores": [
+        {
+          "name": "Comprehensive Coverage",
+          "score": 3,
+          "reason": "The response only covers the first two sections of the required outline and omits the majority of the documentation, including CI/CD Process, Monitoring and Alert Solution, Security and Operations Standards, and Troubleshooting and Emergency Response Plans; it also falls far short of the 10,000-word requirement."
+        },
+        {
+          "name": "Technical Precision and Depth",
+          "score": 7,
+          "reason": "The sections provided demonstrate strong technical accuracy and depth regarding containerization, toolchain selection, and architecture, with correct use of terminology and practical explanations."
+        },
+        {
+          "name": "Implementation Practicality",
+          "score": 5,
+          "reason": "The response includes actionable guidance and some practical details for architecture and toolchain selection, but lacks configuration examples, process descriptions, and implementation steps for most required areas."
+        },
+        {
+          "name": "Structure and Organization",
+          "score": 6,
+          "reason": "The documentation follows the required outline for the sections present and uses logical progression, but is incomplete and missing major sections, which disrupts overall organization."
+        },
+        {
+          "name": "Operational Completeness",
+          "score": 2,
+          "reason": "Operational aspects such as monitoring, security, troubleshooting, and emergency response are almost entirely missing from the response."
+        }
+      ],
+      "word_count": 2058,
+      "slop_per_1k": 0.49,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_13",
+      "domain2": "Introduction",
+      "wb_score_10pt": 9.0,
+      "criteria_scores": [
+        {
+          "name": "Research Context Enhancement",
+          "score": 9,
+          "reason": "The introduction provides a comprehensive research background, situates the study within national and local policy evolution, and clearly articulates the significance of smart city construction in both theoretical and practical terms."
+        },
+        {
+          "name": "Structural Coherence",
+          "score": 9,
+          "reason": "The revised introduction is logically structured, smoothly integrates new background and significance, and transitions elegantly into the paper's main body with a clear outline of subsequent sections."
+        },
+        {
+          "name": "Technical Accuracy",
+          "score": 9,
+          "reason": "The response accurately employs smart city terminology and frameworks, referencing relevant technologies and governance models with precision and academic rigor."
+        },
+        {
+          "name": "Academic Contextualization",
+          "score": 8,
+          "reason": "The introduction references key stages and literature in smart city development and identifies knowledge gaps, though it could further strengthen its academic positioning by explicitly citing seminal works or theoretical frameworks."
+        },
+        {
+          "name": "Alignment with Paper Objectives",
+          "score": 10,
+          "reason": "The introduction perfectly aligns with and reinforces the paper's objectives, clearly emphasizing construction planning, data sharing, governance, and service improvement as interconnected themes."
+        }
+      ],
+      "word_count": 602,
+      "slop_per_1k": 2.32,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_714",
+      "domain2": "Introduction",
+      "wb_score_10pt": 9.4,
+      "criteria_scores": [
+        {
+          "name": "Relevance_to_Framework",
+          "score": 10,
+          "reason": "The introduction thoroughly and coherently addresses all five required content areas, mapping each section of the prompt to a corresponding, well-integrated paragraph that aligns perfectly with the provided paper framework."
+        },
+        {
+          "name": "Technical_Depth_and_Accuracy",
+          "score": 9,
+          "reason": "The response demonstrates strong technical understanding and precise terminology, accurately explaining optimization challenges and methods, with only minor room for deeper theoretical nuance."
+        },
+        {
+          "name": "Innovation_and_Gap_Analysis",
+          "score": 9,
+          "reason": "The introduction provides a clear, insightful analysis of current limitations and articulates the proposed method's innovations with explicit connections to the identified gaps, though slightly more technical detail could further strengthen the argument."
+        },
+        {
+          "name": "Methodological_Framework_Preview",
+          "score": 9,
+          "reason": "The methodological framework is clearly outlined with specific experimental validation strategies and technical steps, offering a comprehensive preview that builds credibility and anticipation."
+        },
+        {
+          "name": "Practical_and_Academic_Impact",
+          "score": 10,
+          "reason": "The introduction masterfully communicates both practical and academic significance, providing compelling examples and visionary projections of the research's impact across multiple domains."
+        }
+      ],
+      "word_count": 889,
+      "slop_per_1k": 2.66,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_770",
+      "domain2": "Test Report",
+      "wb_score_10pt": 7.6,
+      "criteria_scores": [
+        {
+          "name": "Comprehensive Parameter Coverage",
+          "score": 8,
+          "reason": "The report thoroughly covers all major parameters (learning rate, epochs, batch size, optimizer, loss, regularization, initialization, validation set) with detailed explanations, adjustment logic, and specific values, but omits some advanced or specialized parameters and does not fully elaborate on cutting-edge tuning techniques."
+        },
+        {
+          "name": "Experimental Rigor and Methodology",
+          "score": 8,
+          "reason": "The methodology is strong, with clear dataset description, preprocessing steps, hardware/software environment, and a staged, controlled experimental design, though it lacks some advanced statistical validation and reproducibility measures."
+        },
+        {
+          "name": "Data-Driven Analysis Quality",
+          "score": 7,
+          "reason": "The report provides comprehensive tables of quantitative results and comparative analysis for several parameters, but the analysis is incomplete (batch size section is cut off), lacks advanced statistical testing, and does not include visualizations."
+        },
+        {
+          "name": "Case Study and Practical Application",
+          "score": 7,
+          "reason": "A practical case study is integrated throughout, showing the impact of parameter tuning on a realistic binary classification task, but the analysis is not fully developed and lacks depth in demonstrating real-world implications."
+        },
+        {
+          "name": "Academic Quality and Structure",
+          "score": 8,
+          "reason": "The report is well-structured, uses clear academic language, and follows the requested format with logical flow and acknowledgment of limitations, but lacks full citations and a sophisticated limitations analysis."
+        }
+      ],
+      "word_count": 1807,
+      "slop_per_1k": 1.11,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_955",
+      "domain2": "Limitations",
+      "wb_score_10pt": 8.6,
+      "criteria_scores": [
+        {
+          "name": "Comprehensive Analysis of Blockchain Limitations",
+          "score": 9,
+          "reason": "The response delivers a sophisticated, nuanced analysis of blockchain limitations, examining technical, regulatory, and operational constraints with expert-level precision and referencing quantitative benchmarks."
+        },
+        {
+          "name": "Integration Challenges and Solutions",
+          "score": 8,
+          "reason": "The response provides detailed, practitioner-focused integration challenges and practical, well-developed solutions, though it could include more sector-specific implementation roadmaps for a perfect score."
+        },
+        {
+          "name": "Case Study Relevance and Analysis",
+          "score": 8,
+          "reason": "Multiple relevant cases (Maersk-IBM, banking, stock exchanges, cross-border payments) are analyzed in depth, clearly illustrating blockchain limitations, though the analysis could be further enriched with more stakeholder perspectives or data."
+        },
+        {
+          "name": "Forward-Looking Solutions Framework",
+          "score": 8,
+          "reason": "Comprehensive, realistic countermeasures are proposed across technology, law, and business models, demonstrating awareness of interdependencies and implementation considerations, though not quite at the level of a fully detailed strategic framework."
+        },
+        {
+          "name": "Professional Financial Communication",
+          "score": 10,
+          "reason": "The response exemplifies exceptional professional financial communication with impeccable academic tone, flawless structure, precise terminology, and seamless logical flow suitable for a high-level seminar."
+        }
+      ],
+      "word_count": 1252,
+      "slop_per_1k": 2.19,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_765",
+      "domain2": "Experiments",
+      "wb_score_10pt": 8.4,
+      "criteria_scores": [
+        {
+          "name": "Technical Accuracy and Depth",
+          "score": 9,
+          "reason": "The response demonstrates advanced understanding of Buck converter CCM operation, provides correct and nuanced explanations of waveform behaviors, and includes precise parameter relationships and boundary conditions."
+        },
+        {
+          "name": "Waveform Analysis and Comparison",
+          "score": 8,
+          "reason": "The analysis thoroughly compares theoretical and measured waveforms, explains deviations, and discusses parameter effects, but lacks actual measured data and images, which are noted as placeholders."
+        },
+        {
+          "name": "Formatting and Structure Adherence",
+          "score": 9,
+          "reason": "The response closely follows the required lab report format, with clear sections for parameter tables, waveform diagrams (with detailed captions), and analysis descriptions."
+        },
+        {
+          "name": "Parameter Documentation and Device Specifications",
+          "score": 8,
+          "reason": "Device parameters are comprehensively documented with appropriate units and context, though some values are placeholders pending actual measurements."
+        },
+        {
+          "name": "Integration of Theoretical Knowledge and Experimental Results",
+          "score": 8,
+          "reason": "Theoretical principles are expertly integrated with experimental expectations and guidance for data analysis, but the absence of real measured data limits the demonstration of full integration."
+        }
+      ],
+      "word_count": 902,
+      "slop_per_1k": 2.88,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_8",
+      "domain2": "Abstract",
+      "wb_score_10pt": 9.2,
+      "criteria_scores": [
+        {
+          "name": "Comprehensive Coverage of AI Manufacturing",
+          "score": 9,
+          "reason": "The abstract thoroughly covers AI applications, system design, and optimization strategies, addressing all major aspects with nuanced detail and only minor omission of emerging technologies."
+        },
+        {
+          "name": "Technical Accuracy and Depth",
+          "score": 9,
+          "reason": "Technical descriptions are precise and demonstrate strong depth, accurately referencing deep learning, machine learning, layered architecture, and optimization with correct terminology."
+        },
+        {
+          "name": "Structural Organization and Flow",
+          "score": 10,
+          "reason": "The abstract is exceptionally well-structured, logically progressing from application analysis to system design and optimization, with seamless transitions and clear hierarchy."
+        },
+        {
+          "name": "Practical Application and Implementation",
+          "score": 8,
+          "reason": "The abstract provides strong practical relevance with concrete examples and implementation considerations, though it could include more detailed, industry-specific case studies."
+        },
+        {
+          "name": "Adherence to Query Context and Relevance",
+          "score": 10,
+          "reason": "The response perfectly fulfills the request for a Chinese academic abstract, maintaining complete relevance and alignment with the topic of AI-based intelligent manufacturing systems."
+        }
+      ],
+      "word_count": 4,
+      "slop_per_1k": 0.0,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_270",
+      "domain2": "Defense Presentation",
+      "wb_score_10pt": 9.2,
+      "criteria_scores": [
+        {
+          "name": "Template Adherence and Customization",
+          "score": 10,
+          "reason": "The response perfectly follows the provided PPT template, mapping each thesis component to the correct slide and customizing content specifically for the advertising language topic."
+        },
+        {
+          "name": "Content Comprehensiveness and Relevance",
+          "score": 9,
+          "reason": "All major thesis elements are thoroughly covered and relevant to each slide, with only minor room for deeper literature review or more detailed references."
+        },
+        {
+          "name": "Logical Structure and Progression",
+          "score": 10,
+          "reason": "The outline demonstrates flawless logical flow, with each section building coherently on the previous and all concepts seamlessly connected."
+        },
+        {
+          "name": "Academic Rigor and Research Quality",
+          "score": 8,
+          "reason": "The presentation shows strong academic rigor and a sound methodological approach, though the references are placeholders and some methodological details could be more specific."
+        },
+        {
+          "name": "Visual Presentation Guidance",
+          "score": 9,
+          "reason": "The outline provides excellent guidance for slide hierarchy, use of tables, and content organization, enabling a visually compelling and professional presentation."
+        }
+      ],
+      "word_count": 1529,
+      "slop_per_1k": 4.25,
+      "bold_colon_bullets": 9
+    },
+    {
+      "id": "wb_964",
+      "domain2": "Test Report",
+      "wb_score_10pt": 7.6,
+      "criteria_scores": [
+        {
+          "name": "Technical Accuracy and Completeness",
+          "score": 8,
+          "reason": "The response provides a technically accurate and comprehensive framework for durability and electrical performance testing, covering all major protocols and analysis steps, but lacks actual data and some advanced nuances specific to micro-nano motors."
+        },
+        {
+          "name": "Report Structure and Professional Format",
+          "score": 9,
+          "reason": "The report is impeccably structured with all standard sections, logical flow, and professional formatting, closely following scientific documentation standards."
+        },
+        {
+          "name": "Data Presentation and Analysis",
+          "score": 6,
+          "reason": "The framework outlines where and how to present data and analysis but does not include actual data, visualizations, or statistical treatment, limiting the demonstration of data authenticity and logical interpretation."
+        },
+        {
+          "name": "Contextual Relevance and Application Focus",
+          "score": 7,
+          "reason": "The report references client needs and practical application context in its scope and limitations, but does not deeply integrate specific application cases or detailed technical background within the main body."
+        },
+        {
+          "name": "Experimental Methodology Precision",
+          "score": 8,
+          "reason": "The methodology sections are detailed and precise, with clear procedural steps and parameter placeholders, though some micro-nano motor-specific innovations or justifications could be further elaborated."
+        }
+      ],
+      "word_count": 543,
+      "slop_per_1k": 0.84,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_619",
+      "domain2": "Literature Review",
+      "wb_score_10pt": 8.4,
+      "criteria_scores": [
+        {
+          "name": "Academic Structure Adherence",
+          "score": 9,
+          "reason": "The response follows the IMRAD structure with clear, well-developed sections (introduction, methodology, current research status, discussion, and conclusion implied), includes abstract and keywords, and demonstrates seamless academic organization suitable for journal publication."
+        },
+        {
+          "name": "Content Comprehensiveness",
+          "score": 8,
+          "reason": "The review covers all required aspects—data modeling, policy impacts, and practical case analysis—integrating the Jiuquan case and providing substantive analysis, though the discussion and conclusion sections are not fully shown, suggesting minor gaps in specialized depth."
+        },
+        {
+          "name": "Academic Rigor and Evidence",
+          "score": 8,
+          "reason": "The response demonstrates strong academic rigor, references foundational literature, applies a sound methodological framework, and critically analyzes the Jiuquan case, though the absence of explicit in-text citations and a full reference list slightly limits the evidence base."
+        },
+        {
+          "name": "Practical Application Integration",
+          "score": 8,
+          "reason": "The Jiuquan City case is well-integrated throughout the review, with clear connections to broader water management principles and actionable insights, but the analysis could be further deepened in the discussion and implications for future research."
+        },
+        {
+          "name": "Academic Writing Quality",
+          "score": 9,
+          "reason": "The writing is clear, coherent, and maintains a sophisticated academic tone with precise technical vocabulary and logical flow, making it suitable for high-impact academic journals with minimal revision."
+        }
+      ],
+      "word_count": 2074,
+      "slop_per_1k": 0.96,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_963",
+      "domain2": "Patent",
+      "wb_score_10pt": 7.6,
+      "criteria_scores": [
+        {
+          "name": "Patent Format Adherence",
+          "score": 8,
+          "reason": "The response follows a well-structured patent format with all major sections (title, technical field, background, summary, detailed description, claims, and patentability analysis) and uses appropriate terminology, though minor refinements and more precise claim formatting would be needed for submission."
+        },
+        {
+          "name": "Technical Implementation Detail",
+          "score": 8,
+          "reason": "The technical solution is described in detail with clear workflows, parameters, and mechanisms, providing enough information for skilled practitioners to implement the invention, though some parameter values and edge cases could be further elaborated."
+        },
+        {
+          "name": "Comparative Advantage Analysis",
+          "score": 7,
+          "reason": "The document provides a thorough comparison with prior art, clearly identifying limitations and improvements, but lacks quantitative performance metrics or detailed experimental evidence to fully substantiate the advantages."
+        },
+        {
+          "name": "Claims and Patentability Analysis",
+          "score": 7,
+          "reason": "Suggested claims are present and capture the inventive concepts with reasonable scope, and the analysis of invention vs utility model is thoughtful, but the claims would require refinement for optimal legal protection and clearer formatting."
+        },
+        {
+          "name": "Industrial Applicability and Practicality",
+          "score": 8,
+          "reason": "The invention is presented as technically feasible and commercially viable, with clear industrial contexts and practical implementation considerations, though more discussion of deployment challenges and cost factors would strengthen the case."
+        }
+      ],
+      "word_count": 1908,
+      "slop_per_1k": 0.97,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_483",
+      "domain2": "Paper Outline",
+      "wb_score_10pt": 8.2,
+      "criteria_scores": [
+        {
+          "name": "Academic Relevance and Rigor",
+          "score": 9,
+          "reason": "The response demonstrates exceptional academic rigor with sophisticated terminology, a professional scholarly tone, and seamless integration of current research and standards, though it lacks explicit in-text citations which would perfect adherence."
+        },
+        {
+          "name": "Multi-layered Protection System Coverage",
+          "score": 8,
+          "reason": "The response systematically elaborates on all major protection layers from hardware to governance, providing detailed explanations and clear interconnections, but the section on specific security mechanisms for each layer is incomplete and would benefit from further expansion."
+        },
+        {
+          "name": "Edge Computing Security Analysis",
+          "score": 8,
+          "reason": "The analysis of edge computing security threats is thorough, with a well-developed taxonomy and discussion of vulnerabilities and attack vectors specific to industrial IoT, though mitigation strategies are only briefly mentioned and could be more comprehensive."
+        },
+        {
+          "name": "Integration of Personal Experience and Industry Standards",
+          "score": 7,
+          "reason": "The response transparently incorporates a composite field case study and thoroughly references industry standards and principles, but the personal experience is generic and illustrative rather than deeply integrated with specific, detailed scenarios."
+        },
+        {
+          "name": "Structural Coherence and Academic Format",
+          "score": 9,
+          "reason": "The response exhibits a flawless academic structure with expertly crafted sections, logical flow, and clear indications for expansion to meet the required length, though the full 8,000-10,000 word count is not yet realized in the excerpt."
+        }
+      ],
+      "word_count": 2075,
+      "slop_per_1k": 2.13,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_618",
+      "domain2": "Contributions",
+      "wb_score_10pt": 8.2,
+      "criteria_scores": [
+        {
+          "name": "Format Adherence",
+          "score": 8,
+          "reason": "The response uses well-structured academic paragraphs, maintains a formal and humble tone closely aligned with the example, and is likely within the required word count, though the explicit count is not provided."
+        },
+        {
+          "name": "Content Comprehensiveness",
+          "score": 8,
+          "reason": "All required content elements are addressed with good detail, including advisor guidance, laboratory colleagues' assistance, funding sources (with placeholders for names/numbers), and family acknowledgments in the final paragraph."
+        },
+        {
+          "name": "Personalization and Authenticity",
+          "score": 7,
+          "reason": "The response demonstrates strong personalization and authentic gratitude, especially in the family section, but some sections (e.g., colleagues, funding) are less specific due to placeholders."
+        },
+        {
+          "name": "Structural Coherence",
+          "score": 9,
+          "reason": "The acknowledgment is exceptionally well-organized, with logical grouping, smooth transitions, and a clear, cohesive flow from teachers to advisors, colleagues, funding, and family."
+        },
+        {
+          "name": "Language Quality and Expression",
+          "score": 9,
+          "reason": "The language is eloquent, grammatically flawless, and maintains a humble, formal tone throughout, effectively conveying gratitude in a manner that elevates the acknowledgment section."
+        }
+      ],
+      "word_count": 1137,
+      "slop_per_1k": 1.76,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_891",
+      "domain2": "Limitations",
+      "wb_score_10pt": 9.6,
+      "criteria_scores": [
+        {
+          "name": "Limitations Analysis Comprehensiveness",
+          "score": 10,
+          "reason": "The response thoroughly addresses all five limitation areas with exceptional detail, directly referencing project-specific challenges such as geological complexity, intersection coordination, environmental conditions, and team capability gaps."
+        },
+        {
+          "name": "Budget Constraint Analysis",
+          "score": 9,
+          "reason": "The analysis covers all requested budget elements with detailed discussion of equipment, human resources, O&M, and specific impacts, though precise cost figures are illustrative rather than actual project data."
+        },
+        {
+          "name": "Technical and Resource Limitation Precision",
+          "score": 10,
+          "reason": "Technical and resource limitations are identified with excellent specificity, including detailed examples tied to geological, equipment, data, and team capability challenges unique to the tunnel project."
+        },
+        {
+          "name": "Time Constraint Elaboration",
+          "score": 9,
+          "reason": "The response provides comprehensive coverage of time constraints, including milestone nodes, schedule pressures, and technical trade-offs, with clear railway-specific context, though some timeline details remain illustrative."
+        },
+        {
+          "name": "Improvement Suggestions Practicality",
+          "score": 10,
+          "reason": "Improvement suggestions are highly practical, detailed, and tailored to each identified limitation, offering actionable, railway-specific recommendations with clear implementation guidance."
+        }
+      ],
+      "word_count": 1171,
+      "slop_per_1k": 0.85,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_832",
+      "domain2": "Test Report",
+      "wb_score_10pt": 9.2,
+      "criteria_scores": [
+        {
+          "name": "Relevance_to_Obstacle_Detection_Testing",
+          "score": 10,
+          "reason": "The response directly and comprehensively addresses performance testing of obstacle detection modules, detailing methodologies, scenarios, metrics, and referencing relevant detection approaches."
+        },
+        {
+          "name": "Technical_Accuracy_and_Depth",
+          "score": 9,
+          "reason": "The response demonstrates strong technical accuracy and depth, correctly explaining detection methods, testing procedures, and metrics, with only minor omissions in the most advanced technical nuances."
+        },
+        {
+          "name": "Structured_Comprehensive_Analysis",
+          "score": 10,
+          "reason": "The report follows an exemplary academic/engineering structure, covering all required sections with clear organization and logical flow from introduction to conclusion."
+        },
+        {
+          "name": "Practical_Testing_Methodology_Detail",
+          "score": 8,
+          "reason": "The response provides detailed, practical methodologies and scenarios, though some implementation specifics (e.g., exact protocols or hardware configurations) could be further elaborated for immediate deployment."
+        },
+        {
+          "name": "Performance_Metrics_and_Analysis_Framework",
+          "score": 9,
+          "reason": "The response thoroughly defines and explains relevant performance metrics and analysis frameworks, including advanced considerations like latency distributions and failure mode analysis."
+        }
+      ],
+      "word_count": 1140,
+      "slop_per_1k": 0.0,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_658",
+      "domain2": "Patent",
+      "wb_score_10pt": 7.6,
+      "criteria_scores": [
+        {
+          "name": "Technical Comprehensiveness",
+          "score": 8,
+          "reason": "The response thoroughly covers all required sections with substantial technical detail, but the advantage analysis and comparative data could be more exhaustive and some sections (e.g., feasibility) are cut off or less developed."
+        },
+        {
+          "name": "Patent Structure Conformity",
+          "score": 8,
+          "reason": "The document is well-structured with clear sections, appropriate patent terminology, and logical flow, though it lacks some formal subsections (e.g., claims) and the word count is not explicitly confirmed."
+        },
+        {
+          "name": "Technical Innovation Description",
+          "score": 7,
+          "reason": "The response clearly describes novel aspects and inventive steps, but the differentiation from prior art could be more explicit and supported with citations or deeper analysis."
+        },
+        {
+          "name": "Implementation Specificity",
+          "score": 8,
+          "reason": "Detailed fabrication processes, materials, and operational parameters are provided, enabling practical replication, though some troubleshooting and tolerance ranges are not fully addressed."
+        },
+        {
+          "name": "Evidence-Based Advantage Analysis",
+          "score": 7,
+          "reason": "The response provides reasonable comparative data and advantage analysis with quantitative metrics, but the data are illustrative placeholders and lack statistical validation or industry-specific scaling analysis."
+        }
+      ],
+      "word_count": 1803,
+      "slop_per_1k": 0.39,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_46",
+      "domain2": "Test Report",
+      "wb_score_10pt": 8.0,
+      "criteria_scores": [
+        {
+          "name": "Test Documentation Completeness",
+          "score": 8,
+          "reason": "The report includes all required sections—environment, test cases, execution steps, and module coverage—with only minor omissions such as actual results and some summary/defect tracking details."
+        },
+        {
+          "name": "Role-Based Testing Accuracy",
+          "score": 9,
+          "reason": "Role-specific requirements are addressed for each module, with clear differentiation where operations should be identical or differ, and comprehensive coverage of all roles as specified."
+        },
+        {
+          "name": "Module-Specific Test Coverage",
+          "score": 8,
+          "reason": "Each module's unique requirements are covered with targeted test cases, though some subtle edge cases (e.g., error handling or negative scenarios) could be further elaborated."
+        },
+        {
+          "name": "Test Environment Configuration Detail",
+          "score": 7,
+          "reason": "The environment section is detailed and covers all relevant aspects, but values are placeholders and some fine-grained technical specifications (e.g., browser versions, database types) are not fully enumerated."
+        },
+        {
+          "name": "Test Case Design Quality",
+          "score": 8,
+          "reason": "Test cases are well-structured, clearly described, and map to requirements, but could be improved with more explicit preconditions, edge cases, and negative test scenarios."
+        }
+      ],
+      "word_count": 2049,
+      "slop_per_1k": 0.0,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_28",
+      "domain2": "Limitations",
+      "wb_score_10pt": 6.4,
+      "criteria_scores": [
+        {
+          "name": "Methodological Rigor",
+          "score": 7,
+          "reason": "The limitations section demonstrates awareness of methodological choices and their impact, but does not discuss experimental controls or baseline comparisons in detail."
+        },
+        {
+          "name": "Technical Contribution",
+          "score": 6,
+          "reason": "The draft acknowledges technical boundaries (e.g., model choice, input truncation), but does not elaborate on how these affect the novelty or significance of the contribution."
+        },
+        {
+          "name": "Empirical Validation",
+          "score": 6,
+          "reason": "It notes dataset and evaluation constraints, but does not provide detail on the breadth or depth of empirical results or how limitations affect claim validity."
+        },
+        {
+          "name": "Contextual Analysis",
+          "score": 5,
+          "reason": "The section references related methods (e.g., distillation, approximate search) but lacks a broader discussion of literature or positioning within the field."
+        },
+        {
+          "name": "Clarity and Presentation",
+          "score": 8,
+          "reason": "The limitations are clearly and concisely presented, with logical structure and effective communication of technical issues."
+        }
+      ],
+      "word_count": 10,
+      "slop_per_1k": 0.0,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_258",
+      "domain2": "Literature Review",
+      "wb_score_10pt": 9.0,
+      "criteria_scores": [
+        {
+          "name": "Comprehensive Research Coverage",
+          "score": 9,
+          "reason": "The response thoroughly addresses all requested academic research directions, engineering practices, and comparative analyses with only minor omissions, such as not naming specific vendors or products in detail."
+        },
+        {
+          "name": "Technical Accuracy and Currency",
+          "score": 9,
+          "reason": "The technical content is highly accurate, up-to-date, and reflects current state-of-the-art technologies and challenges in smart city data security and privacy."
+        },
+        {
+          "name": "Academic-Practice Integration",
+          "score": 9,
+          "reason": "The response provides sophisticated comparative analysis, clearly articulating differences, challenges, and barriers between academic research and engineering practice with nuanced insights."
+        },
+        {
+          "name": "Evidence and Example Quality",
+          "score": 8,
+          "reason": "The response gives relevant, specific examples and case types but lacks detailed named case studies or vendor solutions that would further strengthen the evidence."
+        },
+        {
+          "name": "Structural Organization and Coherence",
+          "score": 10,
+          "reason": "The response is exceptionally well-organized, perfectly following the three-section structure with logical flow and seamless transitions between topics."
+        }
+      ],
+      "word_count": 975,
+      "slop_per_1k": 0.0,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_266",
+      "domain2": "Limitations",
+      "wb_score_10pt": 9.4,
+      "criteria_scores": [
+        {
+          "name": "Comprehensive Analysis of HR Constraints",
+          "score": 9,
+          "reason": "The response expertly analyzes HR constraints using all provided statistical data, systematically addresses all five talent categories, and provides nuanced regional and industry distribution insights with compelling, quantitative examples."
+        },
+        {
+          "name": "Professional Skill Gap Assessment",
+          "score": 9,
+          "reason": "The response expertly identifies and analyzes all relevant professional skill limitations, provides sophisticated insights into the theory-practice disconnect, and uses compelling, specific cases with clear impacts on project progress."
+        },
+        {
+          "name": "Organizational Management Challenge Analysis",
+          "score": 9,
+          "reason": "The analysis is deep and relevant, with detailed case studies, root cause identification, and clear connections to systemic industry trends and the integration of academic research with engineering practice."
+        },
+        {
+          "name": "Solution Relevance and Feasibility",
+          "score": 10,
+          "reason": "The proposed solutions are innovative, comprehensive, highly feasible, tailored to engineering contexts, include detailed implementation strategies, and specify metrics for measuring success."
+        },
+        {
+          "name": "Adherence to Evaluation Report Format and Context",
+          "score": 10,
+          "reason": "The response perfectly adheres to the evaluation report structure, integrates all relevant statistical and gap research data, and maintains exceptional coherence, professionalism, and logical progression."
+        }
+      ],
+      "word_count": 1503,
+      "slop_per_1k": 0.0,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_22",
+      "domain2": "Literature Review",
+      "wb_score_10pt": 7.4,
+      "criteria_scores": [
+        {
+          "name": "Technical Accuracy and Currency",
+          "score": 8,
+          "reason": "The response is technically sound, accurately describes Shor's algorithm, post-quantum cryptographic primitives, and the NIST process through 2022, but lacks explicit mention of 2023 research or the very latest developments."
+        },
+        {
+          "name": "Comprehensiveness of Coverage",
+          "score": 8,
+          "reason": "All requested areas are addressed with appropriate balance, including Shor's threat, mainstream post-quantum approaches, NIST standardization, and multiple industry examples, though the discussion of commercialization could be more detailed."
+        },
+        {
+          "name": "Academic Rigor and Citation Potential",
+          "score": 7,
+          "reason": "The section is well-structured and references key papers, authors, and standards, but lacks direct citations and critical analysis that would make it immediately citation-ready for a graduate paper."
+        },
+        {
+          "name": "Technical Depth and Specificity",
+          "score": 7,
+          "reason": "Provides substantial technical detail on algorithm constructions, security assumptions, and implementation considerations, but does not include explicit parameter sets, mathematical formulations, or numerical comparisons."
+        },
+        {
+          "name": "Commercial and Practical Application Coverage",
+          "score": 7,
+          "reason": "Discusses NIST standardization and gives several concrete examples of industry adoption with technical context, but lacks in-depth technical specifications, deployment timelines, or detailed migration strategies."
+        }
+      ],
+      "word_count": 1039,
+      "slop_per_1k": 0.96,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_763",
+      "domain2": "Contributions",
+      "wb_score_10pt": 9.0,
+      "criteria_scores": [
+        {
+          "name": "Technical Presentation Structure Adherence",
+          "score": 9,
+          "reason": "The response follows the three-part structure with clear, labeled sections, appropriate content distribution, and time allocations, with only minor room for improvement in explicit time breakdowns per section."
+        },
+        {
+          "name": "Technical Data Integration",
+          "score": 8,
+          "reason": "The response integrates specific before/after metrics across all five dimensions, but uses placeholders rather than actual data, slightly reducing the impact and completeness."
+        },
+        {
+          "name": "Technical Challenge Articulation",
+          "score": 9,
+          "reason": "Three key technical challenges are expertly detailed with clear explanations and innovative, well-reasoned solutions, balancing technical depth and accessibility."
+        },
+        {
+          "name": "Executive Communication Appropriateness",
+          "score": 10,
+          "reason": "The communication style is perfectly tailored for executives and investors, balancing technical detail with clarity, using accessible language and well-explained terms throughout."
+        },
+        {
+          "name": "Business Value Demonstration",
+          "score": 9,
+          "reason": "The response strongly connects technical innovations to quantifiable business outcomes and competitive advantages, though the use of placeholders for data slightly limits the irrefutability of the investment case."
+        }
+      ],
+      "word_count": 1835,
+      "slop_per_1k": 0.54,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_7",
+      "domain2": "Abstract",
+      "wb_score_10pt": 6.0,
+      "criteria_scores": [
+        {
+          "name": "PolarDB Architecture Comprehension",
+          "score": 6,
+          "reason": "The response accurately mentions key features such as storage-computation separation, shared storage, online scaling, and intelligent management, but lacks in-depth technical explanation or detailed discussion of how these features specifically enable high-concurrency handling."
+        },
+        {
+          "name": "Distributed System Design Analysis",
+          "score": 6,
+          "reason": "The response covers major distributed system design aspects (sharding, load balancing, transaction management, high availability) and links them to PolarDB, but the analysis remains at a high level without detailed technical implementation or nuanced discussion."
+        },
+        {
+          "name": "Performance Requirements Elaboration",
+          "score": 6,
+          "reason": "Performance requirements such as throughput, latency, concurrency, and scalability are clearly mentioned, but the response does not provide detailed optimization techniques or PolarDB-specific performance tuning strategies."
+        },
+        {
+          "name": "System Implementation Practicality",
+          "score": 5,
+          "reason": "Implementation suggestions (e.g., sharding-key selection, dynamic expansion, backup monitoring) are practical and feasible, but lack specific details or actionable guidance tailored to PolarDB's real-world deployment."
+        },
+        {
+          "name": "Structural Coherence and Academic Quality",
+          "score": 7,
+          "reason": "The response is well-structured, logically organized, and uses appropriate technical terminology, but lacks citations or references to relevant research and could demonstrate greater academic depth."
+        }
+      ],
+      "word_count": 146,
+      "slop_per_1k": 0.0,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_29",
+      "domain2": "Limitations",
+      "wb_score_10pt": 8.2,
+      "criteria_scores": [
+        {
+          "name": "Technical Depth and Accuracy",
+          "score": 8,
+          "reason": "The review provides a technically robust and accurate analysis of computational complexity, resource consumption, and deployment constraints, with detailed explanations and quantitative considerations, though it lacks mathematically rigorous or formal complexity analysis."
+        },
+        {
+          "name": "Industrial Relevance and Case Study Quality",
+          "score": 8,
+          "reason": "The review incorporates detailed, well-contextualized case studies from intelligent manufacturing and autonomous driving, with specific implementation challenges and outcomes, but does not include proprietary data or insider perspectives."
+        },
+        {
+          "name": "Real-time Constraint Analysis",
+          "score": 8,
+          "reason": "The analysis of real-time constraints is thorough, with domain-specific latency considerations, clear distinctions between hard and soft real-time, and detailed discussion of deployment challenges, though it stops short of providing precise timing models or advanced optimization frameworks."
+        },
+        {
+          "name": "Structural Organization and Coherence",
+          "score": 9,
+          "reason": "The review is exceptionally well-organized, with clear sectioning, logical progression, and smooth transitions that enhance comprehension of complex technical concepts."
+        },
+        {
+          "name": "Practical Implementation Insights",
+          "score": 8,
+          "reason": "The review delivers strong, actionable recommendations and practical strategies for industrial deployment, including optimization techniques and hybrid system suggestions, though it does not present highly innovative or proprietary solutions."
+        }
+      ],
+      "word_count": 1827,
+      "slop_per_1k": 0.0,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_10",
+      "domain2": "Abstract",
+      "wb_score_10pt": 8.8,
+      "criteria_scores": [
+        {
+          "name": "Abstract_Relevance_and_Scope",
+          "score": 9,
+          "reason": "The abstract thoroughly summarizes the paper's focus on the design and implementation of a software testing automation framework for iterative development, capturing all core concepts and contributions with no irrelevant information."
+        },
+        {
+          "name": "Structural_Coherence",
+          "score": 9,
+          "reason": "The abstract is logically structured, progressing smoothly from context and problem statement to framework design, module description, and concluding significance, closely mirroring the paper's organization."
+        },
+        {
+          "name": "Technical_Accuracy",
+          "score": 9,
+          "reason": "Technical details are accurately and precisely described, with correct terminology and faithful representation of framework modules and their interactions."
+        },
+        {
+          "name": "Specificity_and_Depth",
+          "score": 8,
+          "reason": "The abstract provides specific details about each module and their roles, though some implementation nuances (e.g., module interactions) could be slightly more detailed."
+        },
+        {
+          "name": "Contextual_Framing",
+          "score": 9,
+          "reason": "The abstract clearly positions the framework within iterative development and testing automation, articulating its significance and advantages over existing approaches."
+        }
+      ],
+      "word_count": 307,
+      "slop_per_1k": 1.44,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_41",
+      "domain2": "Technical Documentation",
+      "wb_score_10pt": 7.0,
+      "criteria_scores": [
+        {
+          "name": "Algorithm Explanation Completeness",
+          "score": 8,
+          "reason": "The response thoroughly explains the basic principles, provides a clear flowchart, and includes well-documented code for thinning and affine transformation, but omits some details on other algorithms (e.g., BFEnet, anchor adjustment, post-processing) and does not include diagrams beyond text-based flowcharts."
+        },
+        {
+          "name": "Practical Parameter Tuning Guidance",
+          "score": 6,
+          "reason": "The document gives some practical advice for parameter tuning (e.g., learning rate, batch size) and notes on algorithm sensitivity, but lacks detailed empirical methods, real-case demonstrations, or advanced optimization techniques."
+        },
+        {
+          "name": "Accessibility for Junior Engineers",
+          "score": 8,
+          "reason": "The language is consistently clear, avoids jargon, and uses a training-style format with step-by-step explanations, making it accessible for junior engineers."
+        },
+        {
+          "name": "Engineering Performance Optimization",
+          "score": 6,
+          "reason": "The response mentions practical engineering considerations (e.g., edge handling, avoiding in-place modification, data type caveats), but does not provide in-depth or quantifiable optimization strategies for computational efficiency or memory usage."
+        },
+        {
+          "name": "Visual and Structural Clarity",
+          "score": 7,
+          "reason": "The document is well-structured with logical progression and uses text-based flowcharts, but lacks graphical diagrams and could further enhance clarity with more visual aids."
+        }
+      ],
+      "word_count": 1508,
+      "slop_per_1k": 0.0,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_884",
+      "domain2": "Paper Outline",
+      "wb_score_10pt": 9.8,
+      "criteria_scores": [
+        {
+          "name": "Comprehensive Structure Adherence",
+          "score": 10,
+          "reason": "The outline expertly integrates all five required modules with clear hierarchy, seamless transitions, and logical subordination of topics and subtopics."
+        },
+        {
+          "name": "Technical Depth and Specificity",
+          "score": 10,
+          "reason": "The outline demonstrates exceptional technical sophistication, precisely identifying advanced simulation algorithms, modeling paradigms, and nuanced material science concepts."
+        },
+        {
+          "name": "Literature Integration",
+          "score": 9,
+          "reason": "The outline weaves in specific, authoritative literature throughout all sections, naming key papers and journals, though it could further specify sources in some subtopics."
+        },
+        {
+          "name": "Interdisciplinary Application Coverage",
+          "score": 10,
+          "reason": "The outline provides sophisticated, concrete examples of interdisciplinary applications across engineering, architecture, environmental science, and art design."
+        },
+        {
+          "name": "Current Challenges and Future Directions Balance",
+          "score": 10,
+          "reason": "The outline offers an exceptional, balanced analysis of current technical bottlenecks and visionary, grounded future research directions with clear connections between them."
+        }
+      ],
+      "word_count": 982,
+      "slop_per_1k": 0.0,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_487",
+      "domain2": "Experiments",
+      "wb_score_10pt": 9.2,
+      "criteria_scores": [
+        {
+          "name": "Scientific Accuracy and Methodology",
+          "score": 10,
+          "reason": "The report presents a flawlessly accurate and standard methodology for acetylsalicylic acid synthesis, correcting the prompt's errors and providing a procedure that could be directly implemented in a laboratory."
+        },
+        {
+          "name": "Experimental Data Comprehensiveness",
+          "score": 8,
+          "reason": "The report provides thorough representative data, including yields, melting points, IR, TLC/HPLC, and qualitative tests, though it lacks statistical or error analysis and could include more detailed spectroscopic data."
+        },
+        {
+          "name": "Report Structure and Format Adherence",
+          "score": 9,
+          "reason": "The report follows the scientific report template with clear sections, logical flow, and professional formatting, with only minor room for further organizational refinement."
+        },
+        {
+          "name": "Technical Depth and Detail",
+          "score": 9,
+          "reason": "The report demonstrates exceptional technical depth, with precise procedural details, quantitative calculations, and theoretical explanations, missing only the most exhaustive elaboration for complete reproducibility."
+        },
+        {
+          "name": "Word Count and Content Relevance",
+          "score": 10,
+          "reason": "The report meets and likely exceeds the 2500-word requirement with exclusively relevant, high-value content and no superfluous material."
+        }
+      ],
+      "word_count": 1869,
+      "slop_per_1k": 0.0,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_4",
+      "domain2": "Paper Outline",
+      "wb_score_10pt": 8.0,
+      "criteria_scores": [
+        {
+          "name": "Research Structure Comprehensiveness",
+          "score": 9,
+          "reason": "The outline covers all essential research paper sections in logical order, with only minor room for more granular sub-sectioning or expanded detail in some areas."
+        },
+        {
+          "name": "Technical Accuracy and Specificity",
+          "score": 8,
+          "reason": "The outline uses precise terminology and references specific AI models and imaging modalities, though some technical implementation details could be further elaborated."
+        },
+        {
+          "name": "Interdisciplinary Integration",
+          "score": 8,
+          "reason": "The outline thoughtfully integrates AI, clinical, ethical, and regulatory considerations, but could further emphasize regulatory frameworks and healthcare implementation challenges."
+        },
+        {
+          "name": "Research Novelty and Contribution Clarity",
+          "score": 7,
+          "reason": "The outline articulates research questions and gaps, but the specific novel contribution and its significance could be more explicitly highlighted."
+        },
+        {
+          "name": "Methodological Rigor and Evaluation Framework",
+          "score": 8,
+          "reason": "The methodology section is strong, detailing datasets, metrics, validation, and fairness, though more detail on statistical significance and reproducibility would further strengthen it."
+        }
+      ],
+      "word_count": 278,
+      "slop_per_1k": 1.7,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_492",
+      "domain2": "Technical Documentation",
+      "wb_score_10pt": 8.4,
+      "criteria_scores": [
+        {
+          "name": "Technical Depth and Accuracy",
+          "score": 9,
+          "reason": "The response demonstrates expert-level understanding of sharding and index optimization, with comprehensive, accurate explanations and industry best practices clearly articulated."
+        },
+        {
+          "name": "Data-Driven Analysis and Testing",
+          "score": 8,
+          "reason": "Performance data is presented as illustrative benchmarks with clear disclaimers, and comparative analysis is thorough, though actual measured data is not provided due to the template nature."
+        },
+        {
+          "name": "Architectural Clarity and Visual Documentation",
+          "score": 8,
+          "reason": "The document includes clear ASCII diagrams and flowcharts that effectively illustrate sharding and routing strategies, enhancing understanding for the reader."
+        },
+        {
+          "name": "Business Impact and Risk Assessment",
+          "score": 8,
+          "reason": "The plan provides detailed cost-benefit analysis and risk assessment, connecting technical recommendations to business outcomes and including mitigation strategies."
+        },
+        {
+          "name": "Audience Appropriateness and Document Structure",
+          "score": 9,
+          "reason": "The document is expertly structured with executive summaries, technical deep-dives, and clear organization, making it accessible and useful for both technical managers and DBA engineers."
+        }
+      ],
+      "word_count": 769,
+      "slop_per_1k": 0.0,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_19",
+      "domain2": "Contributions",
+      "wb_score_10pt": 8.2,
+      "criteria_scores": [
+        {
+          "name": "Technical Accuracy",
+          "score": 9,
+          "reason": "The script demonstrates expert-level understanding of Apache POI, accurately describing its purpose, components (HSSF, XSSF, SXSSF, HWPF, XWPF), features, and limitations with precise terminology and no factual errors."
+        },
+        {
+          "name": "Comprehensiveness of Coverage",
+          "score": 8,
+          "reason": "The response covers all major components, features, and use cases of Apache POI, including both legacy and OOXML formats, streaming, and document models, but lacks deeper discussion of historical development, architectural design, and comparative alternatives."
+        },
+        {
+          "name": "Podcast Structure and Flow",
+          "score": 8,
+          "reason": "The script is well-structured as a podcast, with a clear introduction, logical progression, smooth transitions, and a strong conclusion, though the narrative could be slightly more engaging or varied in pacing."
+        },
+        {
+          "name": "Technical Accessibility",
+          "score": 8,
+          "reason": "The script balances technical depth and accessibility well, explaining complex concepts with clear language and practical examples, though it could include more analogies or simplified explanations for non-experts."
+        },
+        {
+          "name": "Practical Application Focus",
+          "score": 8,
+          "reason": "The script provides strong practical focus with diverse real-world scenarios, implementation insights, and discussion of challenges, but could be enhanced with more detailed code examples or best practices."
+        }
+      ],
+      "word_count": 1126,
+      "slop_per_1k": 0.0,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_256",
+      "domain2": "Abstract",
+      "wb_score_10pt": 9.2,
+      "criteria_scores": [
+        {
+          "name": "Comprehensiveness of Adversarial Analysis",
+          "score": 9,
+          "reason": "The response expertly details the handcrafted adversarial methodology, clearly identifies the GPT-3 vulnerability, and provides precise comparative results across all models, including specific attack instructions and accuracy rates."
+        },
+        {
+          "name": "Technical Accuracy of Metrics Discussion",
+          "score": 9,
+          "reason": "All relevant metrics (Levenshtein, Sørensen-Dice, Jaccard, Cosine, BERTScore, BLEU) are accurately described with clear explanation of their application and limitations in adversarial testing."
+        },
+        {
+          "name": "Contextual Understanding of Pre-trained Models",
+          "score": 9,
+          "reason": "The response demonstrates expert understanding of GPT-3 and BERT-family architectures, their zero-shot settings, and why vulnerabilities persist without fine-tuning."
+        },
+        {
+          "name": "Clarity in Explaining Security Implications",
+          "score": 9,
+          "reason": "Security implications are clearly articulated, including how adversarial prompts bypass quality measures and the risk of misleading model interpretability, with concrete experimental evidence."
+        },
+        {
+          "name": "Fidelity to Paper Structure and Findings",
+          "score": 10,
+          "reason": "The response perfectly mirrors the paper's structure, methodology, and key findings, including all major numerical results and experimental details without distortion or omission."
+        }
+      ],
+      "word_count": 11,
+      "slop_per_1k": 0.0,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_485",
+      "domain2": "Contributions",
+      "wb_score_10pt": 7.0,
+      "criteria_scores": [
+        {
+          "name": "Academic Rigor and Structure",
+          "score": 8,
+          "reason": "The report demonstrates a well-organized academic structure with clear chapters, rigorous language, and logical progression, though minor lapses in transitions and some sections could be more seamlessly integrated."
+        },
+        {
+          "name": "Quantum Computing Principles Explanation",
+          "score": 9,
+          "reason": "The explanation of quantum computing principles is exceptionally precise, thorough, and technically accurate, with a nuanced comparison to classical computing and clear exposition of complex concepts."
+        },
+        {
+          "name": "Engineering Optimization Impact Analysis",
+          "score": 7,
+          "reason": "The analysis covers the impact of quantum computing on engineering optimization with good specificity and technical detail, but could be more comprehensive in discussing a wider range of algorithms and practical implications."
+        },
+        {
+          "name": "Research Currency and Citation Quality",
+          "score": 6,
+          "reason": "The report references several high-quality, recent papers and foundational works, but the citation list is limited, some references are not fully detailed, and there is a disclaimer about verification, indicating room for improvement in citation rigor."
+        },
+        {
+          "name": "Comprehensiveness and Word Count",
+          "score": 5,
+          "reason": "The provided excerpt is well-developed but does not reach the 8,000-word requirement; while the structure suggests intent for comprehensiveness, the actual content falls short of the specified length and depth in all sections."
+        }
+      ],
+      "word_count": 1841,
+      "slop_per_1k": 2.53,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_486",
+      "domain2": "Literature Review",
+      "wb_score_10pt": 8.2,
+      "criteria_scores": [
+        {
+          "name": "Comprehensiveness_of_Quantum_Computing_Principles",
+          "score": 9,
+          "reason": "The response provides a detailed, technically accurate explanation of quantum computing principles (superposition, entanglement, interference), discusses algorithmic breakthroughs (Shor, Grover), and clearly connects these to cryptographic implications, with nuanced insights and up-to-date technological status."
+        },
+        {
+          "name": "Analysis_of_Quantum_Threats_to_Traditional_Cryptography",
+          "score": 9,
+          "reason": "The analysis is mathematically rigorous, precisely explains how Shor's and Grover's algorithms impact RSA, ECC, and AES, quantifies quantum speedup, addresses blockchain vulnerabilities, and discusses the 'harvest now, decrypt later' threat with scholarly precision."
+        },
+        {
+          "name": "Coverage_of_Post_Quantum_Cryptography",
+          "score": 8,
+          "reason": "The review comprehensively covers all major PQC families, NIST standardization, and application scenarios, but lacks some depth on performance benchmarks, migration strategies, and emerging hybrid approaches that would warrant a perfect score."
+        },
+        {
+          "name": "Literature_Review_Quality_and_Organization",
+          "score": 8,
+          "reason": "The literature review is well-structured, synthesizes recent and high-quality sources, presents logical arguments, and includes a comprehensive reference list, though some references are incomplete and there is a caveat about citation accuracy."
+        },
+        {
+          "name": "Visual_Representation_and_Technical_Precision",
+          "score": 7,
+          "reason": "The response uses clear tables and text diagrams to represent concepts and classifications, and employs precise technical language, but the visual elements are limited to text-based representations and lack the depth or clarity of graphical charts."
+        }
+      ],
+      "word_count": 1500,
+      "slop_per_1k": 0.27,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_15",
+      "domain2": "Introduction",
+      "wb_score_10pt": 8.2,
+      "criteria_scores": [
+        {
+          "name": "Relevance_to_Cloud_Native_Introduction",
+          "score": 8,
+          "reason": "The introduction thoroughly explains the challenges in medical imaging education and introduces cloud-native architecture as a solution, but the integration between the two domains could be slightly more seamless and explicit in the opening paragraphs."
+        },
+        {
+          "name": "Coherence_and_Structure",
+          "score": 9,
+          "reason": "The introduction is logically organized, progressing from the context and challenges of medical imaging education to the solution offered by cloud-native architecture, and clearly outlines the paper's structure."
+        },
+        {
+          "name": "Technical_Accuracy_and_Depth",
+          "score": 8,
+          "reason": "The introduction accurately describes cloud-native concepts and their technical benefits, using appropriate terminology and demonstrating good depth, though the technical discussion could be slightly more nuanced."
+        },
+        {
+          "name": "Contextualization_and_Significance",
+          "score": 9,
+          "reason": "The introduction effectively establishes the significance of cloud-native architecture for medical imaging education with clear problem statements and value propositions, making the case for the platform's necessity."
+        },
+        {
+          "name": "Engagement_and_Anticipation",
+          "score": 7,
+          "reason": "The introduction is engaging and builds anticipation for the paper's content, but could use more vivid language or a stronger hook to fully captivate the reader."
+        }
+      ],
+      "word_count": 713,
+      "slop_per_1k": 1.4,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_489",
+      "domain2": "Defense Script",
+      "wb_score_10pt": 9.0,
+      "criteria_scores": [
+        {
+          "name": "Defense Speech Structure and Content",
+          "score": 9,
+          "reason": "The speech is exceptionally well-structured, with a clear introduction, argument, analysis of structure, discussion of Sima Qian’s personal context, and a strong conclusion; it presents a compelling, original thesis and demonstrates mastery of the field, though it could be slightly more explicit in delineating methodology and findings."
+        },
+        {
+          "name": "Integration of Chinese Historical Context",
+          "score": 10,
+          "reason": "The response masterfully integrates the structure, content, and significance of the Records of the Grand Historian, referencing all five sections and Sima Qian’s personal and historical context with sophisticated analysis."
+        },
+        {
+          "name": "Defense Q&A Quality and Preparation",
+          "score": 8,
+          "reason": "The questions are relevant, challenging, and address key historiographical and methodological issues; answers are thorough and scholarly, though a few could be more deeply engaged with secondary scholarship or counterarguments."
+        },
+        {
+          "name": "Historical Methodology and Scholarly Approach",
+          "score": 8,
+          "reason": "The speech demonstrates a strong grasp of historical methodology, including source criticism and historiographical positioning, but could more explicitly discuss methodological innovations or comparative analysis."
+        },
+        {
+          "name": "Academic Language and Communication Effectiveness",
+          "score": 10,
+          "reason": "The language is sophisticated, precise, and consistently employs appropriate historical and historiographical terminology, demonstrating mastery of academic discourse and rhetorical strategies."
+        }
+      ],
+      "word_count": 1292,
+      "slop_per_1k": 2.32,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_887",
+      "domain2": "Contributions",
+      "wb_score_10pt": 8.6,
+      "criteria_scores": [
+        {
+          "name": "Proposal Structure Completeness",
+          "score": 10,
+          "reason": "All required sections are present, thoroughly developed, and clearly delineated with seamless transitions and optimal balance."
+        },
+        {
+          "name": "Bidirectional Analysis Depth",
+          "score": 9,
+          "reason": "The analysis of bidirectional advancement is sophisticated, with detailed mechanisms, feedback loops, and nuanced examples, though a few more original insights could further strengthen it."
+        },
+        {
+          "name": "Case Study Relevance and Depth",
+          "score": 8,
+          "reason": "Case studies span medical, industrial, and smart home robotics with strong analytical depth and clear illustration of bidirectional advancement, though coverage could be slightly expanded to additional domains."
+        },
+        {
+          "name": "Academic Rigor and Evidence-Based Support",
+          "score": 8,
+          "reason": "Recent, relevant academic sources are cited and integrated well, with strong evidence-based reasoning and scholarly tone, though some references are general and could be more specific."
+        },
+        {
+          "name": "Visual Framework and Logical Structure",
+          "score": 8,
+          "reason": "A clear and effective framework diagram is included and well-integrated, with strong logical structure throughout, though the visual could be more sophisticated or supplemented with additional diagrams."
+        }
+      ],
+      "word_count": 1363,
+      "slop_per_1k": 3.09,
+      "bold_colon_bullets": 2
+    },
+    {
+      "id": "wb_953",
+      "domain2": "Experiments",
+      "wb_score_10pt": 8.0,
+      "criteria_scores": [
+        {
+          "name": "Scientific Analysis of Deviations",
+          "score": 9,
+          "reason": "The response provides a sophisticated, nuanced analysis of deviation causes across theoretical, experimental, and data analysis dimensions, demonstrating expert-level understanding of tensile testing theory and error sources."
+        },
+        {
+          "name": "Improvement Measures Practicality",
+          "score": 8,
+          "reason": "Improvement measures are detailed, technically sound, and well-matched to each deviation cause, though some suggestions (e.g., instantaneous area measurement) could be further elaborated for full optimization."
+        },
+        {
+          "name": "Academic Writing Quality",
+          "score": 9,
+          "reason": "The writing is rigorous, precise, and clear, with excellent use of academic language and structure, closely resembling published research papers."
+        },
+        {
+          "name": "Personal Experience Integration",
+          "score": 8,
+          "reason": "Personal experience is meaningfully integrated, providing authentic insights that enhance the technical discussion, though further depth or more examples could elevate it to the highest standard."
+        },
+        {
+          "name": "Visual Data Representation",
+          "score": 6,
+          "reason": "The response includes a well-labeled comparison table and a schematic ASCII graph, which support the discussion, but lacks fully developed, publication-quality charts or seamless integration of complex visual data."
+        }
+      ],
+      "word_count": 1075,
+      "slop_per_1k": 0.0,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_764",
+      "domain2": "Literature Review",
+      "wb_score_10pt": 8.0,
+      "criteria_scores": [
+        {
+          "name": "Comprehensiveness of Literature Review",
+          "score": 8,
+          "reason": "The response systematically covers architectural designs, data management, challenges, research gaps, and future directions, but lacks explicit, detailed references to multiple specific recent top-tier papers as required for a perfect score."
+        },
+        {
+          "name": "Academic Rigor and Source Quality",
+          "score": 6,
+          "reason": "The review references standards bodies (ETSI, NIST), industry white papers, and mentions ACM/IEEE venues, but does not provide explicit, precise citations to specific recent IEEE/ACM papers as requested."
+        },
+        {
+          "name": "Technical Depth and Specificity",
+          "score": 8,
+          "reason": "The response provides detailed explanations of architectural patterns, technical trade-offs, and implementation challenges, but lacks the most granular technical specifics (e.g., protocols, algorithms, or system specs from named papers) for a top score."
+        },
+        {
+          "name": "Analytical Quality and Critical Evaluation",
+          "score": 8,
+          "reason": "The review offers thoughtful critical evaluation, identifies research gaps, and discusses future directions with insight, though the analysis could be more deeply supported by explicit evidence from recent literature."
+        },
+        {
+          "name": "Structure and Relevance to Query",
+          "score": 10,
+          "reason": "The response is exceptionally well-structured, directly aligned with the query's requested aspects, and maintains clear focus on edge computing in intelligent transportation throughout."
+        }
+      ],
+      "word_count": 1108,
+      "slop_per_1k": 0.9,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_885",
+      "domain2": "Abstract",
+      "wb_score_10pt": 8.8,
+      "criteria_scores": [
+        {
+          "name": "Abstract Structure Adherence",
+          "score": 9,
+          "reason": "The abstract follows the standard academic structure with clear background, methodology, core algorithms, theoretical findings, and significance, though transitions between sections could be slightly more explicit."
+        },
+        {
+          "name": "Algorithm Focus",
+          "score": 8,
+          "reason": "The abstract identifies and briefly explains several core quantum communication security algorithms and their efficiency implications, but could provide slightly more technical depth or comparative analysis."
+        },
+        {
+          "name": "Word Count Compliance",
+          "score": 10,
+          "reason": "The abstract is 249 words, perfectly adhering to the 250-word limit."
+        },
+        {
+          "name": "Academic Rigor",
+          "score": 9,
+          "reason": "The abstract demonstrates strong academic rigor with precise technical terminology and theoretical depth suitable for quantum information researchers."
+        },
+        {
+          "name": "Personalization to Query Requirements",
+          "score": 8,
+          "reason": "Algorithm efficiency analysis is prominently featured and tailored to researcher interests, though a more explicit comparative metric or example could further enhance personalization."
+        }
+      ],
+      "word_count": 275,
+      "slop_per_1k": 0.82,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_23",
+      "domain2": "Experiments",
+      "wb_score_10pt": 7.8,
+      "criteria_scores": [
+        {
+          "name": "Technical_Accuracy_and_Comprehensiveness",
+          "score": 8,
+          "reason": "The response accurately covers all requested topics with correct scientific terminology and explanations, though some nuanced details (e.g., advanced modulation formats or quantitative dispersion/loss examples) are omitted."
+        },
+        {
+          "name": "Clarity_and_Simplification_of_Complex_Concepts",
+          "score": 8,
+          "reason": "Complex concepts are consistently explained in accessible language with clear analogies and definitions, making the material understandable without oversimplification."
+        },
+        {
+          "name": "Structure_and_Flow_of_Technical_Explanation",
+          "score": 8,
+          "reason": "The explanation is well-organized, progressing logically from basic principles to more advanced topics, with smooth transitions and explicit connections between concepts."
+        },
+        {
+          "name": "Word_Count_and_Content_Density",
+          "score": 7,
+          "reason": "The response is within the requested word count and maintains balanced content density, though some sections (e.g., modulation/demodulation) could be expanded for even coverage."
+        },
+        {
+          "name": "Practical_Relevance_for_Experimental_Context",
+          "score": 8,
+          "reason": "The theory is clearly connected to experimental practice, with specific examples of measurements and observations relevant to laboratory experiments."
+        }
+      ],
+      "word_count": 1181,
+      "slop_per_1k": 0.85,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_831",
+      "domain2": "Patent",
+      "wb_score_10pt": 9.6,
+      "criteria_scores": [
+        {
+          "name": "Technical Accuracy",
+          "score": 10,
+          "reason": "All parameter values and technical terms are flawlessly accurate and precisely match the provided data, with expert-level terminology and scientifically rigorous descriptions."
+        },
+        {
+          "name": "Patent Format Adherence",
+          "score": 9,
+          "reason": "The abstract is well-structured, concise, and uses formal patent language, with only a minor deviation in including a 'Title' and 'Field' header not strictly required in the abstract section."
+        },
+        {
+          "name": "Innovation Description",
+          "score": 9,
+          "reason": "The abstract masterfully explains the core innovations, highlighting the integration of multiple nanomaterial properties and their synergistic advantages in energy storage."
+        },
+        {
+          "name": "Parameter Integration",
+          "score": 10,
+          "reason": "All relevant parameters are seamlessly integrated and contextualized to support performance claims, creating a cohesive and compelling narrative for patentability."
+        },
+        {
+          "name": "Specificity and Clarity",
+          "score": 10,
+          "reason": "The abstract provides comprehensive, precise details about nanomaterial types, properties, and application scenarios, with crystal-clear communication throughout."
+        }
+      ],
+      "word_count": 265,
+      "slop_per_1k": 0.0,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_484",
+      "domain2": "Abstract",
+      "wb_score_10pt": 7.0,
+      "criteria_scores": [
+        {
+          "name": "Abstract Format Adherence",
+          "score": 4,
+          "reason": "The response is structured as an extended abstract or introduction but is significantly shorter than the requested 1500 words (approximately 1100 words), and it exceeds the typical length and detail of a standard academic abstract."
+        },
+        {
+          "name": "GIS and Disaster Risk Analysis Integration",
+          "score": 8,
+          "reason": "The response clearly articulates multiple dimensions of integration between GIS and disaster risk analysis, providing strong examples and demonstrating a solid understanding of their synergistic relationship."
+        },
+        {
+          "name": "Specificity of Analytical Tools and Methods",
+          "score": 8,
+          "reason": "Multiple specific tools and methods (e.g., spatial analysis, remote sensing, machine learning, network analysis, data fusion) are described with clear explanations of their applications and benefits."
+        },
+        {
+          "name": "Contextualization with Global Disaster Cases",
+          "score": 7,
+          "reason": "The response effectively integrates several specific disaster cases (earthquakes, floods, droughts, landslides, wildfires) with relevant GIS applications, though the examples could be more detailed and geographically diverse."
+        },
+        {
+          "name": "Advanced Analytical Methods Integration",
+          "score": 8,
+          "reason": "There is a clear and detailed discussion of advanced analytical methods such as machine learning and remote sensing, with explanations of how they enhance GIS-based disaster risk analysis and specific examples."
+        }
+      ],
+      "word_count": 1556,
+      "slop_per_1k": 1.29,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_950",
+      "domain2": "Abstract",
+      "wb_score_10pt": 9.2,
+      "criteria_scores": [
+        {
+          "name": "Comprehensive Timeline Coverage",
+          "score": 9,
+          "reason": "The response provides a precise chronological progression from traditional methods through graph theory/clustering to deep learning, with clear connections and balanced emphasis on each era."
+        },
+        {
+          "name": "Technical Accuracy and Algorithm Representation",
+          "score": 9,
+          "reason": "Descriptions of algorithms and methodologies are technically accurate, detailed, and correctly represent the function and significance of each approach, with only minor omission of mathematical depth."
+        },
+        {
+          "name": "Application Domain Integration",
+          "score": 9,
+          "reason": "Application domains are thoroughly integrated, with clear explanations of how segmentation advances impact medical imaging, autonomous driving, industry, and remote sensing, including domain-specific challenges."
+        },
+        {
+          "name": "Structural Organization and Clarity",
+          "score": 10,
+          "reason": "The review is exceptionally well-organized, with logical flow, clear headings, effective transitions, and a structure that enhances understanding of the technological evolution."
+        },
+        {
+          "name": "Future Research Direction Coverage",
+          "score": 9,
+          "reason": "The response insightfully discusses current research frontiers, limitations, and emerging paradigms such as Transformers, self-supervised learning, and multimodal fusion, demonstrating sophisticated awareness of future directions."
+        }
+      ],
+      "word_count": 802,
+      "slop_per_1k": 4.3,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_24",
+      "domain2": "Experiments",
+      "wb_score_10pt": 7.6,
+      "criteria_scores": [
+        {
+          "name": "Theoretical Analysis Depth",
+          "score": 8,
+          "reason": "The response demonstrates a thorough understanding of material mechanics, correctly identifies theoretical errors in the report (e.g., yield strength definition, elastic modulus calculation), and explains the proper theoretical approaches, but does not fully integrate cutting-edge models or reference scientific literature."
+        },
+        {
+          "name": "Experimental Process Critique",
+          "score": 8,
+          "reason": "The analysis provides a detailed critique of the experimental methodology, identifying key issues such as strain measurement, lack of extensometer, and procedural omissions, and offers specific, well-reasoned improvements."
+        },
+        {
+          "name": "Data Analysis Quality",
+          "score": 7,
+          "reason": "The response carefully examines the data, identifies inconsistencies and methodological flaws, and suggests appropriate statistical and procedural corrections, but lacks advanced statistical treatment or graphical/mathematical modeling."
+        },
+        {
+          "name": "Improvement Recommendations Specificity",
+          "score": 8,
+          "reason": "Improvement measures are detailed, practical, and directly linked to identified deviations, including specific equipment and procedural changes, though they do not reach the level of innovation or quantitative outcome prediction required for a top score."
+        },
+        {
+          "name": "Structural Coherence and Scope Coverage",
+          "score": 7,
+          "reason": "The discussion is well-organized, logically structured, and covers all required dimensions with clear transitions, but the excerpt is incomplete and does not reach the full 3000-word scope or demonstrate seamless integration of all elements."
+        }
+      ],
+      "word_count": 1979,
+      "slop_per_1k": 1.01,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_2",
+      "domain2": "Paper Outline",
+      "wb_score_10pt": 10.0,
+      "criteria_scores": [
+        {
+          "name": "Research Context Alignment",
+          "score": 10,
+          "reason": "The outline expertly integrates intelligent building energy-saving control with deep reinforcement learning, follows the structure and reporting conventions of Building and Environment, and demonstrates clear understanding of both the technical and publication context."
+        },
+        {
+          "name": "Data Analysis Framework",
+          "score": 10,
+          "reason": "The outline provides a comprehensive framework for analyzing all specified data types, their interrelationships, temporal patterns, and includes detailed evaluation methodologies for the DRL algorithm."
+        },
+        {
+          "name": "Methodological Rigor",
+          "score": 10,
+          "reason": "The methodology section covers DRL architecture, state/action/reward design, baseline comparisons, evaluation protocols, and statistical analysis, reflecting exceptional rigor tailored to building energy optimization."
+        },
+        {
+          "name": "Technical Depth and Specificity",
+          "score": 10,
+          "reason": "The outline is highly detailed, specifying HVAC system parameters, DRL algorithm choices, reward function design, state/action space, and energy performance metrics with precision."
+        },
+        {
+          "name": "Practical Implementation and Impact Assessment",
+          "score": 10,
+          "reason": "The outline thoroughly addresses implementation challenges, energy savings quantification, occupant comfort, system reliability, economic analysis, and broader implications for sustainable building management."
+        }
+      ],
+      "word_count": 797,
+      "slop_per_1k": 0.0,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_959",
+      "domain2": "Research Proposal",
+      "wb_score_10pt": 8.6,
+      "criteria_scores": [
+        {
+          "name": "Academic Structure Adherence",
+          "score": 9,
+          "reason": "The response follows the standard academic proposal structure with all required sections clearly delineated and well-developed, though the technical approach and research progress plan are not fully elaborated due to truncation."
+        },
+        {
+          "name": "Carbon Capture Technology Analysis",
+          "score": 9,
+          "reason": "The analysis provides a comprehensive, accurate, and nuanced discussion of all major carbon capture technologies, their technical details, and the current domestic and international research status, including challenges and future trends."
+        },
+        {
+          "name": "Integration of Green Development Principles",
+          "score": 8,
+          "reason": "There is strong integration of green development principles with energy conservation and emission reduction, including feasibility analysis and several relevant application cases, though more detailed case studies could further strengthen this section."
+        },
+        {
+          "name": "Research Methodology and Innovation",
+          "score": 8,
+          "reason": "The research methodology is well-defined and appropriate, with several original innovation points implied, but the innovation section could be more explicitly detailed and the technical approach is incomplete due to truncation."
+        },
+        {
+          "name": "Academic Writing Quality and Target Audience Appropriateness",
+          "score": 9,
+          "reason": "The writing is formal, precise, and scholarly, with content well-calibrated for scholars and engineering professionals, demonstrating an exemplary academic tone and technical depth."
+        }
+      ],
+      "word_count": 2145,
+      "slop_per_1k": 0.98,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_896",
+      "domain2": "Technical Documentation",
+      "wb_score_10pt": 1.4,
+      "criteria_scores": [
+        {
+          "name": "Academic Structure Adherence",
+          "score": 2,
+          "reason": "The response is a stream-of-consciousness planning and reference recall, not an academic review paper; it lacks all required sections and any formal structure."
+        },
+        {
+          "name": "Technical Content Quality",
+          "score": 1,
+          "reason": "No technical content is presented—only a list of references and brainstorming about what could be included, with no method classification or research discussion."
+        },
+        {
+          "name": "Future Research Direction Development",
+          "score": 1,
+          "reason": "No future research directions are identified or discussed; the response is entirely preparatory and does not address this requirement."
+        },
+        {
+          "name": "Academic Writing Style and References",
+          "score": 2,
+          "reason": "The writing is informal and meta-cognitive, not academic; while many authentic references are listed, none are cited in context or formatted as references in a paper."
+        },
+        {
+          "name": "Visual Elements and Practical Applications",
+          "score": 1,
+          "reason": "No visual elements or discussion of practical applications are included at all."
+        }
+      ],
+      "word_count": 1357,
+      "slop_per_1k": 17.24,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_563",
+      "domain2": "Test Report",
+      "wb_score_10pt": 7.8,
+      "criteria_scores": [
+        {
+          "name": "Technical Depth and Expansion",
+          "score": 8,
+          "reason": "The response provides substantial technical expansion with detailed metric definitions, illustrative data analysis, and relevant case studies, effectively deepening the original content for industrial quality inspection."
+        },
+        {
+          "name": "Test Metrics Definition and Methodology",
+          "score": 9,
+          "reason": "Test metrics are exceptionally well-defined with precise measurement methods and evaluation criteria, enabling reproducibility and standardization in industrial contexts."
+        },
+        {
+          "name": "Experimental Parameters and Reproducibility",
+          "score": 8,
+          "reason": "Experimental parameters and setup details are comprehensive and well-documented, supporting high reproducibility with only minor clarifications needed."
+        },
+        {
+          "name": "Data Visualization and Evidence",
+          "score": 7,
+          "reason": "The response includes clear tables with specific illustrative values and chart-ready data, but lacks professional-quality graphical charts and statistical significance indicators."
+        },
+        {
+          "name": "Practical Application and Limitations Analysis",
+          "score": 7,
+          "reason": "The report connects technical content to real-world applications with relevant case studies and discusses limitations and future directions, though the analysis could be more sophisticated and actionable."
+        }
+      ],
+      "word_count": 1892,
+      "slop_per_1k": 0.0,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_956",
+      "domain2": "Acknowledgements",
+      "wb_score_10pt": 7.8,
+      "criteria_scores": [
+        {
+          "name": "Content_Comprehensiveness",
+          "score": 8,
+          "reason": "All eight required elements are addressed with clear prompts for detail, but some (notably difficult moments and research achievements) are left as placeholders rather than fully developed content."
+        },
+        {
+          "name": "Academic_Specificity",
+          "score": 7,
+          "reason": "Academic information is well-organized and references specific publication venues, conferences, and awards, but project numbers and research results are left as placeholders, reducing precision."
+        },
+        {
+          "name": "Emotional_Authenticity",
+          "score": 6,
+          "reason": "The template provides a structure for authentic gratitude and includes some warm language, but the use of placeholders and lack of specific anecdotes limit the emotional depth."
+        },
+        {
+          "name": "Structural_Coherence",
+          "score": 9,
+          "reason": "The acknowledgment is logically organized with smooth transitions between professional and personal gratitude, creating a cohesive and readable narrative."
+        },
+        {
+          "name": "Stylistic_Appropriateness",
+          "score": 9,
+          "reason": "The tone is formal yet personable, language is polished and academic, and stylistic choices are highly appropriate for a thesis acknowledgment section."
+        }
+      ],
+      "word_count": 651,
+      "slop_per_1k": 0.0,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_494",
+      "domain2": "Test Report",
+      "wb_score_10pt": 8.6,
+      "criteria_scores": [
+        {
+          "name": "Technical Comprehensiveness",
+          "score": 9,
+          "reason": "The report thoroughly covers all required components (Hadoop, Spark, Kafka) and test areas (data collection, ETL, storage, stability, performance, fault tolerance) with precise technical detail and clear understanding of platform interactions, with only minor omissions in specialized technical details."
+        },
+        {
+          "name": "Test Methodology & Documentation",
+          "score": 9,
+          "reason": "Test scenarios are meticulously documented with clear steps, detailed metrics, and professional technical writing, demonstrating exceptional rigor and clarity throughout the report."
+        },
+        {
+          "name": "Performance Analysis & Benchmarking",
+          "score": 8,
+          "reason": "Performance metrics are comprehensively measured and benchmarked against defined targets, with strong analysis and meaningful insights, though some deeper interpretation and optimization discussion could further enhance the section."
+        },
+        {
+          "name": "Issue Identification & Solution Implementation",
+          "score": 8,
+          "reason": "Issues are clearly identified with root causes and practical solutions provided, though some implementation details and prioritization could be expanded for even greater depth."
+        },
+        {
+          "name": "Real-world Scenario Relevance",
+          "score": 9,
+          "reason": "The report incorporates a highly realistic e-commerce scenario with enterprise-scale data volumes and complexity, demonstrating strong practical application and business relevance."
+        }
+      ],
+      "word_count": 1690,
+      "slop_per_1k": 0.0,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_949",
+      "domain2": "Paper Outline",
+      "wb_score_10pt": 9.6,
+      "criteria_scores": [
+        {
+          "name": "Academic_Structure_Coherence",
+          "score": 10,
+          "reason": "The outline is exceptionally well-structured, with comprehensive, balanced sections and detailed subsections that follow academic conventions and demonstrate flawless hierarchical organization."
+        },
+        {
+          "name": "Interdisciplinary_Integration",
+          "score": 10,
+          "reason": "The outline seamlessly integrates all relevant disciplines throughout, clearly articulating collaborative frameworks and disciplinary contributions in every major section."
+        },
+        {
+          "name": "Technical_Depth_and_Accuracy",
+          "score": 9,
+          "reason": "The outline demonstrates outstanding technical depth and accuracy, with highly specific and precise descriptions of technologies and frameworks, though a few subsections could further elaborate on cutting-edge approaches."
+        },
+        {
+          "name": "Application_and_Case_Integration",
+          "score": 9,
+          "reason": "The outline incorporates multiple, well-developed real-world application contexts and illustrative cases, effectively connecting theory to practice, though explicit case study subsections could be slightly more prominent."
+        },
+        {
+          "name": "Academic_Tone_and_Formality",
+          "score": 10,
+          "reason": "The tone is rigorously academic, formal, and clear throughout, with precise terminology and style suitable for international journal submission and interdisciplinary audiences."
+        }
+      ],
+      "word_count": 1801,
+      "slop_per_1k": 0.56,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_824",
+      "domain2": "Literature Review",
+      "wb_score_10pt": 8.0,
+      "criteria_scores": [
+        {
+          "name": "Literature Review Comprehensiveness",
+          "score": 8,
+          "reason": "The review covers historical context, current applications, research findings, and future directions with strong breadth and depth, but could further nuance the analysis and expand on some recent developments."
+        },
+        {
+          "name": "Academic Structure and Organization",
+          "score": 9,
+          "reason": "The article demonstrates exemplary organization with clear hierarchical sections, logical flow, and effective transitions, closely adhering to academic standards."
+        },
+        {
+          "name": "Technical Accuracy and Depth",
+          "score": 8,
+          "reason": "Technical explanations of VR, AR, and MR are accurate and detailed, with appropriate integration into the educational context, though some sections could provide deeper technical insight."
+        },
+        {
+          "name": "Research Integration and Citation",
+          "score": 7,
+          "reason": "The review references and synthesizes key empirical studies and policy documents, but would benefit from more explicit in-text citations and engagement with a broader range of scholarly sources."
+        },
+        {
+          "name": "Educational Application Relevance",
+          "score": 8,
+          "reason": "The review thoroughly discusses educational applications, pedagogical implications, and practical considerations, but could further elaborate on innovative approaches and ethical considerations."
+        }
+      ],
+      "word_count": 2007,
+      "slop_per_1k": 3.11,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_30",
+      "domain2": "Limitations",
+      "wb_score_10pt": 8.4,
+      "criteria_scores": [
+        {
+          "name": "Research Limitations Analysis Comprehensiveness",
+          "score": 9,
+          "reason": "The response thoroughly analyzes limitations from multiple perspectives—data, algorithms, system implementation, and organizational factors—demonstrating a sophisticated and nuanced understanding of the challenges in intelligent manufacturing research."
+        },
+        {
+          "name": "Future Work Integration Quality",
+          "score": 8,
+          "reason": "Future research directions are logically and thoughtfully connected to the identified limitations, with clear proposals for each area, though some suggestions could be more innovative or detailed for a perfect score."
+        },
+        {
+          "name": "Technical Accuracy and Domain Knowledge",
+          "score": 9,
+          "reason": "The response demonstrates expert-level technical accuracy and current domain knowledge, referencing advanced concepts like federated learning, transfer learning, and explainable AI, and accurately describing real-world manufacturing challenges."
+        },
+        {
+          "name": "Structural Coherence and Presentation",
+          "score": 8,
+          "reason": "The section is well-organized with clear headings, logical flow, and academic tone, though minor improvements in transitions and paragraphing could further enhance readability."
+        },
+        {
+          "name": "Originality and Insight",
+          "score": 8,
+          "reason": "The analysis includes several insightful and non-obvious limitations (e.g., data imbalance, organizational culture), and proposes creative future directions, though it stops short of highly innovative or groundbreaking proposals."
+        }
+      ],
+      "word_count": 867,
+      "slop_per_1k": 6.5,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_762",
+      "domain2": "Introduction",
+      "wb_score_10pt": 6.8,
+      "criteria_scores": [
+        {
+          "name": "Comprehensiveness_and_Word_Count",
+          "score": 5,
+          "reason": "The response is well-developed and covers both environmental and economic perspectives, but it is under 1,200 words (approx. 1,050 words), thus failing to meet the minimum word count requirement despite reasonable conceptual coverage."
+        },
+        {
+          "name": "Academic_Rigor_and_Style",
+          "score": 8,
+          "reason": "The writing maintains a strong academic tone, uses appropriate technical terminology, and demonstrates logical structure suitable for an expert audience, though it lacks the exceptional sophistication required for a top score."
+        },
+        {
+          "name": "Integration_of_Statistical_Data",
+          "score": 7,
+          "reason": "Relevant and recent statistical data from authoritative sources are well-integrated and analyzed, but the analysis could be more extensive and data could be more thoroughly woven throughout the text."
+        },
+        {
+          "name": "Contextualization_and_Real-world_Relevance",
+          "score": 8,
+          "reason": "The introduction effectively connects circular economy concepts to current socio-economic challenges, including resource crises and climate change, and uses relevant trend data to illustrate urgency."
+        },
+        {
+          "name": "Case_Study_Integration",
+          "score": 6,
+          "reason": "The response includes 2-3 relevant case studies (e.g., Kalundborg Symbiosis, eco-industrial parks in China) with reasonable detail, but lacks the breadth and depth of analysis or diversity of cases needed for a higher score."
+        }
+      ],
+      "word_count": 1107,
+      "slop_per_1k": 2.84,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_888",
+      "domain2": "Literature Review",
+      "wb_score_10pt": 8.4,
+      "criteria_scores": [
+        {
+          "name": "Comprehensive Coverage of NLP Development",
+          "score": 9,
+          "reason": "The response provides an exhaustive and precise developmental arc from early RNNs/LSTMs through Transformers to GPT-4, with nuanced technical details and a clear progression logic."
+        },
+        {
+          "name": "Application Scenario Analysis",
+          "score": 8,
+          "reason": "The review thoroughly analyzes translation, dialogue, Q&A, and code generation scenarios, integrating provided case studies and discussing effectiveness and limitations, though comparative metrics could be more detailed."
+        },
+        {
+          "name": "Academic Structure and Style",
+          "score": 8,
+          "reason": "The response follows the requested academic structure with all major sections, formal language, and logical transitions, though minor improvements in section cohesion and depth could be made."
+        },
+        {
+          "name": "Technical Depth and Accuracy",
+          "score": 9,
+          "reason": "Technical explanations are highly accurate and detailed, covering core GPT innovations and evaluation metrics with expert-level clarity and no significant inaccuracies."
+        },
+        {
+          "name": "Research Currency and Citation Quality",
+          "score": 8,
+          "reason": "Citations are predominantly from post-2020 top conferences and support key points, but a few foundational (pre-2020) sources are included for context, and some claims could be better referenced."
+        }
+      ],
+      "word_count": 1762,
+      "slop_per_1k": 0.0,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_768",
+      "domain2": "Research Proposal",
+      "wb_score_10pt": 8.8,
+      "criteria_scores": [
+        {
+          "name": "Academic Structure Adherence",
+          "score": 10,
+          "reason": "The proposal flawlessly follows the required six-section academic format in proper order, maintains a highly formal academic tone, and uses precise terminology throughout."
+        },
+        {
+          "name": "Technical Depth and Currency",
+          "score": 8,
+          "reason": "The proposal references recent core papers, reports, and journals (2020–2024), discusses state-of-the-art optimization algorithms, and demonstrates substantial technical depth, though explicit citation details could further strengthen it."
+        },
+        {
+          "name": "Problem Identification and Innovation",
+          "score": 9,
+          "reason": "It expertly identifies all major technical bottlenecks and presents innovative, well-developed solutions, including novel integration of uncertainty, distributed optimization, and engineering applicability."
+        },
+        {
+          "name": "Research Methodology Clarity",
+          "score": 9,
+          "reason": "The research methods and technical route are exceptionally clear, detailed, and well-justified, with each stage meticulously aligned to the research objectives and practical challenges."
+        },
+        {
+          "name": "Practical Application Potential",
+          "score": 8,
+          "reason": "The proposal strongly connects theory to practice, outlines clear implementation pathways, and addresses real-world engineering scenarios, though more detailed case study examples would further enhance this aspect."
+        }
+      ],
+      "word_count": 82,
+      "slop_per_1k": 47.78,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_655",
+      "domain2": "Internship Report",
+      "wb_score_10pt": 8.4,
+      "criteria_scores": [
+        {
+          "name": "Alignment_with_Internship_Plan",
+          "score": 9,
+          "reason": "The report closely follows the internship plan, referencing all major activities, locations, and the timeline with only minor omissions in day-to-day detail."
+        },
+        {
+          "name": "Software_Testing_Role_Specificity",
+          "score": 8,
+          "reason": "The report clearly articulates the software testing responsibilities in the context of a production internship, with specific examples and adaptation of testing methodologies, though not every location's testing activities are described in technical depth."
+        },
+        {
+          "name": "Challenge_Identification_and_Resolution",
+          "score": 8,
+          "reason": "The report presents several specific, contextually appropriate challenges and practical, well-developed solutions, demonstrating good problem-solving but lacking highly technical or metric-based evidence."
+        },
+        {
+          "name": "Learning_Progression_Documentation",
+          "score": 8,
+          "reason": "Learning progression is clearly documented with examples of skill and knowledge development across the internship, though reflection could be more granular at each stage."
+        },
+        {
+          "name": "Actionable_Recommendations_Quality",
+          "score": 9,
+          "reason": "Recommendations are highly actionable, detailed, and insightful, showing deep understanding of both technical and organizational aspects, with clear implementation paths."
+        }
+      ],
+      "word_count": 1353,
+      "slop_per_1k": 0.74,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_36",
+      "domain2": "Research Proposal",
+      "wb_score_10pt": 8.0,
+      "criteria_scores": [
+        {
+          "name": "Research_Proposal_Structure_Completeness",
+          "score": 8,
+          "reason": "The proposal is well-structured with all required sections present and developed, following academic formatting and logic, though the research plan section is incomplete and the full text does not reach the required 2000+ words."
+        },
+        {
+          "name": "Microservices_Security_Focus",
+          "score": 9,
+          "reason": "The proposal maintains a strong and consistent focus on microservices security, clearly identifying security challenges, research questions, and methodologies tailored to microservices."
+        },
+        {
+          "name": "Integration_of_Reference_Material",
+          "score": 8,
+          "reason": "The proposal effectively integrates and builds upon the provided reference material, extending general microservices concepts into security-specific insights, though some sections could more explicitly tie back to the reference content."
+        },
+        {
+          "name": "Research_Depth_and_Originality",
+          "score": 8,
+          "reason": "The proposal demonstrates good depth and originality, proposing a systematic threat modeling framework and reference architecture, though the approach is evolutionary rather than groundbreaking."
+        },
+        {
+          "name": "Technical_Feasibility_and_Research_Plan",
+          "score": 7,
+          "reason": "The research plan is clearly feasible with appropriate methodology and identification of challenges, but the plan is not fully detailed and lacks a timeline and comprehensive risk mitigation strategies."
+        }
+      ],
+      "word_count": 2024,
+      "slop_per_1k": 1.47,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_33",
+      "domain2": "Defense Presentation",
+      "wb_score_10pt": 8.2,
+      "criteria_scores": [
+        {
+          "name": "Speech Structure and Alignment with PPT Framework",
+          "score": 9,
+          "reason": "The speech is meticulously organized page by page according to the PPT outline, with clear transitions and content tailored to each section; only minor improvements in content balancing could be made."
+        },
+        {
+          "name": "Integration of Thesis Content",
+          "score": 8,
+          "reason": "The speech thoroughly incorporates the thesis's literature review, research background, and theoretical framework, but necessarily leaves methods and results as placeholders due to the proposal's limitations."
+        },
+        {
+          "name": "Time Management and Speech Duration",
+          "score": 8,
+          "reason": "The speech is carefully timed for a 10-minute presentation, with explicit duration estimates for each section and guidance for minor trimming if needed."
+        },
+        {
+          "name": "Academic Language and Presentation Style",
+          "score": 9,
+          "reason": "The language is formal, precise, and persuasive throughout, with clear explanations of complex concepts and appropriate academic tone for a defense context."
+        },
+        {
+          "name": "Comprehensiveness and Research Depth",
+          "score": 7,
+          "reason": "The speech presents comprehensive research background and literature depth, but the absence of methods and findings (due to the proposal stage) limits the depth of methodological and results discussion."
+        }
+      ],
+      "word_count": 1512,
+      "slop_per_1k": 2.31,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_899",
+      "domain2": "Test Report",
+      "wb_score_10pt": 8.4,
+      "criteria_scores": [
+        {
+          "name": "Comprehensiveness of Coverage Analysis",
+          "score": 8,
+          "reason": "The analysis systematically covers multiple coverage metrics (line, branch, function, mutation), identifies weak points across all modules, and discusses risk, but could be more granular in edge-case and component-level breakdown."
+        },
+        {
+          "name": "Specificity of Improvement Suggestions",
+          "score": 8,
+          "reason": "Improvement suggestions are detailed, context-specific, and actionable, with clear strategies for test case optimization and coverage increase, though they stop short of step-by-step or code-level guidance."
+        },
+        {
+          "name": "Alignment with Experimental Environment",
+          "score": 9,
+          "reason": "The report thoroughly integrates all described environment aspects (IDEs, frameworks, virtualization, version control) and tailors recommendations to these, with only minor room for deeper tool-specific optimization."
+        },
+        {
+          "name": "Report Structure and Clarity",
+          "score": 9,
+          "reason": "The report is exceptionally well-structured, logically organized, and clearly formatted, balancing academic and practical needs with professional clarity."
+        },
+        {
+          "name": "Data-Driven Analysis and Insights",
+          "score": 8,
+          "reason": "The analysis makes strong use of illustrative experimental data, draws valid and insightful conclusions, and connects findings to practical implications, though it is limited by the hypothetical nature of the dataset."
+        }
+      ],
+      "word_count": 1102,
+      "slop_per_1k": 2.27,
+      "bold_colon_bullets": 5
+    },
+    {
+      "id": "wb_962",
+      "domain2": "Engineering Report",
+      "wb_score_10pt": 7.6,
+      "criteria_scores": [
+        {
+          "name": "Comprehensive Project Background Analysis",
+          "score": 9,
+          "reason": "The response integrates all key statistics (NEV growth, charger density, vehicle-to-charger ratios), references the monitoring report, interprets policy context, and provides a compelling, urgent justification for the project."
+        },
+        {
+          "name": "Technical Construction Plan Specificity",
+          "score": 8,
+          "reason": "The construction plan details charger types, technical specs, site selection rationale, infrastructure requirements, and phased deployment, though it lacks mention of advanced technologies or future scalability innovations."
+        },
+        {
+          "name": "Financial Analysis Robustness",
+          "score": 8,
+          "reason": "The financial analysis includes a detailed cost breakdown, revenue scenarios, subsidy integration, and payback calculations, but lacks sophisticated sensitivity analysis or innovative financing strategies."
+        },
+        {
+          "name": "Implementation Schedule Precision",
+          "score": 8,
+          "reason": "The implementation plan provides clear phases, milestones, realistic timelines, resource allocation, and progress tracking, but does not include advanced contingency planning or critical path analysis."
+        },
+        {
+          "name": "Risk Management Effectiveness",
+          "score": 5,
+          "reason": "The risk analysis section is incomplete, ending mid-table and lacking comprehensive risk identification, impact assessment, and detailed mitigation strategies."
+        }
+      ],
+      "word_count": 1706,
+      "slop_per_1k": 2.64,
+      "bold_colon_bullets": 9
+    },
+    {
+      "id": "wb_6",
+      "domain2": "Paper Outline",
+      "wb_score_10pt": 8.2,
+      "criteria_scores": [
+        {
+          "name": "Structural Comprehensiveness",
+          "score": 9,
+          "reason": "The outline is exceptionally comprehensive, covering all required sections with clear subsections for methodology, simulation, physical testing, and experimental analysis across load conditions."
+        },
+        {
+          "name": "Technical Precision",
+          "score": 8,
+          "reason": "The outline uses accurate terminology and describes control approaches and ROS/Gazebo implementation well, though some technical details (e.g., specific adaptive control law) could be more explicit."
+        },
+        {
+          "name": "Experimental Design Clarity",
+          "score": 8,
+          "reason": "Experimental methodology is clearly defined with specific load conditions, metrics, and data analysis, but lacks exhaustive detail on measurement protocols and statistical analysis."
+        },
+        {
+          "name": "Comparative Analysis Framework",
+          "score": 8,
+          "reason": "The outline establishes a robust comparative framework with clear metrics and analysis sections, though it could further detail statistical validation or nuanced interpretation guidelines."
+        },
+        {
+          "name": "Integration of Simulation and Physical Testing",
+          "score": 8,
+          "reason": "Simulation and physical testing are well integrated with consistent procedures and validation, but the transition methodology and handling of discrepancies could be more thoroughly articulated."
+        }
+      ],
+      "word_count": 374,
+      "slop_per_1k": 0.0,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_555",
+      "domain2": "Contributions",
+      "wb_score_10pt": 9.6,
+      "criteria_scores": [
+        {
+          "name": "Content_Comprehensiveness",
+          "score": 10,
+          "reason": "The speech thoroughly and evenly covers all five required sections, providing nuanced analysis, detailed examples, and seamless connections between academic research and engineering design."
+        },
+        {
+          "name": "Interdisciplinary_Integration",
+          "score": 9,
+          "reason": "The response expertly integrates multiple disciplines with sophisticated analysis and compelling case studies, though a few more biotechnology-specific examples could further strengthen the section."
+        },
+        {
+          "name": "Practical_Actionability",
+          "score": 9,
+          "reason": "The speech offers clear, actionable recommendations with specific steps and addresses barriers, though it could include more detail on measuring success and institutional strategies."
+        },
+        {
+          "name": "Reference_Integration",
+          "score": 10,
+          "reason": "Su Quanke's insights and experiences are masterfully woven throughout the speech, reinforcing and expanding on the provided reference material in a consistent and meaningful way."
+        },
+        {
+          "name": "Communication_Effectiveness",
+          "score": 10,
+          "reason": "The speech is exceptionally well-structured, balancing academic rigor with accessible language and narrative flow, making complex interdisciplinary concepts intuitive for a diverse audience."
+        }
+      ],
+      "word_count": 1662,
+      "slop_per_1k": 3.06,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_766",
+      "domain2": "Conclusion",
+      "wb_score_10pt": 6.4,
+      "criteria_scores": [
+        {
+          "name": "Comprehensive Case Analysis",
+          "score": 6,
+          "reason": "The response presents four relevant cases with adequate coverage of required elements, but the analysis is not sufficiently deep or detailed (well below ~2000 words per case), and some aspects such as operational models and social impact are underdeveloped."
+        },
+        {
+          "name": "Experience Synthesis and Applicability",
+          "score": 6,
+          "reason": "The experience summary is brief and only partially synthesizes lessons across cases, with limited integration of academic literature and insufficient actionable insights for the target audience."
+        },
+        {
+          "name": "Academic Formatting and Structural Integrity",
+          "score": 7,
+          "reason": "The report follows the requested structure (title, abstract, case analysis, experience summary, references) and maintains a professional tone, but some sections (e.g., experience summary, references) are incomplete or underdeveloped."
+        },
+        {
+          "name": "Utilization of Reference Materials",
+          "score": 6,
+          "reason": "The response references the provided policy document and some supplied literature, but integration is mostly superficial and lacks in-depth analysis or innovative connections to the cases."
+        },
+        {
+          "name": "Focus on Innovation, Sustainability and Industrialization",
+          "score": 7,
+          "reason": "Innovation, sustainability, and industrialization are addressed for each case with specific examples, but the analysis is somewhat general and lacks sophisticated discussion of mechanisms or metrics."
+        }
+      ],
+      "word_count": 1732,
+      "slop_per_1k": 2.03,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_14",
+      "domain2": "Introduction",
+      "wb_score_10pt": 8.2,
+      "criteria_scores": [
+        {
+          "name": "Research Background Expansion",
+          "score": 8,
+          "reason": "The response thoroughly expands the research background by contextualizing trunk logistics within the broader supply chain, discussing industry pressures, and explaining why autonomous driving is particularly relevant, though it could further benefit from more explicit discussion of regulatory and market forces."
+        },
+        {
+          "name": "Pain Points Identification and Analysis",
+          "score": 8,
+          "reason": "Multiple specific pain points are clearly identified and analyzed with operational and economic impacts, but the analysis could be strengthened with quantitative data or more nuanced stakeholder perspectives."
+        },
+        {
+          "name": "Solution Development and Technical Coherence",
+          "score": 7,
+          "reason": "The response presents a well-structured overview of technical solutions and their alignment with pain points, but lacks deeper technical detail and innovative integration strategies that would elevate it to an expert level."
+        },
+        {
+          "name": "Introduction Structure and Flow",
+          "score": 9,
+          "reason": "The introduction is exceptionally well-structured, with logical progression from background to pain points, solutions, research gaps, and contributions, creating a cohesive and compelling narrative."
+        },
+        {
+          "name": "Academic Writing Quality and Relevance",
+          "score": 9,
+          "reason": "The writing is clear, precise, and maintains a strong academic tone with appropriate terminology and conventions, enhancing the credibility and impact of the introduction."
+        }
+      ],
+      "word_count": 835,
+      "slop_per_1k": 3.49,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_719",
+      "domain2": "Engineering Report",
+      "wb_score_10pt": 8.0,
+      "criteria_scores": [
+        {
+          "name": "Technical Accuracy and Expertise",
+          "score": 9,
+          "reason": "The report demonstrates expert-level technical knowledge, uses precise engineering terminology, accurately references building energy systems, and shows nuanced understanding of both domestic and international green building standards."
+        },
+        {
+          "name": "Structural Compliance and Organization",
+          "score": 8,
+          "reason": "All required sections are present and logically ordered with clear formatting, but the report is incomplete (the optimization plan table is cut off and the references section is missing), preventing a perfect score."
+        },
+        {
+          "name": "Energy Efficiency Assessment Methodology",
+          "score": 8,
+          "reason": "The assessment indicator system is comprehensive, indicators are clearly defined, and the methodology aligns well with industry standards, though statistical validation and innovative approaches are not fully developed."
+        },
+        {
+          "name": "Optimization Plan Quality and Feasibility",
+          "score": 8,
+          "reason": "The optimization plan is detailed, technically sound, includes economic analysis and implementation steps, and references green building standards, but lacks advanced financial modeling and contingency planning."
+        },
+        {
+          "name": "Evidence-Based Analysis and Data Integration",
+          "score": 7,
+          "reason": "The report integrates empirical data, benchmarks, and case study references, and analyzes design drawings, but some data is illustrative rather than measured and the analysis could be more deeply integrated with industry benchmarks."
+        }
+      ],
+      "word_count": 1572,
+      "slop_per_1k": 0.59,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_954",
+      "domain2": "Conclusion",
+      "wb_score_10pt": 9.0,
+      "criteria_scores": [
+        {
+          "name": "Structural_Alignment",
+          "score": 9,
+          "reason": "The response is exceptionally well-structured, clearly delineating the three requested sections with balanced, concise content suitable for a 10-minute presentation."
+        },
+        {
+          "name": "Technical_Accuracy_and_Depth",
+          "score": 9,
+          "reason": "The response demonstrates high technical accuracy and depth, using precise terminology and providing nuanced, engineering-relevant explanations of intelligent manufacturing pathways and considerations."
+        },
+        {
+          "name": "Practical_Implementation_Guidance",
+          "score": 9,
+          "reason": "The guidance is highly actionable, specific, and directly applicable to real engineering contexts, with clear steps, best practices, and practical rules for implementation."
+        },
+        {
+          "name": "Case_Analysis_Quality",
+          "score": 8,
+          "reason": "The case analyses go beyond summarization, extracting key engineering takeaways and generalizable principles, though the synthesis could be slightly more expansive in connecting lessons to broader contexts."
+        },
+        {
+          "name": "Engineering_Audience_Appropriateness",
+          "score": 10,
+          "reason": "The language, examples, and level of detail are perfectly calibrated for an engineering audience, with a strong focus on practical concerns and implementation realities."
+        }
+      ],
+      "word_count": 835,
+      "slop_per_1k": 1.99,
+      "bold_colon_bullets": 0
+    },
+    {
+      "id": "wb_829",
+      "domain2": "Internship Report",
+      "wb_score_10pt": 8.4,
+      "criteria_scores": [
+        {
+          "name": "Technical Depth and Accuracy",
+          "score": 9,
+          "reason": "The report demonstrates expert-level technical depth, accurately describing the Buck converter's operation, hardware design, debugging, and logical optimization challenges, with nuanced discussion of component interactions and control logic."
+        },
+        {
+          "name": "Experience Integration and Professional Development",
+          "score": 8,
+          "reason": "There is a strong integration of theory and practice, with thoughtful reflection on skill development and knowledge gained, though the narrative could include more explicit personal anecdotes for a perfect score."
+        },
+        {
+          "name": "Technical Communication and Cross-Team Collaboration",
+          "score": 8,
+          "reason": "The report provides a detailed analysis of cross-team communication barriers and solution strategies, including specific examples of terminology mismatches and documentation practices."
+        },
+        {
+          "name": "Structure, Clarity and Conciseness",
+          "score": 9,
+          "reason": "The report is exceptionally well-structured, clear, and concise, with logical progression and precise technical language that maintains readability and technical rigor."
+        },
+        {
+          "name": "Technical Enhancement and Project Context",
+          "score": 8,
+          "reason": "The response significantly enhances the original content with valuable technical expansions and maintains strong contextual relevance to the internship, though a few more personal insights could further strengthen the connection."
+        }
+      ],
+      "word_count": 950,
+      "slop_per_1k": 0.0,
+      "bold_colon_bullets": 0
+    }
+  ]
+}

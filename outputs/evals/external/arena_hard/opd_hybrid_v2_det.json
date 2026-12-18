@@ -1,0 +1,6 @@
+{
+  "benchmark": "arena_hard_auto",
+  "n": 100,
+  "avg_words": 333.2,
+  "avg_slop_per_1k": 2.036
+}

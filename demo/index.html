@@ -791,141 +791,281 @@
       margin-bottom: 6px;
     }
 
-    /* Benchmark Page */
-    .bench-cards {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin-top: 14px;
+    /* Benchmark Page — Publication Grouped Bar Chart (Qwen Ladder style) */
+    .bench-ladder-card {
+      background: #ffffff;
+      padding: 6px 0 4px;
     }
 
-    @media (max-width: 820px) {
-      .bench-cards {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .bench-card {
-      border: 1px solid var(--border-dark);
-      background: var(--bg-alt);
-      padding: 11px 13px;
+    .bench-ladder-header {
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #eceae6;
+    }
+
+    .bench-ladder-title {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", system-ui, sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: #111827;
+      line-height: 1.3;
+    }
+
+    .bench-ladder-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", system-ui, sans-serif;
+      font-size: 13px;
+      color: #374151;
+    }
+
+    .bench-ladder-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+      color: #1f2937;
+    }
+
+    .bench-ladder-check input[type="checkbox"] {
+      width: 14px;
+      height: 14px;
+      accent-color: #2563eb;
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .bench-ladder-dir {
+      color: #6b7280;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .bench-ladder-btn {
+      appearance: none;
+      background: #ffffff;
+      color: #1f2937;
+      border: 1px solid #d1d5db;
+      border-radius: 5px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+
+    .bench-ladder-btn:hover {
+      background: #f9fafb;
+      border-color: #9ca3af;
+    }
+
+    .bench-ladder-btn[aria-expanded="true"] {
+      background: #f3f4f6;
+      border-color: #6b7280;
+    }
+
+    .bench-ladder-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 16px;
+      margin-top: 14px;
+      margin-bottom: 10px;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", system-ui, sans-serif;
+      font-size: 12.5px;
+      color: #1f2937;
+    }
+
+    .bench-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+      padding: 2px 4px;
+      margin: -2px -4px;
+      border-radius: 4px;
+      transition: opacity 0.15s ease, background 0.12s ease;
+    }
+
+    .bench-legend-item:hover {
+      background: #f3f4f6;
+    }
+
+    .bench-legend-item.is-hidden {
+      opacity: 0.35;
+      text-decoration: line-through;
+    }
+
+    .bench-legend-swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 2.5px;
+      border: 1px solid rgba(0, 0, 0, 0.32);
+      flex-shrink: 0;
+    }
+
+    .bench-legend-line {
+      width: 16px;
+      height: 0;
+      border-top: 2px solid #9ca3af;
+      flex-shrink: 0;
+    }
+
+    .bench-ladder-chart-wrap {
+      position: relative;
+      margin-top: 6px;
+      width: 100%;
+      overflow-x: auto;
+      background: #ffffff;
+    }
+
+    .bench-ladder-svg {
+      display: block;
+      width: 100%;
+      min-width: 820px;
+      height: auto;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", system-ui, sans-serif;
+    }
+
+    .bench-bar-rect {
+      transition: opacity 0.14s ease;
+      cursor: pointer;
+    }
+
+    .bench-bar-rect:hover {
+      filter: brightness(0.95);
+    }
+
+    .bench-ladder-tooltip {
+      position: fixed;
+      z-index: 60;
+      pointer-events: none;
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.12);
+      padding: 8px 11px;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", system-ui, sans-serif;
+      font-size: 12px;
+      color: #111827;
+      max-width: 280px;
+      line-height: 1.45;
+    }
+
+    .bench-tt-title {
+      font-weight: 600;
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
       gap: 6px;
     }
 
-    .bench-card-head {
+    .bench-tt-sub {
+      color: #4b5563;
+      font-size: 11.5px;
+    }
+
+    .bench-describe-drawer {
+      margin-top: 12px;
+      padding: 12px 16px;
+      background: #fafaf9;
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+    }
+
+    .bench-list {
+      margin: 0;
+      padding-left: 18px;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .bench-card-title {
-      font-family: var(--font-serif);
-      font-size: 16.5px;
-      font-weight: 700;
-      color: var(--ink);
-      margin: 0;
-    }
-
-    .bench-card-desc {
-      margin: 0;
-      font-size: 13.5px;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
       line-height: 1.5;
       color: var(--fg);
     }
 
-    .bench-table-wrap {
-      margin-top: 16px;
-      border: 1px solid var(--rule);
-      overflow-x: auto;
-      background: var(--surface);
+    .bench-list li {
+      position: relative;
+      cursor: help;
+      padding: 2px 4px;
+      margin-left: -4px;
+      transition: background 0.12s ease;
     }
 
-    .bench-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-      min-width: 780px;
-    }
-
-    .bench-table thead th {
+    .bench-list li:hover,
+    .bench-list li:focus-within {
       background: var(--bg-alt);
-      border-bottom: 1.5px solid var(--rule);
-      border-right: 1px solid var(--border);
-      padding: 10px 12px;
-      text-align: left;
-      vertical-align: bottom;
-      font-family: var(--font-body);
-      font-weight: 600;
+    }
+
+    .bench-list li strong {
       color: var(--ink);
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-decoration-color: var(--green-border);
+      text-underline-offset: 3px;
     }
 
-    .bench-table thead th:last-child {
-      border-right: none;
-    }
-
-    .bench-th-sub {
-      display: block;
-      margin-top: 2px;
+    .bench-list-meta {
       font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 400;
+      font-size: 11.5px;
       color: var(--muted);
     }
 
-    .bench-table tbody td {
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-      border-right: 1px solid var(--border);
-      vertical-align: middle;
+    .bench-popover {
+      display: none;
+      position: absolute;
+      left: 0;
+      top: calc(100% + 4px);
+      z-index: 40;
+      width: min(620px, calc(100vw - 64px));
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      box-shadow: 0 8px 24px rgba(26, 26, 26, 0.12);
+      padding: 11px 13px;
+      pointer-events: none;
     }
 
-    .bench-table tbody td:last-child {
-      border-right: none;
+    .bench-list li:hover .bench-popover,
+    .bench-list li:focus-within .bench-popover {
+      display: block;
     }
 
-    .bench-table tbody tr:last-child td {
-      border-bottom: none;
-    }
-
-    .bench-table tbody tr:hover {
-      background: #fbfaf7;
-    }
-
-    .bench-model-name {
-      font-family: var(--font-serif);
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--ink);
-      line-height: 1.2;
-    }
-
-    .bench-model-meta {
-      margin-top: 3px;
+    .bench-popover-head {
       display: flex;
       align-items: center;
-      gap: 5px;
-      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--green);
     }
 
-    .metric-main {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      color: var(--ink);
-    }
-
-    .metric-sub {
-      display: block;
-      margin-top: 2px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-variant-numeric: tabular-nums;
+    .bench-popover-meta {
       color: var(--muted);
+    }
+
+    .bench-popover-body {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: var(--fg);
+      white-space: pre-wrap;
     }
 
     .val-good {
@@ -1064,14 +1204,21 @@
 
     <!-- ==================== PAGE 2: BENCHMARK ==================== -->
     <section id="page-benchmark" class="page" aria-label="Benchmark">
-      <div class="cues-paper">
-        <div class="fig-header">
-          <div>
-            <h1 class="fig-title">Benchmark. 4-Suite Evaluation Scoreboard</h1>
-            <div class="fig-subtitle">Held-out Technical Blog Test + OOD English Benchmarks (WritingBench · Arena-Hard-Auto · LongBench-Write)</div>
-          </div>
-          <div class="fig-controls">
-            <button type="button" class="cues-tab" id="benchRefreshBtn" onclick="fetchBenchmarks()">Refresh</button>
+      <div class="cues-paper bench-ladder-card">
+        <div class="bench-ladder-header">
+          <h1 class="bench-ladder-title">Inkling-2-Mini: Performance per benchmark — Base, System Prompt, and Post-Trained</h1>
+          <div class="bench-ladder-controls">
+            <label class="bench-ladder-check">
+              <input type="checkbox" id="benchShowBaseRef" checked onchange="renderBenchmarkChart()" />
+              <span>Show base reference</span>
+            </label>
+            <label class="bench-ladder-check">
+              <input type="checkbox" id="benchShowFrontier" onchange="renderBenchmarkChart()" />
+              <span>Show frontier</span>
+            </label>
+            <span class="bench-ladder-dir">normalized score · ↑ better</span>
+            <button type="button" class="bench-ladder-btn" id="benchDescribeBtn" aria-expanded="false" onclick="toggleBenchmarkDescriptions()">Describe benchmarks</button>
+            <button type="button" class="bench-ladder-btn" id="benchRefreshBtn" onclick="fetchBenchmarks()">Refresh</button>
           </div>
         </div>
 
@@ -1079,47 +1226,24 @@
           <div class="error-banner" id="benchErrorMsg"></div>
         </div>
 
-        <!-- 1-sentence descriptions of each benchmark -->
-        <div class="bench-cards" id="benchCards"></div>
-
-        <!-- Unified Scoreboard Table -->
-        <div class="bench-table-wrap">
-          <table class="bench-table" aria-label="Benchmark comparison table">
-            <thead>
-              <tr>
-                <th>
-                  Model
-                  <span class="bench-th-sub">tag · effort</span>
-                </th>
-                <th>
-                  Blog Test (n=15)
-                  <span class="bench-th-sub">LC WR vs. Base / Prompted · slop/1k</span>
-                </th>
-                <th>
-                  WritingBench Acad/Eng (n=100)
-                  <span class="bench-th-sub">score /10 · slop/1k</span>
-                </th>
-                <th>
-                  Arena-Hard-Auto (n=100)
-                  <span class="bench-th-sub">LC WR (Raw WR) vs. Base</span>
-                </th>
-                <th>
-                  LongBench-Write (n=59 EN)
-                  <span class="bench-th-sub">overall (S_l / S_q) · slop/1k</span>
-                </th>
-              </tr>
-            </thead>
-            <tbody id="benchTableBody">
-              <tr>
-                <td colspan="5" class="val-muted">Loading benchmark results…</td>
-              </tr>
-            </tbody>
-          </table>
+        <!-- Collapsible benchmark descriptions drawer (toggled via Describe benchmarks button) -->
+        <div id="benchDescribeDrawer" class="bench-describe-drawer" hidden>
+          <ul class="bench-list" id="benchList"></ul>
         </div>
+
+        <!-- Rounded-square swatch legend (click any model to toggle) -->
+        <div class="bench-ladder-legend" id="benchLegend" aria-label="Model series legend"></div>
+
+        <!-- Grouped Vertical Bar Chart (SVG) -->
+        <div class="bench-ladder-chart-wrap" id="benchChartWrap">
+          <div class="val-muted" style="padding:40px 0; text-align:center;">Loading benchmark results…</div>
+        </div>
+
+        <div id="benchTooltip" class="bench-ladder-tooltip" hidden></div>
 
         <div class="fig-caption-bar">
           <p class="fig-caption">
-            <strong>Caption:</strong> Pairwise win rates are blind, position-swapped (AB &amp; BA), and length-controlled (LC WR) via logistic regression. Results load live from <code>outputs/evals/</code> as new checkpoints finish.
+            <strong>Caption:</strong> Scores normalized to <code>0.0–1.0</code> (↑ higher is better; whiskers show <code>±1 SE</code>): Blog Test &amp; Arena-Hard show blind, position-swapped length-controlled win rate (LC WR); WritingBench shows <code>score / 10</code>; LongBench-Write shows <code>overall / 100</code>; Repo → Blog (<code>kv_personal</code> &amp; <code>modded-nanogpt</code>) shows <code>editorial / 5</code>. Click any legend swatch to toggle a series. Results sync live from <code>outputs/evals/</code>.
           </p>
           <span class="fig-sync" id="benchSyncStatus">Loading…</span>
         </div>
@@ -1196,7 +1320,32 @@
       <ul class="tr-notes">
         <li>the spikes are because the teacher saw a prefix of the data so the kl increased (fixed in v2 of opd)</li>
         <li>v1 is pure opd and we use reverse kl (log q - log p), while v2 is hybrid opd + rl (reverse kl for each token) with a normalized reward bonus (0.15 * z(r_det)) to penalize obvious ai slop like dashes etc. and reward target length (det)</li>
+        <li>v3 is hybrid opd (add a per token reverse kl and the deterministic rl reward bonus), teacher = inkling-small + my special system prompt, cross model distillation (same tokenizer but this beats the self distillation probably because its similar enough models)</li>
       </ul>
+
+      <div class="botanical-divider" aria-hidden="true">·· ❖ ⊰ ⊱ ❖ ··</div>
+
+      <!-- Figure 2: Live LoRA Rank Ablation -->
+      <div class="cues-paper">
+        <div class="fig-header">
+          <div>
+            <h2 class="fig-title" style="font-size: 18px;">Figure 2. LoRA Rank Ablation</h2>
+            <div class="fig-subtitle" id="loraAbSubtitle">r ∈ {4, 8, 16, 32, 64} · 2 epochs SFT (same seed &amp; LR) · auto-updating every 5s</div>
+          </div>
+          <div class="panel-chips">
+            <span class="chip chip-green" id="chip-lora-status">Loading…</span>
+            <span class="chip chip-gold" id="chip-lora-best">Best —</span>
+          </div>
+        </div>
+        <div class="plot-frame cues-dots" style="margin-top: 12px;">
+          <svg id="svg-lora-ablation" class="plot-svg" viewBox="0 0 880 210" role="img" aria-label="LoRA Rank Ablation Val NLL Chart"></svg>
+        </div>
+        <div class="fig-caption-bar" style="margin-top: 10px;">
+          <p class="fig-caption" id="tip-lora-ablation">
+            <strong>Caption:</strong> Held-out validation NLL across LoRA ranks (attn + MLP + unembed). Hover any rank for exact Ep 1 / Ep 2 NLL.
+          </p>
+        </div>
+      </div>
     </section>
 
     <div class="botanical-divider" aria-hidden="true">·· ❖ ⊰ ⊱ ❖ ··</div>
@@ -1701,13 +1850,16 @@
       const v1Total = Number(data.opd_total) || 25;
       const v2StepsRaw = Array.isArray(data.opd_v2_steps) ? data.opd_v2_steps : [];
       const v2Total = v2StepsRaw.length > 0 ? (Number(data.opd_v2_total) || v2StepsRaw.length) : 0;
-      const total = v1Total + v2Total;
+      const v3StepsRaw = Array.isArray(data.opd_v3_steps) ? data.opd_v3_steps : [];
+      const v3Total = v3StepsRaw.length > 0 ? (Number(data.opd_v3_total) || v3StepsRaw.length) : 0;
+      const total = v1Total + v2Total + v3Total;
 
-      // Offset v2 steps to continue immediately after v1Total (s26..s45)
       const v2Steps = v2StepsRaw.map((p) => ({ ...p, globalS: v1Total + p.s }));
+      const v3Steps = v3StepsRaw.map((p) => ({ ...p, globalS: v1Total + v2Total + p.s }));
       const allSteps = [
         ...v1Steps.map((p) => ({ ...p, globalS: p.s, phase: 'v1' })),
         ...v2Steps.map((p) => ({ ...p, phase: 'v2' })),
+        ...v3Steps.map((p) => ({ ...p, phase: 'v3' })),
       ];
 
       const ckptMap = new Map();
@@ -1718,6 +1870,10 @@
       for (const name of (Array.isArray(data.opd_v2_ckpts) ? data.opd_v2_ckpts : [])) {
         const s = parseCkptStep(name);
         if (s != null) ckptMap.set(v1Total + s, { name, phase: 'v2' });
+      }
+      for (const name of (Array.isArray(data.opd_v3_ckpts) ? data.opd_v3_ckpts : [])) {
+        const s = parseCkptStep(name);
+        if (s != null) ckptMap.set(v1Total + v2Total + s, { name, phase: 'v3' });
       }
 
       const W = 440, H = 220;
@@ -1753,18 +1909,27 @@
 
       const parts = [];
 
-      // Shaded background highlight for v2 (Hybrid OPD + Verifiable RL)
+      // Shaded background highlight for v2 (green) and v3 (amber/gold)
       if (v2Steps.length > 0) {
         const v2StartX = xOf(v1Total);
-        const v2EndX = W - pad.r;
+        const v2EndX = v3Steps.length > 0 ? xOf(v1Total + v2Total) : (W - pad.r);
         const rectW = Math.max(0, v2EndX - v2StartX);
         parts.push(
           `<rect x="${v2StartX.toFixed(1)}" y="${pad.t}" width="${rectW.toFixed(1)}" height="${ph}" fill="#185733" fill-opacity="0.08"/>`
         );
-        // Subtle region badge inside top-right of v2 highlight
-        const badgeX = (v2StartX + rectW / 2).toFixed(1);
         parts.push(
-          `<text x="${badgeX}" y="${pad.t + 13}" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="600" fill="#185733">v2 · Hybrid OPD + RL</text>`
+          `<text x="${(v2StartX + rectW / 2).toFixed(1)}" y="${pad.t + 13}" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" font-weight="600" fill="#185733">v2 · Hybrid RL</text>`
+        );
+      }
+      if (v3Steps.length > 0) {
+        const v3StartX = xOf(v1Total + v2Total);
+        const v3EndX = W - pad.r;
+        const rectW3 = Math.max(0, v3EndX - v3StartX);
+        parts.push(
+          `<rect x="${v3StartX.toFixed(1)}" y="${pad.t}" width="${rectW3.toFixed(1)}" height="${ph}" fill="#9a6b16" fill-opacity="0.10"/>`
+        );
+        parts.push(
+          `<text x="${(v3StartX + rectW3 / 2).toFixed(1)}" y="${pad.t + 13}" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" font-weight="600" fill="#9a6b16">v3 · Small→Mini</text>`
         );
       }
 
@@ -1829,12 +1994,25 @@
         parts.push(`<polyline fill="none" stroke="#185733" stroke-width="2.1" points="${v2Pts.join(' ')}"/>`);
       }
 
-      // Data points for v1 & v2
+      // v3 amber/gold area + line (fresh cross-model Small->Mini run, shown as separate curve in v3 band)
+      if (v3Steps.length > 0) {
+        const v3Pts = v3Steps.map((p) => `${xOf(p.globalS).toFixed(1)},${yOf(p.kl).toFixed(1)}`);
+        const areaV3 = `M ${xOf(v3Steps[0].globalS).toFixed(1)},${baseY} L ${v3Pts.join(' L ')} L ${xOf(v3Steps[v3Steps.length - 1].globalS).toFixed(1)},${baseY} Z`;
+        parts.push(`<path d="${areaV3}" fill="#9a6b16" fill-opacity="0.12"/>`);
+        parts.push(`<polyline fill="none" stroke="#9a6b16" stroke-width="2.1" points="${v3Pts.join(' ')}"/>`);
+      }
+
+      // Data points for v1, v2 & v3
       for (const p of allSteps) {
         const cx = xOf(p.globalS).toFixed(1);
         const cy = yOf(p.kl).toFixed(1);
         const ckptInfo = ckptMap.get(p.globalS);
-        const labelPrefix = p.phase === 'v2' ? `v2 Step ${p.s}/${v2Total} (s${p.globalS})` : `v1 Step ${p.s}/${v1Total}`;
+        const labelPrefix =
+          p.phase === 'v3'
+            ? `v3 Step ${p.s}/${v3Total} (s${p.globalS})`
+            : p.phase === 'v2'
+              ? `v2 Step ${p.s}/${v2Total} (s${p.globalS})`
+              : `v1 Step ${p.s}/${v1Total}`;
         const tip =
           `${labelPrefix} · rev_kl=${p.kl.toFixed(4)}` +
           (p.slop != null ? ` · slop=${p.slop}` : '') +
@@ -1842,17 +2020,21 @@
           (p.t != null ? ` · ${p.t}s` : '') +
           (ckptInfo ? ` · ckpt: ${ckptInfo.name}` : '');
         if (ckptInfo) {
-          const fill = p.phase === 'v2' ? '#9a6b16' : '#185733';
+          const fill = p.phase === 'v3' ? '#7a2e43' : (p.phase === 'v2' ? '#9a6b16' : '#185733');
           parts.push(
             `<circle class="plot-hit" cx="${cx}" cy="${cy}" r="5.0" fill="${fill}" stroke="#000000" stroke-width="1.3" data-tip="${escapeHtml(tip)}"/>`
           );
+        } else if (p.phase === 'v3') {
+          parts.push(
+            `<circle class="plot-hit" cx="${cx}" cy="${cy}" r="3.0" fill="#fbf3e2" stroke="#9a6b16" stroke-width="1.5" data-tip="${escapeHtml(tip)}"/>`
+          );
         } else if (p.phase === 'v2') {
           parts.push(
-            `<circle class="plot-hit" cx="${cx}" cy="${cy}" r="3.2" fill="#e6f3ea" stroke="#185733" stroke-width="1.5" data-tip="${escapeHtml(tip)}"/>`
+            `<circle class="plot-hit" cx="${cx}" cy="${cy}" r="3.0" fill="#e6f3ea" stroke="#185733" stroke-width="1.5" data-tip="${escapeHtml(tip)}"/>`
           );
         } else {
           parts.push(
-            `<circle class="plot-hit" cx="${cx}" cy="${cy}" r="3.2" fill="#f1ecfa" stroke="#6d4c9f" stroke-width="1.5" data-tip="${escapeHtml(tip)}"/>`
+            `<circle class="plot-hit" cx="${cx}" cy="${cy}" r="3.0" fill="#f1ecfa" stroke="#6d4c9f" stroke-width="1.5" data-tip="${escapeHtml(tip)}"/>`
           );
         }
       }
@@ -1870,6 +2052,90 @@
         node.addEventListener('mouseleave', () => {
           tipEl.textContent = getDefault();
         });
+      });
+    }
+
+    function renderLoraAblationChart(data) {
+      const svg = document.getElementById('svg-lora-ablation');
+      if (!svg) return;
+      const ab = data.lora_ablation || { ranks: [4, 8, 16, 32, 64], results: [], done: false };
+      const ranks = ab.ranks || [4, 8, 16, 32, 64];
+      const byRank = {};
+      (ab.results || []).forEach(r => { byRank[r.rank] = r; });
+
+      const W = 880, H = 210, pad = { l: 64, r: 30, t: 20, b: 36 };
+      const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+      const yMin = 1.36, yMax = 1.60;
+      const xAt = (idx) => pad.l + (idx / Math.max(ranks.length - 1, 1)) * pw;
+      const yAt = (v) => pad.t + (1 - (v - yMin) / (yMax - yMin)) * ph;
+
+      const parts = [];
+      [1.36, 1.42, 1.48, 1.54, 1.60].forEach(v => {
+        const yy = yAt(v).toFixed(1);
+        parts.push(`<line x1="${pad.l}" y1="${yy}" x2="${W - pad.r}" y2="${yy}" stroke="#1a1a1a" stroke-opacity="0.12" stroke-dasharray="2,2"/>`);
+        parts.push(`<text x="${pad.l - 8}" y="${(yAt(v) + 4).toFixed(1)}" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="#525252">${v.toFixed(2)}</text>`);
+      });
+      parts.push(`<line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${H - pad.b}" stroke="#1a1a1a" stroke-width="1.2"/>`);
+      parts.push(`<line x1="${pad.l}" y1="${H - pad.b}" x2="${W - pad.r}" y2="${H - pad.b}" stroke="#1a1a1a" stroke-width="1.2"/>`);
+
+      // Base Ep 0 reference line (1.5749)
+      const yBase = yAt(1.5749).toFixed(1);
+      parts.push(`<line x1="${pad.l}" y1="${yBase}" x2="${W - pad.r}" y2="${yBase}" stroke="#737373" stroke-dasharray="4,3" stroke-width="1.2"/>`);
+      parts.push(`<text x="${W - pad.r - 4}" y="${(yAt(1.5749) - 5).toFixed(1)}" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" fill="#525252">Base Ep 0 (1.5749)</text>`);
+
+      // X ticks
+      ranks.forEach((r, i) => {
+        const xx = xAt(i).toFixed(1);
+        parts.push(`<line x1="${xx}" y1="${H - pad.b}" x2="${xx}" y2="${H - pad.b + 5}" stroke="#1a1a1a"/>`);
+        parts.push(`<text x="${xx}" y="${H - 12}" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" fill="#1a1a1a">r = ${r}</text>`);
+      });
+
+      // Ep 1 line (amber dashed) & Ep 2 line (teal solid)
+      const ep1Pts = [], ep2Pts = [];
+      ranks.forEach((r, i) => {
+        const rec = byRank[r];
+        if (rec && rec.val_nll_ep1 != null) ep1Pts.push(`${xAt(i).toFixed(1)},${yAt(rec.val_nll_ep1).toFixed(1)}`);
+        if (rec && rec.val_nll_ep2 != null) ep2Pts.push(`${xAt(i).toFixed(1)},${yAt(rec.val_nll_ep2).toFixed(1)}`);
+      });
+      if (ep1Pts.length >= 2) {
+        parts.push(`<polyline fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4,3" points="${ep1Pts.join(' ')}"/>`);
+      }
+      if (ep2Pts.length >= 2) {
+        parts.push(`<polyline fill="none" stroke="#0d9488" stroke-width="2.4" points="${ep2Pts.join(' ')}"/>`);
+      }
+
+      // Markers + pending placeholders
+      let bestRec = null;
+      let doneCount = 0;
+      ranks.forEach((r, i) => {
+        const rec = byRank[r];
+        const xx = xAt(i);
+        if (rec && rec.val_nll_ep1 != null) {
+          const yy1 = yAt(rec.val_nll_ep1);
+          const tip1 = `r=${r} · Ep 1 Val NLL = ${rec.val_nll_ep1.toFixed(4)}`;
+          parts.push(`<circle class="lora-pt" data-tip="${tip1}" cx="${xx.toFixed(1)}" cy="${yy1.toFixed(1)}" r="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.4" style="cursor:pointer"/>`);
+        }
+        if (rec && rec.val_nll_ep2 != null) {
+          doneCount += 1;
+          if (!bestRec || rec.val_nll_ep2 < bestRec.val_nll_ep2) bestRec = rec;
+          const yy2 = yAt(rec.val_nll_ep2);
+          const tip2 = `r=${r} · Ep 2 Val NLL = ${rec.val_nll_ep2.toFixed(4)} (Ep 1: ${rec.val_nll_ep1.toFixed(4)}, drop: -${(1.5749 - rec.val_nll_ep2).toFixed(4)})`;
+          parts.push(`<rect class="lora-pt" data-tip="${tip2}" x="${(xx - 5).toFixed(1)}" y="${(yy2 - 5).toFixed(1)}" width="10" height="10" fill="#0d9488" stroke="#1a1a1a" stroke-width="1.2" style="cursor:pointer"/>`);
+          parts.push(`<text x="${xx.toFixed(1)}" y="${(yy2 - 10).toFixed(1)}" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="600" fill="#0f766e">${rec.val_nll_ep2.toFixed(4)}</text>`);
+        } else {
+          parts.push(`<text x="${xx.toFixed(1)}" y="${(H - pad.b - 12).toFixed(1)}" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" fill="#737373">queued…</text>`);
+        }
+      });
+
+      svg.innerHTML = parts.join('');
+      document.getElementById('chip-lora-status').textContent = ab.done ? `${ranks.length}/${ranks.length} done` : `${doneCount}/${ranks.length} live`;
+      document.getElementById('chip-lora-best').textContent = bestRec ? `Best r=${bestRec.rank} (${bestRec.val_nll_ep2.toFixed(4)})` : 'Best —';
+
+      const tipEl = document.getElementById('tip-lora-ablation');
+      const defaultHtml = `<strong>Caption:</strong> Held-out validation NLL across LoRA ranks (teal = Ep 2, amber = Ep 1, dashed = Base Ep 0). Hover any rank for exact numbers.`;
+      svg.querySelectorAll('.lora-pt').forEach(node => {
+        node.addEventListener('mouseenter', () => { tipEl.textContent = node.getAttribute('data-tip'); });
+        node.addEventListener('mouseleave', () => { tipEl.innerHTML = defaultHtml; });
       });
     }
 
@@ -1911,6 +2177,7 @@
         errWrap.hidden = true;
         renderSftChart(data);
         renderOpdChart(data);
+        renderLoraAblationChart(data);
         updateTrainingCaption(data);
         const now = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' });
         document.getElementById('sync-status').textContent =
@@ -1923,141 +2190,399 @@
     }
 
     /* =====================================================================
-       Benchmark Scoreboard (loads live from /api/benchmarks)
+       Benchmark Grouped Bar Chart (Qwen Ladder style, live from /api/benchmarks)
        ===================================================================== */
-    function fmtPct(v) {
-      return typeof v === 'number' ? `${(v * 100).toFixed(1)}%` : '—';
+    let _benchData = null;
+    const _hiddenBenchSeries = new Set();
+
+    // Paired pastel / saturated palette inspired by the Qwen Ladder publication figure
+    const BENCH_MODEL_STYLE = {
+      base_inkling_2_mini:        { fill: '#cbd5e1', stroke: '#475569' },
+      prompted_inkling_2_mini:    { fill: '#a6cbe8', stroke: '#2b6cb0' },
+      prompted_v2_inkling_2_mini: { fill: '#1f77b4', stroke: '#104e8b' },
+      base_sft_v1:                { fill: '#fde68a', stroke: '#b45309' },
+      base_dpo_v1:                { fill: '#fcd34d', stroke: '#92400e' },
+      sft_v1:                     { fill: '#f3d08a', stroke: '#9a6700' },
+      sft_v1_ep3:                 { fill: '#e5a424', stroke: '#8f5f00' },
+      sft_v1_ep1_e25:             { fill: '#d97706', stroke: '#78350f' },
+      opd_v1:                     { fill: '#a7e3b5', stroke: '#1e7e34' },
+      opd_v1_prompted:            { fill: '#1e8e4e', stroke: '#0f5132' },
+      opd_hybrid_v2:              { fill: '#f0b6d3', stroke: '#9d174d' },
+      opd_hybrid_v2_prompted:     { fill: '#c23688', stroke: '#701a52' },
+      opd_comm_v3:                { fill: '#c4b5fd', stroke: '#5b21b6' },
+      opd_comm_v3_comm:           { fill: '#7c3aed', stroke: '#4c1d95' },
+      frontier_claude_sonnet_5_5: { fill: '#94a3b8', stroke: '#334155' },
+    };
+
+    const BENCH_FALLBACK_COLORS = [
+      { fill: '#a6cbe8', stroke: '#1f77b4' },
+      { fill: '#a7e3b5', stroke: '#1e8e4e' },
+      { fill: '#f3d08a', stroke: '#c07a00' },
+      { fill: '#f0b6d3', stroke: '#b83280' },
+      { fill: '#c4b5fd', stroke: '#6d28d9' },
+    ];
+
+    function getBenchSeriesStyle(modelId, idx) {
+      return BENCH_MODEL_STYLE[modelId] || BENCH_FALLBACK_COLORS[idx % BENCH_FALLBACK_COLORS.length];
     }
 
-    function fmtNum(v, digits = 2) {
-      return typeof v === 'number' ? v.toFixed(digits) : '—';
+    function fmtDotVal(v) {
+      if (typeof v !== 'number' || !Number.isFinite(v)) return '';
+      if (v >= 0.995) return '1.0';
+      return v.toFixed(2).replace(/^0/, '');
     }
 
-    function roleChipClass(role) {
-      const r = String(role || '').toLowerCase();
-      if (r.includes('primary')) return 'chip-green';
-      if (r.includes('guardrail')) return 'chip-violet';
-      if (r.includes('length')) return 'chip-gold';
-      return '';
+    function toggleBenchmarkDescriptions() {
+      const drawer = document.getElementById('benchDescribeDrawer');
+      const btn = document.getElementById('benchDescribeBtn');
+      const open = drawer.hidden;
+      drawer.hidden = !open;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     }
 
-    function tagChipClass(tag) {
-      const t = String(tag || '').toLowerCase();
-      if (t.includes('anchor')) return 'chip-gold';
-      if (t.includes('prompt')) return 'chip-green';
-      if (t.includes('frontier')) return 'chip-violet';
-      return '';
+    function toggleBenchSeries(modelId) {
+      if (_hiddenBenchSeries.has(modelId)) {
+        _hiddenBenchSeries.delete(modelId);
+      } else {
+        _hiddenBenchSeries.add(modelId);
+      }
+      renderBenchmarkChart();
     }
 
-    function wrClass(v, isAnchor = false) {
-      if (isAnchor) return 'val-anchor';
-      if (typeof v !== 'number') return '';
-      if (v >= 0.55) return 'val-good';
-      if (v < 0.48) return 'val-bad';
-      return '';
+    function showBenchTooltip(evt, html) {
+      const tt = document.getElementById('benchTooltip');
+      tt.innerHTML = html;
+      tt.hidden = false;
+      positionBenchTooltip(evt);
+    }
+
+    function positionBenchTooltip(evt) {
+      const tt = document.getElementById('benchTooltip');
+      if (tt.hidden) return;
+      const pad = 12;
+      const w = tt.offsetWidth || 220;
+      const h = tt.offsetHeight || 70;
+      let left = evt.clientX + pad;
+      let top = evt.clientY - h - pad;
+      if (left + w > window.innerWidth - 10) left = evt.clientX - w - pad;
+      if (top < 10) top = evt.clientY + pad;
+      tt.style.left = `${Math.max(8, left)}px`;
+      tt.style.top = `${Math.max(8, top)}px`;
+    }
+
+    function hideBenchTooltip() {
+      const tt = document.getElementById('benchTooltip');
+      tt.hidden = true;
     }
 
     function renderBenchmarks(data) {
-      const cardsEl = document.getElementById('benchCards');
-      const tbodyEl = document.getElementById('benchTableBody');
+      _benchData = data;
+      const listEl = document.getElementById('benchList');
       const benches = Array.isArray(data.benchmarks) ? data.benchmarks : [];
-      const models = Array.isArray(data.models) ? data.models : [];
 
-      cardsEl.innerHTML = benches
+      listEl.innerHTML = benches
         .map(
           (b) => `
-          <article class="bench-card">
-            <div class="bench-card-head">
-              <h2 class="bench-card-title">${escapeHtml(b.name)}</h2>
-              <div class="panel-chips">
-                <span class="chip ${roleChipClass(b.role)}">${escapeHtml(b.role)}</span>
-                <span class="chip">${escapeHtml(b.sample_size)}</span>
-              </div>
-            </div>
-            <p class="bench-card-desc">${escapeHtml(b.description)}</p>
-          </article>
+          <li tabindex="0">
+            <strong>${escapeHtml(b.name)}</strong>
+            <span class="bench-list-meta">(${escapeHtml(b.sample_size)})</span>:
+            ${escapeHtml(b.description)}
+            ${
+              b.example
+                ? `<div class="bench-popover" role="tooltip">
+                    <div class="bench-popover-head">
+                      <span>EXAMPLE PROMPT</span>
+                      <span class="bench-popover-meta">${escapeHtml(b.example.meta || '')}</span>
+                    </div>
+                    <p class="bench-popover-body">${escapeHtml(b.example.prompt || '')}</p>
+                  </div>`
+                : ''
+            }
+          </li>
         `
         )
         .join('');
 
-      if (!models.length) {
-        tbodyEl.innerHTML = '<tr><td colspan="5" class="val-muted">No evaluation JSONs found in outputs/evals/.</td></tr>';
+      renderBenchmarkChart();
+    }
+
+    function renderBenchmarkChart() {
+      const wrapEl = document.getElementById('benchChartWrap');
+      const legendEl = document.getElementById('benchLegend');
+      if (!_benchData || !Array.isArray(_benchData.models) || !_benchData.models.length) {
+        legendEl.innerHTML = '';
+        wrapEl.innerHTML = '<div class="val-muted" style="padding:36px 0; text-align:center;">No evaluation JSONs found in outputs/evals/.</div>';
         return;
       }
 
-      const bestWb = Math.max(...models.map((m) => (m.writingbench?.score_10pt ?? -Infinity)));
-      const bestLbw = Math.max(...models.map((m) => (m.longbench_write?.overall ?? -Infinity)));
+      const showBaseRef = document.getElementById('benchShowBaseRef')?.checked ?? true;
+      const showFrontier = document.getElementById('benchShowFrontier')?.checked ?? false;
 
-      tbodyEl.innerHTML = models
-        .map((m) => {
-          const isBase = m.id === 'base_inkling_2_mini';
+      const allModels = _benchData.models.filter((m) => showFrontier || m.tag !== 'Frontier');
+      const baseModel = _benchData.models.find((m) => m.id === 'base_inkling_2_mini');
 
-          // 1. Blog Test cell
-          let blogCell = '<span class="val-muted">—</span>';
-          if (m.blog_test) {
+      // 5 benchmark columns grouped into In-Domain vs Out-of-Distribution (dashed divider)
+      const columns = [
+        {
+          key: 'blog_vs_base',
+          group: 'in-domain · technical blogs',
+          title: 'Blog Test (vs. Base)',
+          sub: 'n=15 · LC win rate',
+          getVal: (m) => m.blog_test?.lc_wr_vs_base ?? null,
+          getSe: (m) => m.blog_test?.se_vs_base ?? null,
+          fmtRaw: (m) => {
             const b = m.blog_test;
-            const vsBaseCls = wrClass(b.lc_wr_vs_base, isBase);
-            const vsPromptStr = b.lc_wr_vs_prompted != null ? fmtPct(b.lc_wr_vs_prompted) : '—';
-            const slopStr = b.slop_per_1k != null ? `slop ${fmtNum(b.slop_per_1k, 2)}/1k` : '';
-            blogCell = `
-              <span class="metric-main ${vsBaseCls}">${fmtPct(b.lc_wr_vs_base)}</span>
-              <span class="metric-sub">vs. Prompted ${vsPromptStr}${slopStr ? ' · ' + slopStr : ''}</span>
-            `;
-          }
-
-          // 2. WritingBench cell
-          let wbCell = '<span class="val-muted">—</span>';
-          if (m.writingbench) {
+            if (!b || b.lc_wr_vs_base == null) return '—';
+            const se = b.se_vs_base != null ? ` ± ${(b.se_vs_base * 100).toFixed(1)}%` : '';
+            const slop = b.slop_per_1k != null ? ` · slop ${b.slop_per_1k.toFixed(2)}/1k` : '';
+            return `${(b.lc_wr_vs_base * 100).toFixed(1)}%${se} LC WR vs. Base${slop}`;
+          },
+        },
+        {
+          key: 'blog_vs_prompted',
+          group: 'in-domain · technical blogs',
+          title: 'Blog Test (vs. Prompt v1)',
+          sub: 'n=15 · LC win rate',
+          getVal: (m) => m.blog_test?.lc_wr_vs_prompted ?? null,
+          getSe: (m) => m.blog_test?.se_vs_prompted ?? null,
+          fmtRaw: (m) => {
+            const b = m.blog_test;
+            if (!b || b.lc_wr_vs_prompted == null) return '—';
+            const se = b.se_vs_prompted != null ? ` ± ${(b.se_vs_prompted * 100).toFixed(1)}%` : '';
+            const slop = b.slop_per_1k != null ? ` · slop ${b.slop_per_1k.toFixed(2)}/1k` : '';
+            return `${(b.lc_wr_vs_prompted * 100).toFixed(1)}%${se} LC WR vs. Prompt v1${slop}`;
+          },
+        },
+        {
+          key: 'writingbench',
+          group: 'out-of-distribution · external benchmarks',
+          title: 'WritingBench',
+          sub: 'n=100 · score / 10',
+          getVal: (m) => (typeof m.writingbench?.score_10pt === 'number' ? m.writingbench.score_10pt / 10 : null),
+          getSe: (m) => m.writingbench?.se ?? null,
+          fmtRaw: (m) => {
             const w = m.writingbench;
-            const sc = w.score_10pt;
-            const cls = sc === bestWb ? 'val-good' : (typeof sc === 'number' && sc < 8.0 ? 'val-bad' : '');
-            wbCell = `
-              <span class="metric-main ${cls}">${fmtNum(sc, 3)} / 10</span>
-              <span class="metric-sub">slop ${fmtNum(w.slop_per_1k, 2)}/1k · bold-bullets ${fmtNum(w.bold_bullets, 2)}</span>
-            `;
-          }
-
-          // 3. Arena-Hard cell
-          let ahCell = '<span class="val-muted">—</span>';
-          if (m.arena_hard) {
+            if (!w || w.score_10pt == null) return '—';
+            const se = w.se != null ? ` ± ${(w.se * 10).toFixed(2)}` : '';
+            return `${w.score_10pt.toFixed(3)}${se} / 10 · slop ${Number(w.slop_per_1k || 0).toFixed(2)}/1k`;
+          },
+        },
+        {
+          key: 'arena_hard',
+          group: 'out-of-distribution · external benchmarks',
+          title: 'Arena-Hard-Auto',
+          sub: 'n=100 · LC win rate',
+          getVal: (m) => m.arena_hard?.lc_wr ?? null,
+          getSe: (m) => m.arena_hard?.se ?? null,
+          fmtRaw: (m) => {
             const a = m.arena_hard;
-            const cls = wrClass(a.lc_wr, Boolean(a.anchor));
-            const wordsStr = a.avg_words != null ? `${Math.round(a.avg_words)}w` : '';
-            ahCell = `
-              <span class="metric-main ${cls}">${fmtPct(a.lc_wr)} LC</span>
-              <span class="metric-sub">Raw ${fmtPct(a.raw_wr)}${wordsStr ? ' · ' + wordsStr : ''}</span>
-            `;
-          }
-
-          // 4. LongBench-Write cell
-          let lbwCell = '<span class="val-muted">—</span>';
-          if (m.longbench_write) {
+            if (!a || a.lc_wr == null) return '—';
+            const se = a.se != null ? ` ± ${(a.se * 100).toFixed(1)}%` : '';
+            const raw = a.raw_wr != null ? ` (Raw ${(a.raw_wr * 100).toFixed(1)}%)` : '';
+            return `${(a.lc_wr * 100).toFixed(1)}%${se} LC WR${raw}`;
+          },
+        },
+        {
+          key: 'longbench_write',
+          group: 'out-of-distribution · external benchmarks',
+          title: 'LongBench-Write',
+          sub: 'n=59 · overall / 100',
+          getVal: (m) => (typeof m.longbench_write?.overall === 'number' ? m.longbench_write.overall / 100 : null),
+          getSe: (m) => m.longbench_write?.se ?? null,
+          fmtRaw: (m) => {
             const l = m.longbench_write;
-            const ov = l.overall;
-            const cls = ov === bestLbw ? 'val-good' : (typeof ov === 'number' && ov < 84.0 ? 'val-bad' : '');
-            lbwCell = `
-              <span class="metric-main ${cls}">${fmtNum(ov, 2)}</span>
-              <span class="metric-sub">S_l ${fmtNum(l.length_Sl, 1)} / S_q ${fmtNum(l.quality_Sq, 1)} · slop ${fmtNum(l.slop_per_1k, 2)}</span>
-            `;
-          }
+            if (!l || l.overall == null) return '—';
+            const se = l.se != null ? ` ± ${(l.se * 100).toFixed(1)}` : '';
+            return `${l.overall.toFixed(2)}${se} / 100 (S_l ${Number(l.length_Sl || 0).toFixed(1)} / S_q ${Number(l.quality_Sq || 0).toFixed(1)})`;
+          },
+        },
+        {
+          key: 'repo_to_blog',
+          group: 'real-repo stress · github → blog',
+          title: 'Repo → Blog',
+          sub: 'n=2 · editorial / 5',
+          getVal: (m) => (typeof m.repo_to_blog?.editorial_5pt === 'number' ? m.repo_to_blog.editorial_5pt / 5 : null),
+          getSe: (m) => m.repo_to_blog?.se ?? null,
+          fmtRaw: (m) => {
+            const r = m.repo_to_blog;
+            if (!r || r.editorial_5pt == null) return '—';
+            const se = r.se != null ? ` ± ${(r.se * 5).toFixed(2)}` : '';
+            const wr = r.raw_wr_vs_base != null ? ` · WR ${(r.raw_wr_vs_base * 100).toFixed(0)}%` : '';
+            const slop = r.slop_per_1k != null ? ` · slop ${r.slop_per_1k.toFixed(2)}/1k` : '';
+            return `${r.editorial_5pt.toFixed(2)}${se} / 5${wr}${slop}`;
+          },
+        },
+      ];
 
-          return `
-            <tr>
-              <td>
-                <div class="bench-model-name">${escapeHtml(m.label)}</div>
-                <div class="bench-model-meta">
-                  <span class="chip ${tagChipClass(m.tag)}">${escapeHtml(m.tag)}</span>
-                  <span class="chip">effort ${escapeHtml(m.effort)}</span>
-                </div>
-              </td>
-              <td>${blogCell}</td>
-              <td>${wbCell}</td>
-              <td>${ahCell}</td>
-              <td>${lbwCell}</td>
-            </tr>
-          `;
-        })
-        .join('');
+      // Build interactive legend (rounded-square swatches + Base reference line key)
+      legendEl.innerHTML =
+        allModels
+          .map((m, idx) => {
+            const st = getBenchSeriesStyle(m.id, idx);
+            const hiddenCls = _hiddenBenchSeries.has(m.id) ? ' is-hidden' : '';
+            return `
+              <span class="bench-legend-item${hiddenCls}" role="button" tabindex="0"
+                    onclick="toggleBenchSeries('${escapeHtml(m.id)}')"
+                    onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleBenchSeries('${escapeHtml(m.id)}');}">
+                <span class="bench-legend-swatch" style="background:${st.fill}; border-color:${st.stroke};"></span>
+                <span>${escapeHtml(m.label)}</span>
+              </span>
+            `;
+          })
+          .join('') +
+        (showBaseRef
+          ? `<span class="bench-legend-item" style="cursor:default; pointer-events:none; color:#4b5563;">
+               <span class="bench-legend-line"></span>
+               <span>base reference</span>
+             </span>`
+          : '');
+
+      const visibleModels = allModels.filter((m) => !_hiddenBenchSeries.has(m.id));
+
+      // Compute column widths proportional to number of bars in each benchmark so bars stay crisp and evenly sized
+      const barGap = 2.5;
+      const colData = columns.map((col) => {
+        const bars = visibleModels
+          .map((m) => ({
+            model: m,
+            val: col.getVal(m),
+            se: typeof col.getSe === 'function' ? col.getSe(m) : null,
+            style: getBenchSeriesStyle(m.id, allModels.indexOf(m)),
+          }))
+          .filter((b) => typeof b.val === 'number' && Number.isFinite(b.val));
+        const baseVal = baseModel ? col.getVal(baseModel) : null;
+        return { ...col, bars, baseVal };
+      });
+
+      const margin = { top: 38, right: 20, bottom: 56, left: 42 };
+      const plotH = 320;
+      const totalH = margin.top + plotH + margin.bottom;
+
+      // Dynamic horizontal layout
+      const minClusterW = 148;
+      const barSlotW = 19;
+      const clusterPadX = 22;
+      const groupGap = 26;
+
+      let cursorX = margin.left + 12;
+      const layoutCols = [];
+      let prevGroup = null;
+      const dividers = [];
+      const groupSpans = [];
+
+      for (const col of colData) {
+        if (prevGroup !== null && col.group !== prevGroup) {
+          const divX = cursorX + groupGap / 2 - clusterPadX / 2;
+          dividers.push(divX);
+          cursorX += groupGap;
+        }
+        const nBars = Math.max(col.bars.length, 1);
+        const clusterW = Math.max(minClusterW, nBars * barSlotW);
+        const x0 = cursorX;
+        const x1 = x0 + clusterW;
+        layoutCols.push({ ...col, x0, x1, cx: (x0 + x1) / 2, clusterW });
+
+        if (!groupSpans.length || groupSpans[groupSpans.length - 1].group !== col.group) {
+          groupSpans.push({ group: col.group, x0, x1 });
+        } else {
+          groupSpans[groupSpans.length - 1].x1 = x1;
+        }
+
+        cursorX = x1 + clusterPadX;
+        prevGroup = col.group;
+      }
+
+      const totalW = Math.max(920, cursorX - clusterPadX + margin.right + 12);
+      const yOf = (v) => margin.top + plotH * (1 - Math.max(0, Math.min(1, v)));
+
+      let svg = `<svg class="bench-ladder-svg" viewBox="0 0 ${totalW} ${totalH}" role="img" aria-label="Grouped benchmark performance bar chart">`;
+
+      // Horizontal gridlines & Y ticks (0.0 to 1.0)
+      for (let i = 0; i <= 5; i++) {
+        const tick = i * 0.2;
+        const y = yOf(tick);
+        svg += `<line x1="${margin.left}" y1="${y}" x2="${totalW - margin.right}" y2="${y}" stroke="${i === 0 ? '#cbd5e1' : '#ebebea'}" stroke-width="${i === 0 ? 1.2 : 1}" />`;
+        svg += `<text x="${margin.left - 8}" y="${y + 4}" text-anchor="end" font-size="11.5" fill="#6b7280">${tick.toFixed(1)}</text>`;
+      }
+
+      // Left Y axis line
+      svg += `<line x1="${margin.left}" y1="${margin.top}" x2="${margin.left}" y2="${margin.top + plotH}" stroke="#cbd5e1" stroke-width="1" />`;
+
+      // Dashed vertical group dividers
+      for (const dx of dividers) {
+        svg += `<line x1="${dx}" y1="${margin.top - 18}" x2="${dx}" y2="${margin.top + plotH}" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4" />`;
+      }
+
+      // Group top headers (like "short · reasoning off")
+      for (const gs of groupSpans) {
+        svg += `<text x="${gs.x0}" y="${margin.top - 16}" font-size="11.5" font-weight="600" fill="#1f2937">${escapeHtml(gs.group)}</text>`;
+      }
+
+      // Render each benchmark column's bars, value labels, Base ref line, and X-axis titles
+      for (const col of layoutCols) {
+        const n = col.bars.length;
+        if (n > 0) {
+          const maxBarW = 24;
+          const rawBarW = (col.clusterW - barGap * (n - 1)) / n;
+          const bw = Math.min(maxBarW, Math.max(11, rawBarW));
+          const usedW = n * bw + (n - 1) * barGap;
+          const startX = col.cx - usedW / 2;
+
+          col.bars.forEach((b, bi) => {
+            const bx = startX + bi * (bw + barGap);
+            const by = yOf(b.val);
+            const bh = Math.max(1.5, margin.top + plotH - by);
+            const valLabel = fmtDotVal(b.val);
+            const ttHtml = `
+              <div class="bench-tt-title">
+                <span class="bench-legend-swatch" style="background:${b.style.fill}; border-color:${b.style.stroke};"></span>
+                <span>${escapeHtml(b.model.label)}</span>
+              </div>
+              <div class="bench-tt-sub">${escapeHtml(col.title)}: <strong>${escapeHtml(col.fmtRaw(b.model))}</strong></div>
+            `.replace(/"/g, '&quot;');
+
+            svg += `<rect class="bench-bar-rect" x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="1.5" fill="${b.style.fill}" stroke="${b.style.stroke}" stroke-width="1" data-tt="${ttHtml}" />`;
+
+            // ±1 SE error bar whisker
+            let topVisualY = by;
+            if (typeof b.se === 'number' && Number.isFinite(b.se) && b.se > 0) {
+              const cx = bx + bw / 2;
+              const yHi = yOf(Math.min(1, b.val + b.se));
+              const yLo = yOf(Math.max(0, b.val - b.se));
+              const capHalf = Math.min(3.5, bw * 0.28);
+              topVisualY = Math.min(by, yHi);
+              svg += `<line x1="${cx.toFixed(1)}" y1="${yHi.toFixed(1)}" x2="${cx.toFixed(1)}" y2="${yLo.toFixed(1)}" stroke="#1f2937" stroke-width="1.15" opacity="0.82" style="pointer-events:none;" />`;
+              svg += `<line x1="${(cx - capHalf).toFixed(1)}" y1="${yHi.toFixed(1)}" x2="${(cx + capHalf).toFixed(1)}" y2="${yHi.toFixed(1)}" stroke="#1f2937" stroke-width="1.15" opacity="0.82" style="pointer-events:none;" />`;
+              svg += `<line x1="${(cx - capHalf).toFixed(1)}" y1="${yLo.toFixed(1)}" x2="${(cx + capHalf).toFixed(1)}" y2="${yLo.toFixed(1)}" stroke="#1f2937" stroke-width="1.15" opacity="0.82" style="pointer-events:none;" />`;
+            }
+
+            // Value label right above each bar (or above its error-bar cap)
+            const fontSize = n >= 10 ? 9.5 : 10.5;
+            const labelY = Math.max(margin.top + 8, topVisualY - 5);
+            svg += `<text x="${(bx + bw / 2).toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle" font-size="${fontSize}" font-weight="${b.model.id === 'prompted_v2_inkling_2_mini' ? '700' : '500'}" fill="#1f2937" style="pointer-events:none;">${valLabel}</text>`;
+          });
+
+          // Horizontal Base reference line spanning this bar cluster
+          if (showBaseRef && typeof col.baseVal === 'number' && Number.isFinite(col.baseVal)) {
+            const ry = yOf(col.baseVal);
+            svg += `<line x1="${(startX - 2).toFixed(1)}" y1="${ry.toFixed(1)}" x2="${(startX + usedW + 2).toFixed(1)}" y2="${ry.toFixed(1)}" stroke="#8c95a3" stroke-width="1.6" style="pointer-events:none;" />`;
+          }
+        }
+
+        // X-axis two-line label (bold name + muted n=... subtitle)
+        svg += `<text x="${col.cx.toFixed(1)}" y="${margin.top + plotH + 22}" text-anchor="middle" font-size="12" font-weight="600" fill="#111827">${escapeHtml(col.title)}</text>`;
+        svg += `<text x="${col.cx.toFixed(1)}" y="${margin.top + plotH + 38}" text-anchor="middle" font-size="11" fill="#6b7280">${escapeHtml(col.sub)}</text>`;
+      }
+
+      svg += '</svg>';
+      wrapEl.innerHTML = svg;
+
+      // Wire interactive hover tooltips on all bars
+      wrapEl.querySelectorAll('.bench-bar-rect').forEach((rect) => {
+        rect.addEventListener('mouseenter', (e) => showBenchTooltip(e, rect.getAttribute('data-tt') || ''));
+        rect.addEventListener('mousemove', positionBenchTooltip);
+        rect.addEventListener('mouseleave', hideBenchTooltip);
+      });
     }
 
     async function fetchBenchmarks() {

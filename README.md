@@ -27,9 +27,29 @@ Post-training a compact MoE model (`thinkingmachines/Inkling-2-Mini:peft:65536:f
 * **`opd_v1` vs. `sft_v1`:** **14W–0L–1T** (**96.7% WR**)
 
 ### Trained Tinker Checkpoints
-* **Best (`opd_hybrid_v2`):** `tinker://35ceea55-b881-57a4-ad71-c5741c110b94:train:0/sampler_weights/opd_hybrid_v2_step20`
+* **Best Zero-Prompt Multi-Task (`opd_comm_v3`):** `tinker://af336cbc-d577-59e7-bb55-7fc5a3f2ee26:train:0/sampler_weights/opd_comm_v3_step15`
+* **Best Balanced / Prompted (`opd_hybrid_v2`):** `tinker://35ceea55-b881-57a4-ad71-c5741c110b94:train:0/sampler_weights/opd_hybrid_v2_step20`
 * **Stage 2a (`opd_v1`):** `tinker://86a9e436-c7b1-5af3-b683-901093c9522d:train:0/sampler_weights/opd_v1_step25`
 * **Stage 1 Ablation (`sft_v1`, `effort=0.0`):** `tinker://653dba24-e2e3-5ea1-8669-95c79e47f7ca:train:0/sampler_weights/sft_v1_ep3`
+* **Track B — Raw `Inkling-2-Mini-Base` SFT (`base_sft_v1`):** `tinker://2440cb96-3d34-5b47-ac17-9c2b7d502dfe:train:0/sampler_weights/base_sft_v1_ep2`
+* **Track B — Raw `Inkling-2-Mini-Base` Anti-Slop DPO (`base_dpo_v1`):** `tinker://6c8d62dc-8825-5933-8398-6ba1b0acc9b5:train:0/sampler_weights/base_dpo_v1`
+
+---
+
+## Full 4-Benchmark Suite (Zero-Prompt Post-Trained vs. Baselines)
+
+| Model | Blog Test LC-WR vs. Base (Slop/1k) | WritingBench (1–10 / Slop) | Arena-Hard LC-WR | LongBench-Write Overall (`S_l` / `S_q` / Slop) |
+|---|---:|---:|---:|---:|
+| `base_inkling_2_mini` | 50.0% (`3.39`) | 8.254 (`1.96`) | 50.0% (anchor) | 86.18 (`81.8` / `90.6` / `1.44`) |
+| `prompted_inkling_2_mini` | 88.5% (`2.31`) | 8.252 (`1.78`) | 47.5% | 85.37 (`79.0` / `91.8` / `0.81`) |
+| `prompted_v2_inkling_2_mini` *(1.2k-tok prompt)* | 96.4% (`0.49`) | 8.456 (`0.61`) | 58.5% | 87.56 (`84.6` / `90.6` / `0.63`) |
+| `sft_v1_ep3` *(off-policy SFT)* | 45.3% (`2.02`) | 7.810 (`2.24`) | 41.8% | 82.18 (`75.5` / `88.9` / `1.12`) |
+| `opd_hybrid_v2` *(zero-prompt, 45 steps)* | **96.7%** (`2.88`) | 8.182 (`2.01`) | 45.9% *(50.0% raw)* | 85.55 (`82.0` / `89.1` / `1.25`) |
+| **`opd_comm_v3`** *(zero-prompt, +15 multi-task `comm_v2` OPD)* | **96.5%** (`1.43`, **55.5%** vs. prompted, **94.0%** vs. Claude) | 8.108 (`1.39`) | 37.5% *(alignment tax)* | **86.23** (`81.7` / **90.8** / **0.77**) |
+
+### Track B: Post-Training Raw `Inkling-2-Mini-Base` (Zero RLHF Slop Experiment)
+* **`base_sft_v1`** (38 human posts, `inkling2_role_colon`, `val_nll = 1.3252` — `-0.066` nats lower than Instruct SFT!): Slashed AI-slop to **`1.09 / 1k`** (3.1× lower than Instruct, below Human Gold's `1.17`), confirming raw pre-trained Base has zero chatbot-RLHF baggage — though without prior instruction-tuning it suffered repetition (`distinct_3 = 0.795`) and scored `2.65` editorial.
+* **`base_dpo_v1`** (63 length-filtered contrastive pairs pitting human gold against on-policy `base_sft_v1` drafts + Instruct-model AI-slop hard negatives, + RPO NLL anchor `alpha=0.05`): Beat `base_sft_v1` **7W–5L–3T (60.8% LC-WR)**, lifted editorial `2.65 → 2.95`, lifted rubric pass rate `48.9% → 58.9%`, lifted `distinct_3` `0.795 → 0.844`, hit `1.007` length ratio, and drove AI-slop down to **`0.78 / 1k`** (4.4× lower than Instruct).
 
 ---
 
