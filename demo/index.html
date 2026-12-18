@@ -1139,10 +1139,9 @@
               <span class="live-dot pulsing" id="live-dot"></span>
               <span>AUTO 5s</span>
             </button>
-            <button type="button" class="cues-tab active" id="btn-both" onclick="setView('both')">All</button>
+            <button type="button" class="cues-tab active" id="btn-both" onclick="setView('both')">Both</button>
             <button type="button" class="cues-tab" id="btn-sft" onclick="setView('sft')">SFT</button>
-            <button type="button" class="cues-tab" id="btn-opd" onclick="setView('opd')">OPD v1</button>
-            <button type="button" class="cues-tab" id="btn-opd-v2" onclick="setView('opd_v2')">OPD v2</button>
+            <button type="button" class="cues-tab" id="btn-opd" onclick="setView('opd')">OPD</button>
           </div>
         </div>
 
@@ -1168,37 +1167,20 @@
             </div>
           </article>
 
-          <!-- Stage 2: Editorial OPD v1 -->
+          <!-- Stage 2: Editorial OPD (v1 + v2 combined) -->
           <article class="panel-card" id="panel-opd">
             <div class="panel-head">
-              <h2 class="panel-title">Stage 2 · Editorial OPD v1 (Rev-KL ↓)</h2>
+              <h2 class="panel-title">Stage 2 · Editorial OPD (Rev-KL ↓)</h2>
               <div class="panel-chips">
                 <span class="chip chip-violet" id="chip-opd-kl">KL —</span>
                 <span class="chip chip-green" id="chip-opd-step">—</span>
               </div>
             </div>
             <div class="plot-frame cues-dots">
-              <svg id="svg-opd" class="plot-svg" viewBox="0 0 440 220" role="img" aria-label="Stage 2 Editorial OPD v1 Reverse KL Curve"></svg>
+              <svg id="svg-opd" class="plot-svg" viewBox="0 0 440 220" role="img" aria-label="Stage 2 Editorial OPD Reverse KL Curve (v1 and v2)"></svg>
             </div>
             <div class="panel-foot">
-              <span id="tip-opd">Hover any point · Loading OPD v1 curve…</span>
-            </div>
-          </article>
-
-          <!-- Stage 3: Hybrid OPD v2 + Verifiable RL -->
-          <article class="panel-card" id="panel-opd-v2">
-            <div class="panel-head">
-              <h2 class="panel-title">Stage 3 · Hybrid OPD v2 + RL (Rev-KL ↓)</h2>
-              <div class="panel-chips">
-                <span class="chip chip-green" id="chip-opd-v2-kl">KL —</span>
-                <span class="chip chip-gold" id="chip-opd-v2-step">—</span>
-              </div>
-            </div>
-            <div class="plot-frame cues-dots">
-              <svg id="svg-opd-v2" class="plot-svg" viewBox="0 0 440 220" role="img" aria-label="Stage 3 Hybrid OPD v2 Reverse KL Curve"></svg>
-            </div>
-            <div class="panel-foot">
-              <span id="tip-opd-v2">Hover any point · Loading Hybrid OPD v2 curve…</span>
+              <span id="tip-opd">Hover any point · Loading OPD curve…</span>
             </div>
           </article>
         </div>
@@ -1572,7 +1554,6 @@
       lastData: null,
       defaultSftTip: 'Hover any point · Best ckpt: sft_v1_ep3',
       defaultOpdTip: 'Hover any point · effort=0.25',
-      defaultOpdV2Tip: 'Hover any point · Hybrid OPD + Verifiable RL · effort=0.25',
     };
 
     function setView(mode) {
@@ -1580,17 +1561,14 @@
       const grid = document.getElementById('trGrid');
       const pSft = document.getElementById('panel-sft');
       const pOpd = document.getElementById('panel-opd');
-      const pOpdV2 = document.getElementById('panel-opd-v2');
 
-      pSft.hidden = mode !== 'both' && mode !== 'sft';
-      pOpd.hidden = mode !== 'both' && mode !== 'opd';
-      pOpdV2.hidden = mode !== 'both' && mode !== 'opd_v2';
+      pSft.hidden = mode === 'opd';
+      pOpd.hidden = mode === 'sft';
       grid.classList.toggle('single', mode !== 'both');
 
       document.getElementById('btn-both').classList.toggle('active', mode === 'both');
       document.getElementById('btn-sft').classList.toggle('active', mode === 'sft');
       document.getElementById('btn-opd').classList.toggle('active', mode === 'opd');
-      document.getElementById('btn-opd-v2').classList.toggle('active', mode === 'opd_v2');
     }
 
     function toggleLive() {
@@ -1718,13 +1696,27 @@
 
     function renderOpdChart(data) {
       const svg = document.getElementById('svg-opd');
-      const steps = Array.isArray(data.opd_steps) ? data.opd_steps : [];
-      const total = Number(data.opd_total) || 25;
-      const ckpts = Array.isArray(data.opd_ckpts) ? data.opd_ckpts : [];
+      const v1Steps = Array.isArray(data.opd_steps) ? data.opd_steps : [];
+      const v1Total = Number(data.opd_total) || 25;
+      const v2StepsRaw = Array.isArray(data.opd_v2_steps) ? data.opd_v2_steps : [];
+      const v2Total = v2StepsRaw.length > 0 ? (Number(data.opd_v2_total) || v2StepsRaw.length) : 0;
+      const total = v1Total + v2Total;
+
+      // Offset v2 steps to continue immediately after v1Total (s26..s45)
+      const v2Steps = v2StepsRaw.map((p) => ({ ...p, globalS: v1Total + p.s }));
+      const allSteps = [
+        ...v1Steps.map((p) => ({ ...p, globalS: p.s, phase: 'v1' })),
+        ...v2Steps.map((p) => ({ ...p, phase: 'v2' })),
+      ];
+
       const ckptMap = new Map();
-      for (const name of ckpts) {
+      for (const name of (Array.isArray(data.opd_ckpts) ? data.opd_ckpts : [])) {
         const s = parseCkptStep(name);
-        if (s != null) ckptMap.set(s, name);
+        if (s != null) ckptMap.set(s, { name, phase: 'v1' });
+      }
+      for (const name of (Array.isArray(data.opd_v2_ckpts) ? data.opd_v2_ckpts : [])) {
+        const s = parseCkptStep(name);
+        if (s != null) ckptMap.set(v1Total + s, { name, phase: 'v2' });
       }
 
       const W = 440, H = 220;
@@ -1732,16 +1724,16 @@
       const pw = W - pad.l - pad.r;
       const ph = H - pad.t - pad.b;
 
-      const kls = steps.map((p) => p.kl).filter((x) => typeof x === 'number');
+      const kls = allSteps.map((p) => p.kl).filter((x) => typeof x === 'number');
       const yMin = 0.01;
       const yMax = kls.length ? Math.max(0.10, Math.ceil((Math.max(...kls) + 0.01) * 100) / 100) : 0.10;
 
       const xOf = (s) => pad.l + ((s - 1) / Math.max(1, total - 1)) * pw;
       const yOf = (v) => pad.t + ((yMax - v) / Math.max(0.001, yMax - yMin)) * ph;
 
-      const last = steps[steps.length - 1];
-      const first = steps[0];
-      const curStep = last ? last.s : 0;
+      const first = allSteps[0];
+      const last = allSteps[allSteps.length - 1];
+      const curStep = last ? last.globalS : 0;
       const isDone = curStep >= total && total > 0;
 
       if (first && last) {
@@ -1753,16 +1745,27 @@
       document.getElementById('chip-opd-step').textContent =
         isDone ? `${curStep}/${total} done` : `${curStep}/${total} live`;
 
-      const avgSec = steps.length
-        ? steps.reduce((a, b) => a + (Number(b.t) || 0), 0) / steps.length
-        : 60;
-      const remMin = Math.max(0, Math.round(((total - curStep) * avgSec) / 60));
-      trState.defaultOpdTip = isDone
-        ? `Hover any point · Complete (${curStep}/${total}) · effort=0.25`
-        : `Hover any point · Step ${curStep}/${total} (~${remMin} min left) · effort=0.25`;
+      trState.defaultOpdTip = v2Steps.length > 0
+        ? `Hover any point · v1 (s1–s${v1Total}) + v2 Hybrid RL (s${v1Total + 1}–s${total}) · effort=0.25`
+        : `Hover any point · Complete (${curStep}/${total}) · effort=0.25`;
       document.getElementById('tip-opd').textContent = trState.defaultOpdTip;
 
       const parts = [];
+
+      // Shaded background highlight for v2 (Hybrid OPD + Verifiable RL)
+      if (v2Steps.length > 0) {
+        const v2StartX = xOf(v1Total);
+        const v2EndX = W - pad.r;
+        const rectW = Math.max(0, v2EndX - v2StartX);
+        parts.push(
+          `<rect x="${v2StartX.toFixed(1)}" y="${pad.t}" width="${rectW.toFixed(1)}" height="${ph}" fill="#185733" fill-opacity="0.08"/>`
+        );
+        // Subtle region badge inside top-right of v2 highlight
+        const badgeX = (v2StartX + rectW / 2).toFixed(1);
+        parts.push(
+          `<text x="${badgeX}" y="${pad.t + 13}" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="600" fill="#185733">v2 · Hybrid OPD + RL</text>`
+        );
+      }
 
       // Horizontal gridlines & Y ticks
       const yTicks = 4;
@@ -1779,7 +1782,9 @@
       parts.push(`<line x1="${pad.l}" y1="${H - pad.b}" x2="${W - pad.r}" y2="${H - pad.b}" stroke="#1a1a1a" stroke-width="1.3"/>`);
 
       // X ticks
-      const xLabels = [1, Math.round(total * 0.24), Math.round(total * 0.48), Math.round(total * 0.72), total];
+      const xLabels = v2Steps.length > 0
+        ? [1, 12, v1Total, v1Total + 12, total]
+        : [1, Math.round(total * 0.24), Math.round(total * 0.48), Math.round(total * 0.72), total];
       const uniqX = [...new Set(xLabels)].filter((s) => s >= 1 && s <= total);
       for (const s of uniqX) {
         const x = xOf(s);
@@ -1787,164 +1792,72 @@
         parts.push(`<text x="${x.toFixed(1)}" y="${H - pad.b + 15}" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" fill="#44403c">s${s}</text>`);
       }
 
-      // Axis titles (always visible)
+      // Axis titles
       const xMid = (pad.l + pw / 2).toFixed(1);
       const yMid = (pad.t + ph / 2).toFixed(1);
-      parts.push(`<text x="${xMid}" y="${H - 7}" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="500" fill="#1a1a1a">OPD Optimization Step</text>`);
+      parts.push(`<text x="${xMid}" y="${H - 7}" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="500" fill="#1a1a1a">OPD Optimization Step (v1 → v2)</text>`);
       parts.push(`<text x="14" y="${yMid}" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="500" fill="#1a1a1a" transform="rotate(-90 14 ${yMid})">Reverse KL (↓)</text>`);
 
-      // Checkpoint vertical dashed markers (botanical forest green)
-      for (const [stepNum] of ckptMap.entries()) {
+      // Checkpoint vertical dashed markers
+      for (const [stepNum, info] of ckptMap.entries()) {
         if (stepNum >= 1 && stepNum <= total) {
           const cx = xOf(stepNum).toFixed(1);
-          parts.push(`<line x1="${cx}" y1="${pad.t}" x2="${cx}" y2="${H - pad.b}" stroke="#185733" stroke-dasharray="3,3" stroke-width="1.2"/>`);
+          const stroke = info.phase === 'v2' ? '#9a6b16' : '#185733';
+          parts.push(`<line x1="${cx}" y1="${pad.t}" x2="${cx}" y2="${H - pad.b}" stroke="${stroke}" stroke-dasharray="3,3" stroke-width="1.2"/>`);
         }
       }
 
-      // Violet area + line + circles
-      if (steps.length > 0) {
-        const linePts = steps.map((p) => `${xOf(p.s).toFixed(1)},${yOf(p.kl).toFixed(1)}`);
-        const firstX = xOf(steps[0].s).toFixed(1);
-        const lastX = xOf(steps[steps.length - 1].s).toFixed(1);
-        const baseY = (H - pad.b).toFixed(1);
-        const areaD = `M ${firstX},${baseY} L ${linePts.join(' L ')} L ${lastX},${baseY} Z`;
-        parts.push(`<path d="${areaD}" fill="#6d4c9f" fill-opacity="0.10"/>`);
-        parts.push(`<polyline fill="none" stroke="#6d4c9f" stroke-width="2.1" points="${linePts.join(' ')}"/>`);
+      const baseY = (H - pad.b).toFixed(1);
 
-        for (const p of steps) {
-          const cx = xOf(p.s).toFixed(1);
-          const cy = yOf(p.kl).toFixed(1);
-          const ckptName = ckptMap.get(p.s);
-          const tip =
-            `Step ${p.s}/${total} · rev_kl=${p.kl.toFixed(4)}` +
-            (p.slop != null ? ` · slop=${p.slop}` : '') +
-            (p.w != null ? ` · ${p.w}w` : '') +
-            (p.t != null ? ` · ${p.t}s` : '') +
-            (ckptName ? ` · ckpt: ${ckptName}` : '');
-          if (ckptName) {
-            parts.push(
-              `<circle class="plot-hit" cx="${cx}" cy="${cy}" r="5.2" fill="#185733" stroke="#000000" stroke-width="1.3" data-tip="${escapeHtml(tip)}"/>`
-            );
-          } else {
-            parts.push(
-              `<circle class="plot-hit" cx="${cx}" cy="${cy}" r="3.4" fill="#f1ecfa" stroke="#6d4c9f" stroke-width="1.5" data-tip="${escapeHtml(tip)}"/>`
-            );
-          }
+      // v1 violet area + line
+      if (v1Steps.length > 0) {
+        const v1Pts = v1Steps.map((p) => `${xOf(p.s).toFixed(1)},${yOf(p.kl).toFixed(1)}`);
+        const areaV1 = `M ${xOf(v1Steps[0].s).toFixed(1)},${baseY} L ${v1Pts.join(' L ')} L ${xOf(v1Steps[v1Steps.length - 1].s).toFixed(1)},${baseY} Z`;
+        parts.push(`<path d="${areaV1}" fill="#6d4c9f" fill-opacity="0.10"/>`);
+        parts.push(`<polyline fill="none" stroke="#6d4c9f" stroke-width="2.1" points="${v1Pts.join(' ')}"/>`);
+      }
+
+      // v2 forest-green area + line (connected smoothly from v1 last point)
+      if (v2Steps.length > 0) {
+        const bridge = v1Steps.length > 0
+          ? [{ globalS: v1Steps[v1Steps.length - 1].s, kl: v1Steps[v1Steps.length - 1].kl }, ...v2Steps]
+          : v2Steps;
+        const v2Pts = bridge.map((p) => `${xOf(p.globalS).toFixed(1)},${yOf(p.kl).toFixed(1)}`);
+        const areaV2 = `M ${xOf(bridge[0].globalS).toFixed(1)},${baseY} L ${v2Pts.join(' L ')} L ${xOf(bridge[bridge.length - 1].globalS).toFixed(1)},${baseY} Z`;
+        parts.push(`<path d="${areaV2}" fill="#185733" fill-opacity="0.12"/>`);
+        parts.push(`<polyline fill="none" stroke="#185733" stroke-width="2.1" points="${v2Pts.join(' ')}"/>`);
+      }
+
+      // Data points for v1 & v2
+      for (const p of allSteps) {
+        const cx = xOf(p.globalS).toFixed(1);
+        const cy = yOf(p.kl).toFixed(1);
+        const ckptInfo = ckptMap.get(p.globalS);
+        const labelPrefix = p.phase === 'v2' ? `v2 Step ${p.s}/${v2Total} (s${p.globalS})` : `v1 Step ${p.s}/${v1Total}`;
+        const tip =
+          `${labelPrefix} · rev_kl=${p.kl.toFixed(4)}` +
+          (p.slop != null ? ` · slop=${p.slop}` : '') +
+          (p.w != null ? ` · ${p.w}w` : '') +
+          (p.t != null ? ` · ${p.t}s` : '') +
+          (ckptInfo ? ` · ckpt: ${ckptInfo.name}` : '');
+        if (ckptInfo) {
+          const fill = p.phase === 'v2' ? '#9a6b16' : '#185733';
+          parts.push(
+            `<circle class="plot-hit" cx="${cx}" cy="${cy}" r="5.0" fill="${fill}" stroke="#000000" stroke-width="1.3" data-tip="${escapeHtml(tip)}"/>`
+          );
+        } else if (p.phase === 'v2') {
+          parts.push(
+            `<circle class="plot-hit" cx="${cx}" cy="${cy}" r="3.2" fill="#e6f3ea" stroke="#185733" stroke-width="1.5" data-tip="${escapeHtml(tip)}"/>`
+          );
+        } else {
+          parts.push(
+            `<circle class="plot-hit" cx="${cx}" cy="${cy}" r="3.2" fill="#f1ecfa" stroke="#6d4c9f" stroke-width="1.5" data-tip="${escapeHtml(tip)}"/>`
+          );
         }
       }
 
       svg.innerHTML = parts.join('');
       bindPlotHover(svg, 'tip-opd', () => trState.defaultOpdTip);
-    }
-
-    function renderOpdV2Chart(data) {
-      const svg = document.getElementById('svg-opd-v2');
-      const steps = Array.isArray(data.opd_v2_steps) ? data.opd_v2_steps : [];
-      const total = Number(data.opd_v2_total) || 20;
-      const ckpts = Array.isArray(data.opd_v2_ckpts) ? data.opd_v2_ckpts : [];
-      const ckptMap = new Map();
-      for (const name of ckpts) {
-        const s = parseCkptStep(name);
-        if (s != null) ckptMap.set(s, name);
-      }
-
-      const W = 440, H = 220;
-      const pad = { l: 56, r: 16, t: 14, b: 44 };
-      const pw = W - pad.l - pad.r;
-      const ph = H - pad.t - pad.b;
-
-      const kls = steps.map((p) => p.kl).filter((x) => typeof x === 'number');
-      const yMin = 0.01;
-      const yMax = kls.length ? Math.max(0.06, Math.ceil((Math.max(...kls) + 0.008) * 100) / 100) : 0.06;
-
-      const xOf = (s) => pad.l + ((s - 1) / Math.max(1, total - 1)) * pw;
-      const yOf = (v) => pad.t + ((yMax - v) / Math.max(0.001, yMax - yMin)) * ph;
-
-      const last = steps[steps.length - 1];
-      const first = steps[0];
-      const curStep = last ? last.s : 0;
-      const isDone = curStep >= total && total > 0;
-
-      if (first && last) {
-        document.getElementById('chip-opd-v2-kl').textContent =
-          `KL ${first.kl.toFixed(3)}→${last.kl.toFixed(3)}`;
-      } else {
-        document.getElementById('chip-opd-v2-kl').textContent = 'KL —';
-      }
-      document.getElementById('chip-opd-v2-step').textContent =
-        isDone ? `${curStep}/${total} done` : `${curStep}/${total} live`;
-
-      trState.defaultOpdV2Tip = isDone
-        ? `Hover any point · Complete (${curStep}/${total}) · kl=1.5 + det_rl=0.15 · effort=0.25`
-        : `Hover any point · Step ${curStep}/${total} · kl=1.5 + det_rl=0.15 · effort=0.25`;
-      document.getElementById('tip-opd-v2').textContent = trState.defaultOpdV2Tip;
-
-      const parts = [];
-      const yTicks = 4;
-      for (let i = 0; i < yTicks; i++) {
-        const frac = i / (yTicks - 1);
-        const valTick = yMax - frac * (yMax - yMin);
-        const y = yOf(valTick);
-        parts.push(`<line x1="${pad.l}" y1="${y.toFixed(1)}" x2="${W - pad.r}" y2="${y.toFixed(1)}" stroke="#d9d5cc" stroke-dasharray="2.5,2.5" stroke-width="1"/>`);
-        parts.push(`<text x="${pad.l - 7}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" fill="#44403c">${valTick.toFixed(2)}</text>`);
-      }
-
-      parts.push(`<line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${H - pad.b}" stroke="#1a1a1a" stroke-width="1.3"/>`);
-      parts.push(`<line x1="${pad.l}" y1="${H - pad.b}" x2="${W - pad.r}" y2="${H - pad.b}" stroke="#1a1a1a" stroke-width="1.3"/>`);
-
-      const xLabels = [1, Math.round(total * 0.25), Math.round(total * 0.6), total];
-      const uniqX = [...new Set(xLabels)].filter((s) => s >= 1 && s <= total);
-      for (const s of uniqX) {
-        const x = xOf(s);
-        parts.push(`<line x1="${x.toFixed(1)}" y1="${H - pad.b}" x2="${x.toFixed(1)}" y2="${H - pad.b + 4}" stroke="#1a1a1a" stroke-width="1.1"/>`);
-        parts.push(`<text x="${x.toFixed(1)}" y="${H - pad.b + 15}" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" fill="#44403c">s${s}</text>`);
-      }
-
-      const xMid = (pad.l + pw / 2).toFixed(1);
-      const yMid = (pad.t + ph / 2).toFixed(1);
-      parts.push(`<text x="${xMid}" y="${H - 7}" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="500" fill="#1a1a1a">Hybrid OPD v2 Step (from v1 s25)</text>`);
-      parts.push(`<text x="14" y="${yMid}" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="500" fill="#1a1a1a" transform="rotate(-90 14 ${yMid})">Reverse KL (↓)</text>`);
-
-      for (const [stepNum] of ckptMap.entries()) {
-        if (stepNum >= 1 && stepNum <= total) {
-          const cx = xOf(stepNum).toFixed(1);
-          parts.push(`<line x1="${cx}" y1="${pad.t}" x2="${cx}" y2="${H - pad.b}" stroke="#9a6b16" stroke-dasharray="3,3" stroke-width="1.2"/>`);
-        }
-      }
-
-      if (steps.length > 0) {
-        const linePts = steps.map((p) => `${xOf(p.s).toFixed(1)},${yOf(p.kl).toFixed(1)}`);
-        const firstX = xOf(steps[0].s).toFixed(1);
-        const lastX = xOf(steps[steps.length - 1].s).toFixed(1);
-        const baseY = (H - pad.b).toFixed(1);
-        const areaD = `M ${firstX},${baseY} L ${linePts.join(' L ')} L ${lastX},${baseY} Z`;
-        parts.push(`<path d="${areaD}" fill="#185733" fill-opacity="0.10"/>`);
-        parts.push(`<polyline fill="none" stroke="#185733" stroke-width="2.1" points="${linePts.join(' ')}"/>`);
-
-        for (const p of steps) {
-          const cx = xOf(p.s).toFixed(1);
-          const cy = yOf(p.kl).toFixed(1);
-          const ckptName = ckptMap.get(p.s);
-          const tip =
-            `v2 Step ${p.s}/${total} · rev_kl=${p.kl.toFixed(4)}` +
-            (p.slop != null ? ` · slop=${p.slop}` : '') +
-            (p.w != null ? ` · ${p.w}w` : '') +
-            (p.t != null ? ` · ${p.t}s` : '') +
-            (ckptName ? ` · ckpt: ${ckptName}` : '');
-          if (ckptName) {
-            parts.push(
-              `<circle class="plot-hit" cx="${cx}" cy="${cy}" r="5.2" fill="#9a6b16" stroke="#000000" stroke-width="1.3" data-tip="${escapeHtml(tip)}"/>`
-            );
-          } else {
-            parts.push(
-              `<circle class="plot-hit" cx="${cx}" cy="${cy}" r="3.4" fill="#ebf5ee" stroke="#185733" stroke-width="1.5" data-tip="${escapeHtml(tip)}"/>`
-            );
-          }
-        }
-      }
-
-      svg.innerHTML = parts.join('');
-      bindPlotHover(svg, 'tip-opd-v2', () => trState.defaultOpdV2Tip);
     }
 
     function bindPlotHover(svg, tipId, getDefault) {
@@ -1960,12 +1873,15 @@
     }
 
     function updateTrainingCaption(data) {
-      const steps = Array.isArray(data.opd_steps) ? data.opd_steps : [];
-      const total = Number(data.opd_total) || 25;
-      const first = steps[0];
-      const last = steps[steps.length - 1];
-      const curStep = last ? last.s : 0;
-      const opdLabel = curStep >= total ? `In-Context OPD (done ${curStep}/${total})` : `In-Context OPD (step ${curStep}/${total})`;
+      const v1 = Array.isArray(data.opd_steps) ? data.opd_steps : [];
+      const v2 = Array.isArray(data.opd_v2_steps) ? data.opd_v2_steps : [];
+      const v1Total = Number(data.opd_total) || 25;
+      const v2Total = v2.length > 0 ? (Number(data.opd_v2_total) || v2.length) : 0;
+      const total = v1Total + v2Total;
+      const curStep = v2.length > 0 ? v1Total + v2[v2.length - 1].s : (v1.length > 0 ? v1[v1.length - 1].s : 0);
+      const first = v1[0];
+      const last = v2.length > 0 ? v2[v2.length - 1] : v1[v1.length - 1];
+      const opdLabel = curStep >= total ? `OPD v1+v2 (done ${curStep}/${total})` : `OPD v1+v2 (step ${curStep}/${total})`;
 
       document.getElementById('trSubtitle').textContent =
         `tinker_posttrain · LoRA r=32 · SFT (done) & ${opdLabel}`;
@@ -1974,7 +1890,7 @@
       if (first && last && first.kl > 0) {
         const dropPct = (((first.kl - last.kl) / first.kl) * 100).toFixed(1);
         capEl.innerHTML =
-          `<strong>Caption:</strong> SFT lowers held-out val NLL across 3 epochs; OPD cuts per-token reverse KL to the in-context human-exemplar teacher by <strong>${dropPct}%</strong> by step ${curStep}.`;
+          `<strong>Caption:</strong> SFT lowers held-out val NLL across 3 epochs; OPD v1 (s1–s${v1Total}) + Hybrid OPD v2 with verifiable anti-slop RL (shaded, s${v1Total + 1}–s${total}) cuts per-token reverse KL by <strong>${dropPct}%</strong> (${first.kl.toFixed(3)}→${last.kl.toFixed(3)}).`;
       } else {
         capEl.innerHTML =
           `<strong>Caption:</strong> SFT lowers held-out val NLL across 3 epochs; OPD distills in-context editorial exemplars on-policy.`;
@@ -1994,7 +1910,6 @@
         errWrap.hidden = true;
         renderSftChart(data);
         renderOpdChart(data);
-        renderOpdV2Chart(data);
         updateTrainingCaption(data);
         const now = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' });
         document.getElementById('sync-status').textContent =
