@@ -36,8 +36,12 @@ from src.prompts import BASE_SYSTEM_PROMPT, PROMPT_ENGINEERED_SYSTEM_PROMPT, bui
 from src.tinker_utils import DEFAULT_BASE_MODEL, extract_text_and_thinking, get_inkling_renderer
 
 
-def build_editorial_teacher_system(train_items: list[dict[str, Any]]) -> str:
-    """Build an in-context editorial teacher prompt anchored to 3 real human TRAIN excerpts."""
+def build_editorial_teacher_system(train_items: list[dict[str, Any]]) -> tuple[str, set[str]]:
+    """Build an in-context editorial teacher prompt anchored to 3 real human TRAIN excerpts.
+
+    Returns (teacher_system_prompt, exemplar_ids) so exemplar posts are excluded from the OPD
+    prompt pool and the teacher never sees verbatim source text for the active training brief.
+    """
     # Pick 3 diverse, high-craft TRAIN posts (Thinking Machines, Hazy Research, Anthropic Interp)
     preferred_sources = ["Thinking Machines Lab", "Hazy Research", "anthropic_interpretability"]
     picked: list[dict[str, Any]] = []
@@ -55,22 +59,28 @@ def build_editorial_teacher_system(train_items: list[dict[str, Any]]) -> str:
             f"### Human Reference Excerpt {i} ({it['source']} — {it['title']})\n{excerpt}\n"
         )
 
-    return (
+    teacher_system = (
         PROMPT_ENGINEERED_SYSTEM_PROMPT
         + "\n\nBelow are excerpts of the exact human research-blog voice, pacing, and intellectual "
         "restraint to emulate (match this prose craft, NOT the specific topics):\n\n"
         + "\n".join(exemplar_blocks)
     )
+    exemplar_ids = {it["id"] for it in picked}
+    return teacher_system, exemplar_ids
 
 
 async def run_opd(args: argparse.Namespace) -> None:
     train_items = [json.loads(l) for l in open(ROOT / "data/processed/train.jsonl")]
     paper_path = ROOT / "data/processed/paper_briefs.jsonl"
     extra_prompts = [json.loads(l) for l in open(paper_path)] if paper_path.exists() else []
-    prompt_pool = train_items + extra_prompts
-    print(f"OPD prompt pool: {len(train_items)} blog briefs + {len(extra_prompts)} paper briefs = {len(prompt_pool)}")
 
-    teacher_system = build_editorial_teacher_system(train_items)
+    teacher_system, exemplar_ids = build_editorial_teacher_system(train_items)
+    filtered_train = [it for it in train_items if it["id"] not in exemplar_ids]
+    prompt_pool = filtered_train + extra_prompts
+    print(
+        f"OPD prompt pool: {len(filtered_train)} blog briefs (excluded {len(exemplar_ids)} teacher exemplars) "
+        f"+ {len(extra_prompts)} paper briefs = {len(prompt_pool)}"
+    )
     renderer = get_inkling_renderer()
     stop_seqs = renderer.get_stop_sequences()
 
@@ -277,6 +287,29 @@ async def run_opd(args: argparse.Namespace) -> None:
                 }
             )
             print(f"  -> Saved checkpoint {ckpt_name}: {sampler_path}", flush=True)
+
+        # Flush live manifest every step so /training-recipe polls live progress automatically
+        out_dir = ROOT / "outputs" / "checkpoints"
+        out_dir.mkdir(parents=True, exist_ok=True)
+        latest_ckpt = checkpoints[-1] if checkpoints else {}
+        live_manifest = {
+            "run_name": args.run_name,
+            "method": "in_context_editorial_opd",
+            "base_model": args.base_model,
+            "rank": args.rank,
+            "steps": args.steps,
+            "batch_size": args.batch_size,
+            "group_size": args.group_size,
+            "lr": args.lr,
+            "kl_coef": args.kl_coef,
+            "det_reward_coef": args.det_reward_coef,
+            "effort": args.effort,
+            "sampler_path": latest_ckpt.get("sampler_path"),
+            "state_path": latest_ckpt.get("state_path"),
+            "checkpoints": checkpoints,
+            "history": step_logs,
+        }
+        (out_dir / f"{args.run_name}_manifest.json").write_text(json.dumps(live_manifest, indent=2))
 
     out_dir = ROOT / "outputs" / "checkpoints"
     out_dir.mkdir(parents=True, exist_ok=True)

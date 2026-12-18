@@ -194,14 +194,64 @@ def _fetch_training_metrics_sync() -> dict[str, Any]:
         return json.loads(resp.read().decode("utf-8"))
 
 
+def _load_manifest_opd(manifest_path: Path) -> dict[str, Any] | None:
+    if not manifest_path.exists():
+        return None
+    try:
+        m = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+    history = m.get("history") or []
+    steps = [
+        {
+            "s": int(h["step"]),
+            "kl": float(h["reverse_kl"]),
+            "slop": h.get("avg_slop_per_1k"),
+            "w": int(h["avg_words"]) if h.get("avg_words") is not None else None,
+            "t": h.get("elapsed_s"),
+        }
+        for h in history
+        if "step" in h and "reverse_kl" in h
+    ]
+    ckpts = [f"{m.get('run_name', 'opd')}_step{c['step']}" for c in (m.get("checkpoints") or []) if "step" in c]
+    return {
+        "steps": steps,
+        "total": int(m.get("steps") or len(steps) or 20),
+        "ckpts": ckpts,
+        "effort": m.get("effort", 0.25),
+        "kl_coef": m.get("kl_coef"),
+        "det_reward_coef": m.get("det_reward_coef"),
+    }
+
+
 @app.get("/api/training-metrics")
 async def get_training_metrics():
+    data: dict[str, Any] = {}
     try:
         data = await asyncio.to_thread(_fetch_training_metrics_sync)
-    except Exception as exc:
+    except Exception:
+        data = {}
+
+    ckpt_dir = ROOT / "outputs" / "checkpoints"
+    # Fallback for OPD v1 if port 8765 is offline
+    if not data.get("opd_steps"):
+        v1 = _load_manifest_opd(ckpt_dir / "opd_v1_manifest.json")
+        if v1:
+            data["opd_steps"] = v1["steps"]
+            data["opd_total"] = v1["total"]
+            data["opd_ckpts"] = v1["ckpts"]
+
+    # Always enrich with live Hybrid OPD v2 manifest (and future updates)
+    v2 = _load_manifest_opd(ckpt_dir / "opd_hybrid_v2_manifest.json")
+    if v2:
+        data["opd_v2_steps"] = v2["steps"]
+        data["opd_v2_total"] = v2["total"]
+        data["opd_v2_ckpts"] = v2["ckpts"]
+
+    if not data:
         return JSONResponse(
             status_code=503,
-            content={"error": f"Unable to reach {TRAINING_METRICS_URL}: {exc}"},
+            content={"error": f"Unable to reach {TRAINING_METRICS_URL} and no local manifests found."},
             headers={"Cache-Control": "no-store"},
         )
     return JSONResponse(content=data, headers={"Cache-Control": "no-store"})
@@ -248,6 +298,11 @@ MODEL_META: dict[str, dict[str, Any]] = {
     "frontier_claude_sonnet_5_5": {"label": "Claude Sonnet 5.5", "tag": "Frontier", "effort": "—", "order": 3},
     "sft_v1_ep1_e25": {"label": "SFT v1 (ep1)", "tag": "Post-Train", "effort": "0.25", "order": 4},
     "sft_v1_ep3": {"label": "SFT v1 (ep3)", "tag": "Post-Train", "effort": "0.0", "order": 5},
+    "sft_v1": {"label": "SFT v1 (ep3)", "tag": "Post-Train", "effort": "0.0", "order": 5},
+    "opd_v1": {"label": "OPD v1 (vanilla)", "tag": "Post-Train", "effort": "0.25", "order": 6},
+    "opd_v1_prompted": {"label": "OPD v1 (prompted)", "tag": "Post-Train", "effort": "0.25", "order": 7},
+    "opd_hybrid_v2": {"label": "Hybrid OPD v2 (vanilla)", "tag": "Post-Train", "effort": "0.25", "order": 8},
+    "opd_hybrid_v2_prompted": {"label": "Hybrid OPD v2 (prompted)", "tag": "Best", "effort": "0.25", "order": 9},
 }
 
 
