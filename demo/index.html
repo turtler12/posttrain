@@ -1195,6 +1195,7 @@
 
       <ul class="tr-notes">
         <li>the spikes are because the teacher saw a prefix of the data so the kl increased (fixed in v2 of opd)</li>
+        <li>v1 is pure opd and we use reverse kl (log q - log p), while v2 is hybrid opd + rl (reverse kl for each token) with a normalized reward bonus (0.15 * z(r_det)) to penalize obvious ai slop like dashes etc. and reward target length (det)</li>
       </ul>
     </section>
 
