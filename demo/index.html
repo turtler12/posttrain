@@ -1,0 +1,2026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inkling-2-Mini — Live Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500&family=Livvic:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    :root {
+      /* Palette blended from medhavenkatapathy.com, sophielwang.com, and :8765 */
+      --bg: #ffffff;
+      --bg-alt: #f7f5f2;
+      --surface: #ffffff;
+      --surface-warm: #f6f5f4;
+      --fg: #1a1a1a;
+      --ink: #000000;
+      --muted: #6b6860;
+      --muted-soft: #787168;
+      --border: #e8e5e0;
+      --border-dark: #d0cdc8;
+      --rule: #1a1a1a;
+
+      /* Botanical Forest Green (medhavenkatapathy.com) */
+      --green: #185733;
+      --green-hover: #34764e;
+      --green-soft: #e8f0ea;
+      --green-border: #91bd9d;
+      --green-deep: #114025;
+
+      /* Antique Warm Gold (sophielwang.com + medhavenkatapathy.com) */
+      --gold: #c19233;
+      --gold-dark: #a66c16;
+      --gold-soft: #f5f0e0;
+      --gold-border: #d9bd78;
+
+      /* Editorial Plum / Violet (OPD curve from :8765, harmonized) */
+      --violet: #6d4c9f;
+      --violet-soft: #f1ecfa;
+      --violet-border: #a78bfa;
+
+      /* Error */
+      --rose: #b84a4a;
+      --rose-soft: #f9eded;
+      --rose-border: #dfa8a8;
+
+      /* Typography */
+      --font-serif: "Cormorant Garamond", "Warnock Pro", Georgia, "Times New Roman", serif;
+      --font-body: "Livvic", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-body);
+      font-size: 15.5px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    /* Subtle paper grain overlay (medhavenkatapathy.com) */
+    .grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Shell layout (sophielwang.com + medhavenkatapathy.com proportions) */
+    .shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 28px 72px;
+    }
+
+    @media (max-width: 720px) {
+      .shell {
+        padding: 22px 16px 48px;
+      }
+    }
+
+    /* Header (sophielwang.com && separators + medhavenkatapathy.com forest green brand & dotted underlines) */
+    .site-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--green);
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(2rem, 3.6vw, 2.75rem);
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: var(--green);
+      transition: color 0.15s ease;
+    }
+
+    .brand:hover .brand-name {
+      color: var(--green-hover);
+    }
+
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--gold-dark);
+      letter-spacing: 0.01em;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-sep {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--gold);
+      opacity: 0.72;
+      user-select: none;
+    }
+
+    .nav-link {
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--fg);
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-decoration-color: var(--border-dark);
+      text-underline-offset: 5px;
+      padding: 2px 1px;
+      transition: color 0.15s ease, text-decoration-color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--gold-dark);
+      text-decoration-style: solid;
+      text-decoration-color: var(--gold);
+    }
+
+    .nav-link.active {
+      color: var(--green);
+      font-weight: 600;
+      text-decoration-style: solid;
+      text-decoration-color: var(--green);
+      text-decoration-thickness: 1.5px;
+    }
+
+    /* Pixelated gold stipple divider (sophielwang.com) */
+    .stipple-divider {
+      display: block;
+      width: 100%;
+      height: 18px;
+      margin: 6px 0 24px;
+      image-rendering: pixelated;
+    }
+
+    /* Botanical divider (medhavenkatapathy.com) */
+    .botanical-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 26px 0 0;
+      color: var(--green);
+      opacity: 0.55;
+      font-size: 12px;
+      user-select: none;
+    }
+
+    .botanical-divider::before,
+    .botanical-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--green-border), transparent);
+    }
+
+    /* Pages */
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    /* =====================================================================
+       Publication-Figure Paper UI (exact grammar of http://127.0.0.1:8765)
+       ===================================================================== */
+    .cues-paper {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--rule);
+      padding: 16px 18px;
+      min-width: 0;
+    }
+
+    .fig-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .fig-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .fig-subtitle {
+      margin-top: 3px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .fig-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    /* Sharp tabs matching :8765 .cues-tab in botanical green */
+    .cues-tab {
+      appearance: none;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .cues-tab:hover:not(:disabled) {
+      background: var(--bg-alt);
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .cues-tab.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+    }
+
+    .cues-tab.active:hover {
+      background: var(--green-hover);
+      border-color: var(--green-hover);
+      color: #ffffff;
+    }
+
+    .cues-tab:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 0;
+      background: currentColor;
+      display: inline-block;
+    }
+
+    .live-dot.pulsing {
+      animation: livePulse 1.4s ease-in-out infinite;
+    }
+
+    @keyframes livePulse {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 1; }
+    }
+
+    /* Metric & Status Chips (matching :8765 sharp chips, themed to forest green / gold / violet) */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      padding: 2px 7px;
+      border: 1px solid var(--border-dark);
+      background: var(--bg-alt);
+      color: var(--fg);
+      white-space: nowrap;
+    }
+
+    .chip-green {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: var(--green-deep);
+    }
+
+    .chip-gold {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: #6b450b;
+    }
+
+    .chip-violet {
+      background: var(--violet-soft);
+      border-color: var(--violet);
+      color: #3f2866;
+    }
+
+    .chip-rose {
+      background: var(--rose-soft);
+      border-color: var(--rose);
+      color: #7f1d1d;
+    }
+
+    /* Dotted academic plot surface (:8765 .cues-dots) */
+    .cues-dots {
+      background-color: #ffffff;
+      background-image: radial-gradient(#d4d0c7 0.85px, transparent 0.85px);
+      background-size: 10px 10px;
+    }
+
+    /* 2-column comparison / chart grid (:8765 #grid) */
+    .panel-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .panel-grid.single {
+      grid-template-columns: 1fr;
+    }
+
+    @media (max-width: 820px) {
+      .panel-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel-card {
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .panel-title {
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .panel-chips {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .panel-foot {
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .mono-action {
+      appearance: none;
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--green);
+      cursor: pointer;
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 3px;
+    }
+
+    .mono-action:hover {
+      color: var(--gold-dark);
+      text-decoration-style: solid;
+    }
+
+    .mono-action:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* Bottom Figure Caption & Sync Bar (:8765) */
+    .fig-caption-bar {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .fig-caption {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      color: var(--fg);
+      margin: 0;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .fig-caption strong {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .fig-sync {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* =====================================================================
+       Live Demo Prompt Box & Side-by-Side Output Areas
+       ===================================================================== */
+    .prompt-box {
+      margin-top: 14px;
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      transition: border-color 0.15s ease;
+    }
+
+    .prompt-box:focus-within {
+      border-color: var(--green);
+      box-shadow: inset 0 0 0 1px var(--green);
+    }
+
+    .prompt-box textarea {
+      width: 100%;
+      min-height: 98px;
+      max-height: 300px;
+      resize: vertical;
+      border: none;
+      outline: none;
+      background: transparent;
+      padding: 13px 15px 10px;
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--fg);
+      display: block;
+    }
+
+    .prompt-box textarea::placeholder {
+      color: var(--muted-soft);
+    }
+
+    .prompt-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px 9px 15px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-alt);
+    }
+
+    .prompt-hint {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .prompt-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-generate {
+      appearance: none;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border: 1px solid var(--green);
+      background: var(--green);
+      color: #ffffff;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
+    }
+
+    .btn-generate:hover:not(:disabled) {
+      background: var(--green-hover);
+      border-color: var(--green-hover);
+    }
+
+    .btn-generate:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .output-viewport {
+      border: 1px solid rgba(26, 26, 26, 0.78);
+      min-height: 410px;
+      max-height: 640px;
+      overflow-y: auto;
+      padding: 18px 20px;
+      flex: 1;
+      background: var(--surface);
+    }
+
+    .output-viewport.is-placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .placeholder-inner {
+      max-width: 310px;
+      padding: 16px 18px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px dashed var(--green-border);
+    }
+
+    .placeholder-inner.is-pending {
+      border-color: var(--gold-border);
+    }
+
+    .placeholder-title {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0 0 4px;
+    }
+
+    .placeholder-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* Loading Shimmer */
+    .skeleton-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .skel {
+      height: 11px;
+      background: linear-gradient(90deg, #f3f1ec 25%, #e8e4db 50%, #f3f1ec 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite linear;
+    }
+
+    .skel.h { height: 18px; width: 56%; margin-bottom: 6px; }
+    .skel.w96 { width: 96%; }
+    .skel.w88 { width: 88%; }
+    .skel.w92 { width: 92%; }
+    .skel.w68 { width: 68%; }
+    .skel.w82 { width: 82%; }
+    .skel.gap { margin-top: 12px; }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Rendered Markdown Prose */
+    .prose {
+      font-family: var(--font-body);
+      font-size: 14.5px;
+      line-height: 1.68;
+      color: var(--fg);
+    }
+
+    .prose > :first-child { margin-top: 0; }
+
+    .prose h1 {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 0 0 12px;
+      color: var(--ink);
+    }
+
+    .prose h2 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      margin: 22px 0 8px;
+      color: var(--green-deep);
+    }
+
+    .prose h3 {
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 600;
+      margin: 18px 0 6px;
+      color: var(--ink);
+    }
+
+    .prose p { margin: 0 0 12px; }
+    .prose ul, .prose ol { margin: 0 0 12px; padding-left: 20px; }
+    .prose li { margin-bottom: 5px; }
+
+    .prose blockquote {
+      margin: 14px 0;
+      padding: 4px 0 4px 14px;
+      border-left: 2px solid var(--green);
+      color: var(--muted);
+    }
+
+    .prose a {
+      color: var(--green);
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 3px;
+    }
+
+    .prose code {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      padding: 1px 4px;
+    }
+
+    .prose pre {
+      background: #1a1a1a;
+      color: #f7f5f2;
+      padding: 12px 14px;
+      overflow-x: auto;
+      margin: 14px 0;
+      border: 1px solid var(--ink);
+      line-height: 1.5;
+    }
+
+    .prose pre code {
+      background: transparent;
+      border: none;
+      color: inherit;
+      padding: 0;
+      font-size: 12px;
+    }
+
+    .prose table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 13px;
+    }
+
+    .prose th, .prose td {
+      border: 1px solid var(--border-dark);
+      padding: 6px 9px;
+      text-align: left;
+    }
+
+    .prose th {
+      background: var(--bg-alt);
+      font-weight: 600;
+    }
+
+    .raw-output {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--fg);
+    }
+
+    .error-banner {
+      padding: 11px 13px;
+      border: 1px solid var(--rose);
+      background: var(--rose-soft);
+      color: #7f1d1d;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    /* =====================================================================
+       Training Recipe SVG Plot Box (exact visual craft of :8765)
+       ===================================================================== */
+    .plot-frame {
+      border: 1px solid rgba(26, 26, 26, 0.8);
+      padding: 4px;
+      position: relative;
+    }
+
+    .plot-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .plot-hit {
+      cursor: crosshair;
+    }
+
+    /* Benchmark Page */
+    .bench-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 820px) {
+      .bench-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .bench-card {
+      border: 1px solid var(--border-dark);
+      background: var(--bg-alt);
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .bench-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .bench-card-title {
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .bench-card-desc {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--fg);
+    }
+
+    .bench-table-wrap {
+      margin-top: 16px;
+      border: 1px solid var(--rule);
+      overflow-x: auto;
+      background: var(--surface);
+    }
+
+    .bench-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 780px;
+    }
+
+    .bench-table thead th {
+      background: var(--bg-alt);
+      border-bottom: 1.5px solid var(--rule);
+      border-right: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: bottom;
+      font-family: var(--font-body);
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .bench-table thead th:last-child {
+      border-right: none;
+    }
+
+    .bench-th-sub {
+      display: block;
+      margin-top: 2px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .bench-table tbody td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    .bench-table tbody td:last-child {
+      border-right: none;
+    }
+
+    .bench-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .bench-table tbody tr:hover {
+      background: #fbfaf7;
+    }
+
+    .bench-model-name {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .bench-model-meta {
+      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .metric-main {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    .metric-sub {
+      display: block;
+      margin-top: 2px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+    }
+
+    .val-good {
+      color: var(--green);
+    }
+
+    .val-bad {
+      color: var(--rose);
+    }
+
+    .val-anchor {
+      color: var(--gold-dark);
+    }
+
+    .val-muted {
+      color: var(--muted-soft);
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="shell">
+    <!-- Top Header -->
+    <header class="site-header">
+      <a href="/" class="brand" data-route="/">
+        <span class="brand-name">Inkling-2-Mini</span>
+        <span class="brand-tag">[tinker_posttrain]</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="/" class="nav-link active" data-route="/">Live Demo</a>
+        <span class="nav-sep" aria-hidden="true">&amp;&amp;</span>
+        <a href="/benchmark" class="nav-link" data-route="/benchmark">Benchmark</a>
+        <span class="nav-sep" aria-hidden="true">&amp;&amp;</span>
+        <a href="/training-recipe" class="nav-link" data-route="/training-recipe">Training Recipe</a>
+      </nav>
+    </header>
+
+    <!-- Pixelated warm-gold stipple divider (inspired by sophielwang.com) -->
+    <canvas id="stippleDivider" class="stipple-divider" aria-hidden="true"></canvas>
+
+    <!-- ==================== PAGE 1: LIVE DEMO ==================== -->
+    <section id="page-demo" class="page active" aria-label="Live Demo">
+      <div class="cues-paper">
+        <div class="fig-header">
+          <div>
+            <h1 class="fig-title">Live Demo. Side-by-Side Generation</h1>
+            <div class="fig-subtitle">thinkingmachines/Inkling-2-Mini · Instruct (Tinker API) vs. Post-Trained</div>
+          </div>
+          <div class="fig-controls">
+            <span class="chip chip-green" id="topInstructChip">Instruct · API live</span>
+            <span class="chip chip-gold" id="topPosttrainedChip">Post-Trained · pending</span>
+          </div>
+        </div>
+
+        <form id="promptForm" class="prompt-box">
+          <textarea
+            id="promptInput"
+            placeholder="Enter your prompt or engineering brief…"
+            aria-label="Prompt"
+            spellcheck="true"
+          ></textarea>
+          <div class="prompt-bar">
+            <span class="prompt-hint">⌘↵ to run both panels simultaneously</span>
+            <div class="prompt-actions">
+              <button type="button" id="clearBtn" class="mono-action" hidden>[Clear]</button>
+              <button type="submit" id="generateBtn" class="btn-generate">Generate</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="panel-grid">
+          <!-- Left: Instruct Model -->
+          <article class="panel-card" id="instructCard">
+            <div class="panel-head">
+              <h2 class="panel-title">Instruct Model</h2>
+              <div class="panel-chips">
+                <span class="chip chip-green" id="instructStatusChip">API ready</span>
+                <span class="chip" id="instructMetricChip" hidden></span>
+              </div>
+            </div>
+
+            <div class="output-viewport cues-dots is-placeholder" id="instructBody">
+              <div class="placeholder-inner">
+                <p class="placeholder-title">Instruct Model Output</p>
+                <p class="placeholder-desc">Enter a prompt above to sample live from Inkling-2-Mini Instruct via the Tinker API.</p>
+              </div>
+            </div>
+
+            <div class="panel-foot">
+              <span id="instructFootText">Base: thinkingmachines/Inkling-2-Mini</span>
+              <span style="display:flex; gap:10px;">
+                <button type="button" class="mono-action" id="instructRawBtn" disabled>[Raw]</button>
+                <button type="button" class="mono-action" id="instructCopyBtn" disabled>[Copy]</button>
+              </span>
+            </div>
+          </article>
+
+          <!-- Right: Post-Trained Model -->
+          <article class="panel-card" id="posttrainedCard">
+            <div class="panel-head">
+              <h2 class="panel-title" id="posttrainedTitle">Post-Trained Model</h2>
+              <div class="panel-chips">
+                <span class="chip chip-gold" id="posttrainedStatusChip">Not ready yet</span>
+                <span class="chip" id="posttrainedMetricChip" hidden></span>
+              </div>
+            </div>
+
+            <div class="output-viewport cues-dots is-placeholder" id="posttrainedBody">
+              <div class="placeholder-inner is-pending">
+                <p class="placeholder-title">Not Ready Yet</p>
+                <p class="placeholder-desc">Our post-trained checkpoint is still training. Once connected, its output will appear here alongside the Instruct model.</p>
+              </div>
+            </div>
+
+            <div class="panel-foot">
+              <span id="posttrainedFootText">Awaiting post-trained checkpoint</span>
+              <span style="display:flex; gap:10px;">
+                <button type="button" class="mono-action" id="posttrainedRawBtn" disabled>[Raw]</button>
+                <button type="button" class="mono-action" id="posttrainedCopyBtn" disabled>[Copy]</button>
+              </span>
+            </div>
+          </article>
+        </div>
+
+        <div class="fig-caption-bar">
+          <p class="fig-caption">
+            <strong>Caption:</strong> Side-by-side comparison on the identical prompt. Instruct queries Tinker live with no hidden system prompt; Post-Trained activates automatically once a checkpoint is attached.
+          </p>
+          <span class="fig-sync" id="demoSyncText">Ready</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: BENCHMARK ==================== -->
+    <section id="page-benchmark" class="page" aria-label="Benchmark">
+      <div class="cues-paper">
+        <div class="fig-header">
+          <div>
+            <h1 class="fig-title">Benchmark. 4-Suite Evaluation Scoreboard</h1>
+            <div class="fig-subtitle">Held-out Technical Blog Test + OOD English Benchmarks (WritingBench · Arena-Hard-Auto · LongBench-Write)</div>
+          </div>
+          <div class="fig-controls">
+            <button type="button" class="cues-tab" id="benchRefreshBtn" onclick="fetchBenchmarks()">Refresh</button>
+          </div>
+        </div>
+
+        <div id="benchErrorWrap" style="margin-top:12px;" hidden>
+          <div class="error-banner" id="benchErrorMsg"></div>
+        </div>
+
+        <!-- 1-sentence descriptions of each benchmark -->
+        <div class="bench-cards" id="benchCards"></div>
+
+        <!-- Unified Scoreboard Table -->
+        <div class="bench-table-wrap">
+          <table class="bench-table" aria-label="Benchmark comparison table">
+            <thead>
+              <tr>
+                <th>
+                  Model
+                  <span class="bench-th-sub">tag · effort</span>
+                </th>
+                <th>
+                  Blog Test (n=15)
+                  <span class="bench-th-sub">LC WR vs. Base / Prompted · slop/1k</span>
+                </th>
+                <th>
+                  WritingBench Acad/Eng (n=100)
+                  <span class="bench-th-sub">score /10 · slop/1k</span>
+                </th>
+                <th>
+                  Arena-Hard-Auto (n=100)
+                  <span class="bench-th-sub">LC WR (Raw WR) vs. Base</span>
+                </th>
+                <th>
+                  LongBench-Write (n=59 EN)
+                  <span class="bench-th-sub">overall (S_l / S_q) · slop/1k</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="benchTableBody">
+              <tr>
+                <td colspan="5" class="val-muted">Loading benchmark results…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="fig-caption-bar">
+          <p class="fig-caption">
+            <strong>Caption:</strong> Pairwise win rates are blind, position-swapped (AB &amp; BA), and length-controlled (LC WR) via logistic regression. Results load live from <code>outputs/evals/</code> as new checkpoints finish.
+          </p>
+          <span class="fig-sync" id="benchSyncStatus">Loading…</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: TRAINING RECIPE (CONNECTED TO :8765) ==================== -->
+    <section id="page-training-recipe" class="page" aria-label="Training Recipe">
+      <div class="cues-paper">
+        <div class="fig-header">
+          <div>
+            <h1 class="fig-title">Figure 1. Inkling-2-Mini Post-Training Loss Curves</h1>
+            <div class="fig-subtitle" id="trSubtitle">tinker_posttrain · Connecting to live metrics (127.0.0.1:8765)…</div>
+          </div>
+          <div class="fig-controls">
+            <button type="button" class="cues-tab active" id="btn-live" onclick="toggleLive()">
+              <span class="live-dot pulsing" id="live-dot"></span>
+              <span>AUTO 5s</span>
+            </button>
+            <button type="button" class="cues-tab active" id="btn-both" onclick="setView('both')">Both</button>
+            <button type="button" class="cues-tab" id="btn-sft" onclick="setView('sft')">SFT</button>
+            <button type="button" class="cues-tab" id="btn-opd" onclick="setView('opd')">OPD</button>
+          </div>
+        </div>
+
+        <div id="trErrorWrap" style="margin-top:12px;" hidden>
+          <div class="error-banner" id="trErrorMsg"></div>
+        </div>
+
+        <div class="panel-grid" id="trGrid">
+          <!-- Stage 1: LoRA SFT -->
+          <article class="panel-card" id="panel-sft">
+            <div class="panel-head">
+              <h2 class="panel-title">Stage 1 · LoRA SFT (NLL ↓)</h2>
+              <div class="panel-chips">
+                <span class="chip chip-green" id="chip-sft-val">Val —</span>
+                <span class="chip chip-gold" id="chip-sft-steps">Train —</span>
+              </div>
+            </div>
+            <div class="plot-frame cues-dots">
+              <svg id="svg-sft" class="plot-svg" viewBox="0 0 440 220" role="img" aria-label="Stage 1 LoRA SFT Loss Curve"></svg>
+            </div>
+            <div class="panel-foot">
+              <span id="tip-sft">Hover any point · Loading SFT curve…</span>
+            </div>
+          </article>
+
+          <!-- Stage 2: Editorial OPD -->
+          <article class="panel-card" id="panel-opd">
+            <div class="panel-head">
+              <h2 class="panel-title">Stage 2 · Editorial OPD (Rev-KL ↓)</h2>
+              <div class="panel-chips">
+                <span class="chip chip-violet" id="chip-opd-kl">KL —</span>
+                <span class="chip chip-green" id="chip-opd-step">—</span>
+              </div>
+            </div>
+            <div class="plot-frame cues-dots">
+              <svg id="svg-opd" class="plot-svg" viewBox="0 0 440 220" role="img" aria-label="Stage 2 Editorial OPD Reverse KL Curve"></svg>
+            </div>
+            <div class="panel-foot">
+              <span id="tip-opd">Hover any point · Loading OPD curve…</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="fig-caption-bar">
+          <p class="fig-caption" id="caption-text">
+            <strong>Caption:</strong> Connecting to live training metrics at <code>http://127.0.0.1:8765/metrics</code>…
+          </p>
+          <span class="fig-sync" id="sync-status">Connecting…</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="botanical-divider" aria-hidden="true">·· ❖ ⊰ ⊱ ❖ ··</div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       Pixelated Warm-Gold Stipple Divider (sophielwang.com tribute)
+       ===================================================================== */
+    function drawStippleDivider() {
+      const canvas = document.getElementById('stippleDivider');
+      if (!canvas) return;
+      const w = Math.max(320, Math.floor(canvas.clientWidth || 1060));
+      const h = 18;
+      const cell = 3;
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, w, h);
+
+      // Deterministic PRNG so divider stays calm & crisp
+      let seed = 4219;
+      const rand = () => {
+        seed = (seed * 16807) % 2147483647;
+        return (seed - 1) / 2147483646;
+      };
+      const palette = ['#c19233', '#d4ad5f', '#e0c98d', '#91bd9d', '#185733'];
+      const cols = Math.floor(w / cell);
+      const rows = Math.floor(h / cell);
+      for (let x = 0; x < cols; x++) {
+        // Gentle density fade near horizontal edges
+        const nx = x / cols;
+        const edge = Math.min(1, nx * 10, (1 - nx) * 10);
+        for (let y = 0; y < rows; y++) {
+          const cy = Math.abs(y - (rows - 1) / 2) / (rows / 2);
+          const p = (0.34 - cy * 0.18) * edge;
+          if (rand() < p) {
+            const pick = rand();
+            ctx.fillStyle =
+              pick < 0.42 ? palette[0] :
+              pick < 0.72 ? palette[1] :
+              pick < 0.88 ? palette[2] :
+              pick < 0.96 ? palette[3] : palette[4];
+            ctx.fillRect(x * cell, y * cell, cell - 1, cell - 1);
+          }
+        }
+      }
+    }
+
+    drawStippleDivider();
+    window.addEventListener('resize', drawStippleDivider);
+
+    /* =====================================================================
+       Client-Side Routing
+       ===================================================================== */
+    const ROUTES = {
+      '/': { id: 'page-demo', title: 'Inkling-2-Mini — Live Demo' },
+      '/benchmark': { id: 'page-benchmark', title: 'Inkling-2-Mini — Benchmark' },
+      '/training-recipe': { id: 'page-training-recipe', title: 'Inkling-2-Mini — Training Recipe' },
+    };
+
+    function navigate(path, push = true) {
+      const normalized = ROUTES[path] ? path : '/';
+      if (push && window.location.pathname !== normalized) {
+        window.history.pushState({}, '', normalized);
+      }
+      for (const [route, cfg] of Object.entries(ROUTES)) {
+        const el = document.getElementById(cfg.id);
+        if (el) el.classList.toggle('active', route === normalized);
+      }
+      document.querySelectorAll('.nav-link').forEach((link) => {
+        link.classList.toggle('active', link.getAttribute('data-route') === normalized);
+      });
+      document.title = ROUTES[normalized].title;
+
+      if (normalized === '/benchmark') {
+        fetchBenchmarks();
+      }
+      if (normalized === '/training-recipe') {
+        fetchTrainingMetrics();
+      }
+    }
+
+    document.querySelectorAll('[data-route]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        navigate(el.getAttribute('data-route'), true);
+      });
+    });
+    window.addEventListener('popstate', () => navigate(window.location.pathname, false));
+
+    /* =====================================================================
+       Helpers
+       ===================================================================== */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderMarkdown(md) {
+      if (window.marked && typeof window.marked.parse === 'function') {
+        return window.marked.parse(md, { breaks: false, gfm: true });
+      }
+      return '<p>' + escapeHtml(md).replace(/\n\n+/g, '</p><p>').replace(/\n/g, '<br>') + '</p>';
+    }
+
+    /* =====================================================================
+       Live Demo Logic (Instruct API + Post-Trained placeholder/live)
+       ===================================================================== */
+    const demoState = {
+      posttrainedReady: false,
+      generating: false,
+      instruct: { text: '', raw: false, timer: null },
+      posttrained: { text: '', raw: false, timer: null },
+    };
+
+    function setChip(id, kind, text) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.className = kind ? `chip chip-${kind}` : 'chip';
+      el.textContent = text;
+    }
+
+    function startDemoTimer(side) {
+      stopDemoTimer(side);
+      const t0 = performance.now();
+      setChip(`${side}StatusChip`, 'gold', 'Generating 0.0s');
+      demoState[side].timer = setInterval(() => {
+        const s = ((performance.now() - t0) / 1000).toFixed(1);
+        setChip(`${side}StatusChip`, 'gold', `Generating ${s}s`);
+      }, 100);
+    }
+
+    function stopDemoTimer(side) {
+      if (demoState[side].timer) {
+        clearInterval(demoState[side].timer);
+        demoState[side].timer = null;
+      }
+    }
+
+    function renderSkeleton(side) {
+      const body = document.getElementById(`${side}Body`);
+      body.className = 'output-viewport';
+      body.innerHTML = `
+        <div class="skeleton-stack" aria-busy="true" aria-label="Generating output">
+          <div class="skel h"></div>
+          <div class="skel w96"></div>
+          <div class="skel w88"></div>
+          <div class="skel w92"></div>
+          <div class="skel w68"></div>
+          <div class="skel w96 gap"></div>
+          <div class="skel w82"></div>
+          <div class="skel w88"></div>
+        </div>
+      `;
+      document.getElementById(`${side}MetricChip`).hidden = true;
+      document.getElementById(`${side}RawBtn`).disabled = true;
+      document.getElementById(`${side}CopyBtn`).disabled = true;
+    }
+
+    function renderNotReadyPosttrained(submitted) {
+      const body = document.getElementById('posttrainedBody');
+      body.className = 'output-viewport cues-dots is-placeholder';
+      const desc = submitted
+        ? 'Our post-trained checkpoint is not ready yet. Once connected, it will respond simultaneously here alongside Instruct.'
+        : 'Our post-trained checkpoint is still training. Once connected, its output will appear here alongside the Instruct model.';
+      body.innerHTML = `
+        <div class="placeholder-inner is-pending">
+          <p class="placeholder-title">Not Ready Yet</p>
+          <p class="placeholder-desc">${escapeHtml(desc)}</p>
+        </div>
+      `;
+      setChip('posttrainedStatusChip', 'gold', 'Not ready yet');
+      document.getElementById('posttrainedMetricChip').hidden = true;
+      document.getElementById('posttrainedRawBtn').disabled = true;
+      document.getElementById('posttrainedCopyBtn').disabled = true;
+      document.getElementById('posttrainedFootText').textContent = 'Awaiting post-trained checkpoint';
+    }
+
+    function renderDemoOutput(side) {
+      const body = document.getElementById(`${side}Body`);
+      body.className = 'output-viewport';
+      const text = demoState[side].text;
+      if (demoState[side].raw) {
+        body.innerHTML = `<pre class="raw-output">${escapeHtml(text)}</pre>`;
+      } else {
+        body.innerHTML = `<div class="prose">${renderMarkdown(text)}</div>`;
+      }
+      document.getElementById(`${side}RawBtn`).textContent = demoState[side].raw ? '[Preview]' : '[Raw]';
+    }
+
+    function renderDemoError(side, message) {
+      const body = document.getElementById(`${side}Body`);
+      body.className = 'output-viewport';
+      body.innerHTML = `<div class="error-banner">${escapeHtml(message)}</div>`;
+    }
+
+    async function runSide(side, prompt) {
+      if (side === 'posttrained' && !demoState.posttrainedReady) {
+        renderNotReadyPosttrained(true);
+        return;
+      }
+
+      startDemoTimer(side);
+      renderSkeleton(side);
+      demoState[side].text = '';
+      demoState[side].raw = false;
+
+      try {
+        const res = await fetch(`/api/generate/${side}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ prompt }),
+        });
+        const data = await res.json().catch(() => ({}));
+        stopDemoTimer(side);
+
+        if (!res.ok) {
+          throw new Error(data.detail || `HTTP ${res.status}`);
+        }
+
+        if (data.status === 'not_ready') {
+          demoState.posttrainedReady = false;
+          renderNotReadyPosttrained(true);
+          return;
+        }
+
+        demoState[side].text = data.text || '';
+        setChip(`${side}StatusChip`, 'green', `Done · ${data.latency_s}s`);
+        const metricChip = document.getElementById(`${side}MetricChip`);
+        metricChip.hidden = false;
+        metricChip.textContent = `${data.word_count.toLocaleString()} words`;
+        document.getElementById(`${side}RawBtn`).disabled = false;
+        document.getElementById(`${side}CopyBtn`).disabled = false;
+        document.getElementById(`${side}FootText`).textContent =
+          `${data.num_tokens || 0} tokens · ${data.latency_s}s`;
+        renderDemoOutput(side);
+      } catch (err) {
+        stopDemoTimer(side);
+        setChip(`${side}StatusChip`, 'rose', 'Error');
+        renderDemoError(side, err.message || 'Generation failed.');
+      }
+    }
+
+    const promptForm = document.getElementById('promptForm');
+    const promptInput = document.getElementById('promptInput');
+    const generateBtn = document.getElementById('generateBtn');
+    const clearBtn = document.getElementById('clearBtn');
+
+    function syncClearBtn() {
+      clearBtn.hidden = promptInput.value.length === 0;
+    }
+
+    promptInput.addEventListener('input', syncClearBtn);
+    clearBtn.addEventListener('click', () => {
+      promptInput.value = '';
+      syncClearBtn();
+      promptInput.focus();
+    });
+
+    promptInput.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+        e.preventDefault();
+        promptForm.requestSubmit();
+      }
+    });
+
+    promptForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const prompt = promptInput.value.trim();
+      if (!prompt || demoState.generating) return;
+
+      demoState.generating = true;
+      generateBtn.disabled = true;
+      generateBtn.textContent = 'Generating…';
+      document.getElementById('demoSyncText').textContent = 'Sampling Tinker API…';
+
+      try {
+        await Promise.allSettled([
+          runSide('instruct', prompt),
+          runSide('posttrained', prompt),
+        ]);
+        const ts = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        document.getElementById('demoSyncText').textContent = `Updated ${ts}`;
+      } finally {
+        demoState.generating = false;
+        generateBtn.disabled = false;
+        generateBtn.textContent = 'Generate';
+      }
+    });
+
+    for (const side of ['instruct', 'posttrained']) {
+      document.getElementById(`${side}RawBtn`).addEventListener('click', () => {
+        if (!demoState[side].text) return;
+        demoState[side].raw = !demoState[side].raw;
+        renderDemoOutput(side);
+      });
+      document.getElementById(`${side}CopyBtn`).addEventListener('click', async (e) => {
+        if (!demoState[side].text) return;
+        const btn = e.currentTarget;
+        try {
+          await navigator.clipboard.writeText(demoState[side].text);
+          btn.textContent = '[Copied]';
+          setTimeout(() => { btn.textContent = '[Copy]'; }, 1400);
+        } catch {
+          btn.textContent = '[Failed]';
+          setTimeout(() => { btn.textContent = '[Copy]'; }, 1400);
+        }
+      });
+    }
+
+    async function loadDemoStatus() {
+      try {
+        const res = await fetch('/api/status');
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data.instruct) {
+          setChip('topInstructChip', data.instruct.ready ? 'green' : 'rose', data.instruct.ready ? 'Instruct · API live' : 'Instruct · key missing');
+          setChip('instructStatusChip', data.instruct.ready ? 'green' : 'rose', data.instruct.ready ? 'API ready' : 'Key missing');
+        }
+        if (data.posttrained) {
+          demoState.posttrainedReady = Boolean(data.posttrained.ready);
+          if (demoState.posttrainedReady) {
+            setChip('topPosttrainedChip', 'green', 'Post-Trained · API live');
+            setChip('posttrainedStatusChip', 'green', 'API ready');
+            document.getElementById('posttrainedTitle').textContent = data.posttrained.label || 'Post-Trained Model';
+            document.getElementById('posttrainedFootText').textContent = data.posttrained.model || 'Connected checkpoint';
+            const body = document.getElementById('posttrainedBody');
+            body.className = 'output-viewport cues-dots is-placeholder';
+            body.innerHTML = `
+              <div class="placeholder-inner">
+                <p class="placeholder-title">Post-Trained Model Output</p>
+                <p class="placeholder-desc">Enter a prompt above to compare live output side-by-side.</p>
+              </div>
+            `;
+          } else {
+            setChip('topPosttrainedChip', 'gold', 'Post-Trained · pending');
+            renderNotReadyPosttrained(false);
+          }
+        }
+      } catch {
+        // Ignore transient status fetch failure
+      }
+    }
+
+    /* =====================================================================
+       Training Recipe Live Dashboard (connected to http://127.0.0.1:8765/metrics)
+       ===================================================================== */
+    const trState = {
+      live: true,
+      view: 'both',
+      timer: null,
+      lastData: null,
+      defaultSftTip: 'Hover any point · Best ckpt: sft_v1_ep3',
+      defaultOpdTip: 'Hover any point · effort=0.25',
+    };
+
+    function setView(mode) {
+      trState.view = mode;
+      const grid = document.getElementById('trGrid');
+      const pSft = document.getElementById('panel-sft');
+      const pOpd = document.getElementById('panel-opd');
+
+      pSft.hidden = mode === 'opd';
+      pOpd.hidden = mode === 'sft';
+      grid.classList.toggle('single', mode !== 'both');
+
+      document.getElementById('btn-both').classList.toggle('active', mode === 'both');
+      document.getElementById('btn-sft').classList.toggle('active', mode === 'sft');
+      document.getElementById('btn-opd').classList.toggle('active', mode === 'opd');
+    }
+
+    function toggleLive() {
+      trState.live = !trState.live;
+      const btn = document.getElementById('btn-live');
+      const dot = document.getElementById('live-dot');
+      btn.classList.toggle('active', trState.live);
+      dot.classList.toggle('pulsing', trState.live);
+      if (trState.live) {
+        fetchTrainingMetrics();
+        schedulePolling();
+      } else if (trState.timer) {
+        clearInterval(trState.timer);
+        trState.timer = null;
+        document.getElementById('sync-status').textContent = 'Paused';
+      }
+    }
+
+    function schedulePolling() {
+      if (trState.timer) clearInterval(trState.timer);
+      trState.timer = setInterval(() => {
+        if (trState.live && window.location.pathname === '/training-recipe') {
+          fetchTrainingMetrics();
+        }
+      }, 5000);
+    }
+
+    function parseCkptStep(name) {
+      const m = String(name).match(/step[_-]?(\d+)/i);
+      return m ? Number(m[1]) : null;
+    }
+
+    function renderSftChart(data) {
+      const svg = document.getElementById('svg-sft');
+      const train = Array.isArray(data.sft_train) ? data.sft_train : [];
+      const val = Array.isArray(data.sft_val) ? data.sft_val : [];
+
+      const W = 440, H = 220;
+      const pad = { l: 56, r: 16, t: 14, b: 44 };
+      const pw = W - pad.l - pad.r;
+      const ph = H - pad.t - pad.b;
+
+      const allVals = [...train, ...val.map((v) => v.val)].filter((x) => typeof x === 'number');
+      const yMin = allVals.length ? Math.max(0, Math.floor((Math.min(...allVals) - 0.05) * 10) / 10) : 1.0;
+      const yMax = allVals.length ? Math.ceil((Math.max(...allVals) + 0.05) * 10) / 10 : 1.9;
+      const maxStep = Math.max(train.length, ...val.map((v) => v.step || 0), 30);
+
+      const xOf = (s) => pad.l + (s / maxStep) * pw;
+      const yOf = (v) => pad.t + ((yMax - v) / Math.max(0.001, yMax - yMin)) * ph;
+
+      // Chips
+      if (val.length >= 2) {
+        const first = val[0].val;
+        const best = val.reduce((a, b) => (b.val < a.val ? b : a), val[0]);
+        document.getElementById('chip-sft-val').textContent =
+          `Val ${first.toFixed(3)}→${best.val.toFixed(3)}`;
+        trState.defaultSftTip = `Hover any point · Best ckpt: sft_v1_ep3 (val_nll=${best.val.toFixed(4)})`;
+      } else {
+        document.getElementById('chip-sft-val').textContent = 'Val —';
+      }
+      document.getElementById('chip-sft-steps').textContent = `Train ${train.length} steps`;
+      document.getElementById('tip-sft').textContent = trState.defaultSftTip;
+
+      const parts = [];
+
+      // Horizontal gridlines & Y labels
+      const yTicks = 4;
+      for (let i = 0; i < yTicks; i++) {
+        const frac = i / (yTicks - 1);
+        const valTick = yMax - frac * (yMax - yMin);
+        const y = yOf(valTick);
+        parts.push(`<line x1="${pad.l}" y1="${y.toFixed(1)}" x2="${W - pad.r}" y2="${y.toFixed(1)}" stroke="#d9d5cc" stroke-dasharray="2.5,2.5" stroke-width="1"/>`);
+        parts.push(`<text x="${pad.l - 7}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" fill="#44403c">${valTick.toFixed(1)}</text>`);
+      }
+
+      // Axes
+      parts.push(`<line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${H - pad.b}" stroke="#1a1a1a" stroke-width="1.3"/>`);
+      parts.push(`<line x1="${pad.l}" y1="${H - pad.b}" x2="${W - pad.r}" y2="${H - pad.b}" stroke="#1a1a1a" stroke-width="1.3"/>`);
+
+      // X ticks
+      const xSteps = [0, Math.round(maxStep / 3), Math.round((2 * maxStep) / 3), maxStep];
+      for (const s of xSteps) {
+        const x = xOf(s);
+        const lbl = s === 0 ? '0' : `s${s}`;
+        parts.push(`<line x1="${x.toFixed(1)}" y1="${H - pad.b}" x2="${x.toFixed(1)}" y2="${H - pad.b + 4}" stroke="#1a1a1a" stroke-width="1.1"/>`);
+        parts.push(`<text x="${x.toFixed(1)}" y="${H - pad.b + 15}" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" fill="#44403c">${lbl}</text>`);
+      }
+
+      // Axis titles (always visible)
+      const xMid = (pad.l + pw / 2).toFixed(1);
+      const yMid = (pad.t + ph / 2).toFixed(1);
+      parts.push(`<text x="${xMid}" y="${H - 7}" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="500" fill="#1a1a1a">SFT Training Step</text>`);
+      parts.push(`<text x="14" y="${yMid}" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="500" fill="#1a1a1a" transform="rotate(-90 14 ${yMid})">NLL Loss (↓)</text>`);
+
+      // Train curve (antique warm gold/amber)
+      if (train.length > 0) {
+        const pts = train.map((v, i) => `${xOf(i + 1).toFixed(1)},${yOf(v).toFixed(1)}`).join(' ');
+        parts.push(`<polyline fill="none" stroke="#c19233" stroke-width="1.5" points="${pts}"/>`);
+        train.forEach((v, i) => {
+          const cx = xOf(i + 1).toFixed(1);
+          const cy = yOf(v).toFixed(1);
+          parts.push(
+            `<circle class="plot-hit" cx="${cx}" cy="${cy}" r="3.1" fill="#f5f0e0" stroke="#a66c16" stroke-width="1.3" data-tip="Train step ${i + 1}/${train.length} · train_nll=${v.toFixed(4)}"/>`
+          );
+        });
+      }
+
+      // Val curve (botanical forest green)
+      if (val.length > 0) {
+        const vPts = val.map((pt) => `${xOf(pt.step).toFixed(1)},${yOf(pt.val).toFixed(1)}`).join(' ');
+        parts.push(`<polyline fill="none" stroke="#185733" stroke-width="2.4" points="${vPts}"/>`);
+        val.forEach((pt) => {
+          const x = xOf(pt.step) - 4.2;
+          const y = yOf(pt.val) - 4.2;
+          const lbl = pt.label || `Step ${pt.step}`;
+          parts.push(
+            `<rect class="plot-hit" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="8.4" height="8.4" fill="#185733" stroke="#000000" stroke-width="1.1" data-tip="${escapeHtml(lbl)} (step ${pt.step}) · val_nll=${pt.val.toFixed(4)}"/>`
+          );
+        });
+      }
+
+      svg.innerHTML = parts.join('');
+      bindPlotHover(svg, 'tip-sft', () => trState.defaultSftTip);
+    }
+
+    function renderOpdChart(data) {
+      const svg = document.getElementById('svg-opd');
+      const steps = Array.isArray(data.opd_steps) ? data.opd_steps : [];
+      const total = Number(data.opd_total) || 25;
+      const ckpts = Array.isArray(data.opd_ckpts) ? data.opd_ckpts : [];
+      const ckptMap = new Map();
+      for (const name of ckpts) {
+        const s = parseCkptStep(name);
+        if (s != null) ckptMap.set(s, name);
+      }
+
+      const W = 440, H = 220;
+      const pad = { l: 56, r: 16, t: 14, b: 44 };
+      const pw = W - pad.l - pad.r;
+      const ph = H - pad.t - pad.b;
+
+      const kls = steps.map((p) => p.kl).filter((x) => typeof x === 'number');
+      const yMin = 0.01;
+      const yMax = kls.length ? Math.max(0.10, Math.ceil((Math.max(...kls) + 0.01) * 100) / 100) : 0.10;
+
+      const xOf = (s) => pad.l + ((s - 1) / Math.max(1, total - 1)) * pw;
+      const yOf = (v) => pad.t + ((yMax - v) / Math.max(0.001, yMax - yMin)) * ph;
+
+      const last = steps[steps.length - 1];
+      const first = steps[0];
+      const curStep = last ? last.s : 0;
+      const isDone = curStep >= total && total > 0;
+
+      if (first && last) {
+        document.getElementById('chip-opd-kl').textContent =
+          `KL ${first.kl.toFixed(3)}→${last.kl.toFixed(3)}`;
+      } else {
+        document.getElementById('chip-opd-kl').textContent = 'KL —';
+      }
+      document.getElementById('chip-opd-step').textContent =
+        isDone ? `${curStep}/${total} done` : `${curStep}/${total} live`;
+
+      const avgSec = steps.length
+        ? steps.reduce((a, b) => a + (Number(b.t) || 0), 0) / steps.length
+        : 60;
+      const remMin = Math.max(0, Math.round(((total - curStep) * avgSec) / 60));
+      trState.defaultOpdTip = isDone
+        ? `Hover any point · Complete (${curStep}/${total}) · effort=0.25`
+        : `Hover any point · Step ${curStep}/${total} (~${remMin} min left) · effort=0.25`;
+      document.getElementById('tip-opd').textContent = trState.defaultOpdTip;
+
+      const parts = [];
+
+      // Horizontal gridlines & Y ticks
+      const yTicks = 4;
+      for (let i = 0; i < yTicks; i++) {
+        const frac = i / (yTicks - 1);
+        const valTick = yMax - frac * (yMax - yMin);
+        const y = yOf(valTick);
+        parts.push(`<line x1="${pad.l}" y1="${y.toFixed(1)}" x2="${W - pad.r}" y2="${y.toFixed(1)}" stroke="#d9d5cc" stroke-dasharray="2.5,2.5" stroke-width="1"/>`);
+        parts.push(`<text x="${pad.l - 7}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" fill="#44403c">${valTick.toFixed(2)}</text>`);
+      }
+
+      // Axes
+      parts.push(`<line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${H - pad.b}" stroke="#1a1a1a" stroke-width="1.3"/>`);
+      parts.push(`<line x1="${pad.l}" y1="${H - pad.b}" x2="${W - pad.r}" y2="${H - pad.b}" stroke="#1a1a1a" stroke-width="1.3"/>`);
+
+      // X ticks
+      const xLabels = [1, Math.round(total * 0.24), Math.round(total * 0.48), Math.round(total * 0.72), total];
+      const uniqX = [...new Set(xLabels)].filter((s) => s >= 1 && s <= total);
+      for (const s of uniqX) {
+        const x = xOf(s);
+        parts.push(`<line x1="${x.toFixed(1)}" y1="${H - pad.b}" x2="${x.toFixed(1)}" y2="${H - pad.b + 4}" stroke="#1a1a1a" stroke-width="1.1"/>`);
+        parts.push(`<text x="${x.toFixed(1)}" y="${H - pad.b + 15}" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" fill="#44403c">s${s}</text>`);
+      }
+
+      // Axis titles (always visible)
+      const xMid = (pad.l + pw / 2).toFixed(1);
+      const yMid = (pad.t + ph / 2).toFixed(1);
+      parts.push(`<text x="${xMid}" y="${H - 7}" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="500" fill="#1a1a1a">OPD Optimization Step</text>`);
+      parts.push(`<text x="14" y="${yMid}" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="500" fill="#1a1a1a" transform="rotate(-90 14 ${yMid})">Reverse KL (↓)</text>`);
+
+      // Checkpoint vertical dashed markers (botanical forest green)
+      for (const [stepNum] of ckptMap.entries()) {
+        if (stepNum >= 1 && stepNum <= total) {
+          const cx = xOf(stepNum).toFixed(1);
+          parts.push(`<line x1="${cx}" y1="${pad.t}" x2="${cx}" y2="${H - pad.b}" stroke="#185733" stroke-dasharray="3,3" stroke-width="1.2"/>`);
+        }
+      }
+
+      // Violet area + line + circles
+      if (steps.length > 0) {
+        const linePts = steps.map((p) => `${xOf(p.s).toFixed(1)},${yOf(p.kl).toFixed(1)}`);
+        const firstX = xOf(steps[0].s).toFixed(1);
+        const lastX = xOf(steps[steps.length - 1].s).toFixed(1);
+        const baseY = (H - pad.b).toFixed(1);
+        const areaD = `M ${firstX},${baseY} L ${linePts.join(' L ')} L ${lastX},${baseY} Z`;
+        parts.push(`<path d="${areaD}" fill="#6d4c9f" fill-opacity="0.10"/>`);
+        parts.push(`<polyline fill="none" stroke="#6d4c9f" stroke-width="2.1" points="${linePts.join(' ')}"/>`);
+
+        for (const p of steps) {
+          const cx = xOf(p.s).toFixed(1);
+          const cy = yOf(p.kl).toFixed(1);
+          const ckptName = ckptMap.get(p.s);
+          const tip =
+            `Step ${p.s}/${total} · rev_kl=${p.kl.toFixed(4)}` +
+            (p.slop != null ? ` · slop=${p.slop}` : '') +
+            (p.w != null ? ` · ${p.w}w` : '') +
+            (p.t != null ? ` · ${p.t}s` : '') +
+            (ckptName ? ` · ckpt: ${ckptName}` : '');
+          if (ckptName) {
+            parts.push(
+              `<circle class="plot-hit" cx="${cx}" cy="${cy}" r="5.2" fill="#185733" stroke="#000000" stroke-width="1.3" data-tip="${escapeHtml(tip)}"/>`
+            );
+          } else {
+            parts.push(
+              `<circle class="plot-hit" cx="${cx}" cy="${cy}" r="3.4" fill="#f1ecfa" stroke="#6d4c9f" stroke-width="1.5" data-tip="${escapeHtml(tip)}"/>`
+            );
+          }
+        }
+      }
+
+      svg.innerHTML = parts.join('');
+      bindPlotHover(svg, 'tip-opd', () => trState.defaultOpdTip);
+    }
+
+    function bindPlotHover(svg, tipId, getDefault) {
+      const tipEl = document.getElementById(tipId);
+      svg.querySelectorAll('.plot-hit').forEach((node) => {
+        node.addEventListener('mouseenter', () => {
+          tipEl.textContent = node.getAttribute('data-tip') || getDefault();
+        });
+        node.addEventListener('mouseleave', () => {
+          tipEl.textContent = getDefault();
+        });
+      });
+    }
+
+    function updateTrainingCaption(data) {
+      const steps = Array.isArray(data.opd_steps) ? data.opd_steps : [];
+      const total = Number(data.opd_total) || 25;
+      const first = steps[0];
+      const last = steps[steps.length - 1];
+      const curStep = last ? last.s : 0;
+      const opdLabel = curStep >= total ? `In-Context OPD (done ${curStep}/${total})` : `In-Context OPD (step ${curStep}/${total})`;
+
+      document.getElementById('trSubtitle').textContent =
+        `tinker_posttrain · LoRA r=32 · SFT (done) & ${opdLabel}`;
+
+      const capEl = document.getElementById('caption-text');
+      if (first && last && first.kl > 0) {
+        const dropPct = (((first.kl - last.kl) / first.kl) * 100).toFixed(1);
+        capEl.innerHTML =
+          `<strong>Caption:</strong> SFT lowers held-out val NLL across 3 epochs; OPD cuts per-token reverse KL to the in-context human-exemplar teacher by <strong>${dropPct}%</strong> by step ${curStep}.`;
+      } else {
+        capEl.innerHTML =
+          `<strong>Caption:</strong> SFT lowers held-out val NLL across 3 epochs; OPD distills in-context editorial exemplars on-policy.`;
+      }
+    }
+
+    async function fetchTrainingMetrics() {
+      const errWrap = document.getElementById('trErrorWrap');
+      const errMsg = document.getElementById('trErrorMsg');
+      try {
+        const res = await fetch('/api/training-metrics', { cache: 'no-store' });
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.error || `HTTP ${res.status}`);
+        }
+        trState.lastData = data;
+        errWrap.hidden = true;
+        renderSftChart(data);
+        renderOpdChart(data);
+        updateTrainingCaption(data);
+        const now = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' });
+        document.getElementById('sync-status').textContent =
+          `${trState.live ? 'Live' : 'Synced'} · updated ${now}`;
+      } catch (err) {
+        errWrap.hidden = false;
+        errMsg.textContent = `Live metrics server (127.0.0.1:8765) unreachable: ${err.message}`;
+        document.getElementById('sync-status').textContent = 'Offline · retrying…';
+      }
+    }
+
+    /* =====================================================================
+       Benchmark Scoreboard (loads live from /api/benchmarks)
+       ===================================================================== */
+    function fmtPct(v) {
+      return typeof v === 'number' ? `${(v * 100).toFixed(1)}%` : '—';
+    }
+
+    function fmtNum(v, digits = 2) {
+      return typeof v === 'number' ? v.toFixed(digits) : '—';
+    }
+
+    function roleChipClass(role) {
+      const r = String(role || '').toLowerCase();
+      if (r.includes('primary')) return 'chip-green';
+      if (r.includes('guardrail')) return 'chip-violet';
+      if (r.includes('length')) return 'chip-gold';
+      return '';
+    }
+
+    function tagChipClass(tag) {
+      const t = String(tag || '').toLowerCase();
+      if (t.includes('anchor')) return 'chip-gold';
+      if (t.includes('prompt')) return 'chip-green';
+      if (t.includes('frontier')) return 'chip-violet';
+      return '';
+    }
+
+    function wrClass(v, isAnchor = false) {
+      if (isAnchor) return 'val-anchor';
+      if (typeof v !== 'number') return '';
+      if (v >= 0.55) return 'val-good';
+      if (v < 0.48) return 'val-bad';
+      return '';
+    }
+
+    function renderBenchmarks(data) {
+      const cardsEl = document.getElementById('benchCards');
+      const tbodyEl = document.getElementById('benchTableBody');
+      const benches = Array.isArray(data.benchmarks) ? data.benchmarks : [];
+      const models = Array.isArray(data.models) ? data.models : [];
+
+      cardsEl.innerHTML = benches
+        .map(
+          (b) => `
+          <article class="bench-card">
+            <div class="bench-card-head">
+              <h2 class="bench-card-title">${escapeHtml(b.name)}</h2>
+              <div class="panel-chips">
+                <span class="chip ${roleChipClass(b.role)}">${escapeHtml(b.role)}</span>
+                <span class="chip">${escapeHtml(b.sample_size)}</span>
+              </div>
+            </div>
+            <p class="bench-card-desc">${escapeHtml(b.description)}</p>
+          </article>
+        `
+        )
+        .join('');
+
+      if (!models.length) {
+        tbodyEl.innerHTML = '<tr><td colspan="5" class="val-muted">No evaluation JSONs found in outputs/evals/.</td></tr>';
+        return;
+      }
+
+      const bestWb = Math.max(...models.map((m) => (m.writingbench?.score_10pt ?? -Infinity)));
+      const bestLbw = Math.max(...models.map((m) => (m.longbench_write?.overall ?? -Infinity)));
+
+      tbodyEl.innerHTML = models
+        .map((m) => {
+          const isBase = m.id === 'base_inkling_2_mini';
+
+          // 1. Blog Test cell
+          let blogCell = '<span class="val-muted">—</span>';
+          if (m.blog_test) {
+            const b = m.blog_test;
+            const vsBaseCls = wrClass(b.lc_wr_vs_base, isBase);
+            const vsPromptStr = b.lc_wr_vs_prompted != null ? fmtPct(b.lc_wr_vs_prompted) : '—';
+            const slopStr = b.slop_per_1k != null ? `slop ${fmtNum(b.slop_per_1k, 2)}/1k` : '';
+            blogCell = `
+              <span class="metric-main ${vsBaseCls}">${fmtPct(b.lc_wr_vs_base)}</span>
+              <span class="metric-sub">vs. Prompted ${vsPromptStr}${slopStr ? ' · ' + slopStr : ''}</span>
+            `;
+          }
+
+          // 2. WritingBench cell
+          let wbCell = '<span class="val-muted">—</span>';
+          if (m.writingbench) {
+            const w = m.writingbench;
+            const sc = w.score_10pt;
+            const cls = sc === bestWb ? 'val-good' : (typeof sc === 'number' && sc < 8.0 ? 'val-bad' : '');
+            wbCell = `
+              <span class="metric-main ${cls}">${fmtNum(sc, 3)} / 10</span>
+              <span class="metric-sub">slop ${fmtNum(w.slop_per_1k, 2)}/1k · bold-bullets ${fmtNum(w.bold_bullets, 2)}</span>
+            `;
+          }
+
+          // 3. Arena-Hard cell
+          let ahCell = '<span class="val-muted">—</span>';
+          if (m.arena_hard) {
+            const a = m.arena_hard;
+            const cls = wrClass(a.lc_wr, Boolean(a.anchor));
+            const wordsStr = a.avg_words != null ? `${Math.round(a.avg_words)}w` : '';
+            ahCell = `
+              <span class="metric-main ${cls}">${fmtPct(a.lc_wr)} LC</span>
+              <span class="metric-sub">Raw ${fmtPct(a.raw_wr)}${wordsStr ? ' · ' + wordsStr : ''}</span>
+            `;
+          }
+
+          // 4. LongBench-Write cell
+          let lbwCell = '<span class="val-muted">—</span>';
+          if (m.longbench_write) {
+            const l = m.longbench_write;
+            const ov = l.overall;
+            const cls = ov === bestLbw ? 'val-good' : (typeof ov === 'number' && ov < 84.0 ? 'val-bad' : '');
+            lbwCell = `
+              <span class="metric-main ${cls}">${fmtNum(ov, 2)}</span>
+              <span class="metric-sub">S_l ${fmtNum(l.length_Sl, 1)} / S_q ${fmtNum(l.quality_Sq, 1)} · slop ${fmtNum(l.slop_per_1k, 2)}</span>
+            `;
+          }
+
+          return `
+            <tr>
+              <td>
+                <div class="bench-model-name">${escapeHtml(m.label)}</div>
+                <div class="bench-model-meta">
+                  <span class="chip ${tagChipClass(m.tag)}">${escapeHtml(m.tag)}</span>
+                  <span class="chip">effort ${escapeHtml(m.effort)}</span>
+                </div>
+              </td>
+              <td>${blogCell}</td>
+              <td>${wbCell}</td>
+              <td>${ahCell}</td>
+              <td>${lbwCell}</td>
+            </tr>
+          `;
+        })
+        .join('');
+    }
+
+    async function fetchBenchmarks() {
+      const errWrap = document.getElementById('benchErrorWrap');
+      const errMsg = document.getElementById('benchErrorMsg');
+      const syncEl = document.getElementById('benchSyncStatus');
+      try {
+        const res = await fetch('/api/benchmarks', { cache: 'no-store' });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || `HTTP ${res.status}`);
+        errWrap.hidden = true;
+        renderBenchmarks(data);
+        const now = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' });
+        syncEl.textContent = `Synced · ${now}`;
+      } catch (err) {
+        errWrap.hidden = false;
+        errMsg.textContent = `Failed to load benchmarks: ${err.message}`;
+        syncEl.textContent = 'Load error';
+      }
+    }
+
+    /* Boot */
+    renderSftChart({});
+    renderOpdChart({});
+    navigate(window.location.pathname, false);
+    loadDemoStatus();
+    fetchBenchmarks();
+    fetchTrainingMetrics();
+    schedulePolling();
+  </script>
+</body>
+</html>

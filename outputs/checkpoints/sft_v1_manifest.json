@@ -1,0 +1,44 @@
+{
+  "run_name": "sft_v1",
+  "base_model": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+  "rank": 32,
+  "epochs": 3,
+  "batch_size": 4,
+  "lr": 8e-05,
+  "effort": 0.0,
+  "val_nll_epoch0": 1.5749,
+  "best_checkpoint": {
+    "epoch": 3,
+    "step": 30,
+    "train_nll": 1.3124,
+    "val_nll": 1.3909,
+    "sampler_path": "tinker://653dba24-e2e3-5ea1-8669-95c79e47f7ca:train:0/sampler_weights/sft_v1_ep3",
+    "state_path": "tinker://653dba24-e2e3-5ea1-8669-95c79e47f7ca:train:0/weights/sft_v1_ep3_state"
+  },
+  "checkpoints": [
+    {
+      "epoch": 1,
+      "step": 10,
+      "train_nll": 1.3978,
+      "val_nll": 1.4099,
+      "sampler_path": "tinker://653dba24-e2e3-5ea1-8669-95c79e47f7ca:train:0/sampler_weights/sft_v1_ep1",
+      "state_path": "tinker://653dba24-e2e3-5ea1-8669-95c79e47f7ca:train:0/weights/sft_v1_ep1_state"
+    },
+    {
+      "epoch": 2,
+      "step": 20,
+      "train_nll": 1.3132,
+      "val_nll": 1.3955,
+      "sampler_path": "tinker://653dba24-e2e3-5ea1-8669-95c79e47f7ca:train:0/sampler_weights/sft_v1_ep2",
+      "state_path": "tinker://653dba24-e2e3-5ea1-8669-95c79e47f7ca:train:0/weights/sft_v1_ep2_state"
+    },
+    {
+      "epoch": 3,
+      "step": 30,
+      "train_nll": 1.3124,
+      "val_nll": 1.3909,
+      "sampler_path": "tinker://653dba24-e2e3-5ea1-8669-95c79e47f7ca:train:0/sampler_weights/sft_v1_ep3",
+      "state_path": "tinker://653dba24-e2e3-5ea1-8669-95c79e47f7ca:train:0/weights/sft_v1_ep3_state"
+    }
+  ]
+}
