@@ -1728,7 +1728,7 @@
       <!-- SFT & DPO Ablation Bar Chart -->
       <div class="cues-paper bench-ladder-card">
         <div class="bench-ladder-header">
-          <h2 class="bench-ladder-title" style="font-size: 18px;">SFT &amp; DPO Ablation Breakdown — Held-Out Blog Test (n=15)</h2>
+          <h2 class="bench-ladder-title" style="font-size: 18px;">some initial failures: sft, dpo (held out blog test)</h2>
           <div class="bench-ladder-controls">
             <span class="bench-ladder-dir">gpt-5.4 judge · ↑ higher better (except slop)</span>
           </div>
@@ -3074,8 +3074,7 @@
       'sft_v1_ep3',
       'opd_v1_prompted',
       'opd_hybrid_v2_prompted',
-      'grpo_r1',
-      'grpo_r2',
+      'abstract_opd_v1',
       'grpo_r3',
     ]);
     let _benchDefaultsApplied = false;
@@ -3310,19 +3309,35 @@
           },
         },
         {
-          key: 'abstract_vs_frontier',
+          key: 'abstract_vs_base',
           group: 'abstract grpo · nov–dec 2026',
-          title: 'Abstracts (vs. Frontier)',
+          title: 'Abstracts (vs. Base)',
           sub: 'n=50 · AB/BA WR',
-          getVal: (m) => m.abstract_grpo?.wr_vs_frontier ?? null,
-          getSe: (m) => m.abstract_grpo?.se_vs_frontier ?? null,
+          getVal: (m) => m.abstract_grpo?.wr_vs_base ?? null,
+          getSe: (m) => m.abstract_grpo?.se_vs_base ?? null,
           fmtRaw: (m) => {
             const a = m.abstract_grpo;
-            if (!a || a.wr_vs_frontier == null) return '—';
-            const se = a.se_vs_frontier != null ? ` ± ${(a.se_vs_frontier * 100).toFixed(1)}%` : '';
-            const wlt = a.wlt_vs_frontier ? ` (${a.wlt_vs_frontier})` : '';
+            if (!a || a.wr_vs_base == null) return '—';
+            const se = a.se_vs_base != null ? ` ± ${(a.se_vs_base * 100).toFixed(1)}%` : '';
+            const wlt = a.wlt_vs_base ? ` (${a.wlt_vs_base})` : '';
             const pr = a.unseen_p_real != null ? ` · P(Real) ${a.unseen_p_real.toFixed(2)}` : '';
-            return `${(a.wr_vs_frontier * 100).toFixed(1)}%${se}${wlt}${pr}`;
+            return `${(a.wr_vs_base * 100).toFixed(1)}%${se} vs. Base${wlt}${pr}`;
+          },
+        },
+        {
+          key: 'abstract_vs_gpt41',
+          group: 'abstract grpo · nov–dec 2026',
+          title: 'Abstracts (vs. GPT-4.1)',
+          sub: 'n=50 · same prompt WR',
+          getVal: (m) => m.abstract_grpo?.wr_vs_gpt41 ?? null,
+          getSe: (m) => m.abstract_grpo?.se_vs_gpt41 ?? null,
+          fmtRaw: (m) => {
+            const a = m.abstract_grpo;
+            if (!a || a.wr_vs_gpt41 == null) return '—';
+            const se = a.se_vs_gpt41 != null ? ` ± ${(a.se_vs_gpt41 * 100).toFixed(1)}%` : '';
+            const wlt = a.wlt_vs_gpt41 ? ` (${a.wlt_vs_gpt41})` : '';
+            const w = a.avg_words != null ? ` · ${Math.round(a.avg_words)}w` : '';
+            return `${(a.wr_vs_gpt41 * 100).toFixed(1)}%${se} vs. GPT-4.1${wlt}${w}`;
           },
         },
         {

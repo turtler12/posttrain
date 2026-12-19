@@ -615,16 +615,23 @@ def _collect_benchmark_results() -> dict[str, Any]:
         gm = grpo_by_name.get(name)
         abs_block = None
         if gm:
+            wr_b = gm.get("wr_vs_base")
+            wr_g = gm.get("wr_vs_gpt41")
             wr_f = gm.get("wr_vs_frontier")
             par_r = gm.get("parity_vs_real")
-            se_f = round(((max(0.0, wr_f * (1.0 - wr_f))) / max(grpo_n, 1)) ** 0.5, 4) if isinstance(wr_f, (int, float)) else None
-            se_p = round(((max(0.0, par_r * (1.0 - par_r))) / max(grpo_n, 1)) ** 0.5, 4) if isinstance(par_r, (int, float)) else None
+            _bse = lambda p: round(((max(0.0, p * (1.0 - p))) / max(grpo_n, 1)) ** 0.5, 4) if isinstance(p, (int, float)) else None
             abs_block = {
+                "wr_vs_base": wr_b,
+                "se_vs_base": None if name == "base_inkling_2_mini" else _bse(wr_b),
+                "wlt_vs_base": gm.get("wlt_vs_base"),
+                "wr_vs_gpt41": wr_g,
+                "se_vs_gpt41": _bse(wr_g),
+                "wlt_vs_gpt41": gm.get("wlt_vs_gpt41"),
                 "wr_vs_frontier": wr_f,
-                "se_vs_frontier": se_f,
+                "se_vs_frontier": _bse(wr_f),
                 "wlt_vs_frontier": gm.get("wlt_vs_frontier"),
                 "parity_vs_real": par_r,
-                "se_parity": se_p,
+                "se_parity": _bse(par_r),
                 "wr_vs_real": gm.get("wr_vs_real"),
                 "unseen_p_real": gm.get("unseen_p_real"),
                 "hallucination_rate": gm.get("hallucination_rate"),

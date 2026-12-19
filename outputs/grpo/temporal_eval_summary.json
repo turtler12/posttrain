@@ -13,7 +13,11 @@
       "hallucination_rate": 0.84,
       "fact_recall": 0.902,
       "avg_slop_per_1k": 0.88,
-      "avg_words": 274.8
+      "avg_words": 274.8,
+      "wr_vs_base": 0.5,
+      "wlt_vs_base": "anchor",
+      "wr_vs_gpt41": 0.33,
+      "wlt_vs_gpt41": "15-32-3"
     },
     {
       "name": "grpo_r1",
@@ -26,7 +30,9 @@
       "hallucination_rate": 0.84,
       "fact_recall": 0.891,
       "avg_slop_per_1k": 1.14,
-      "avg_words": 279.5
+      "avg_words": 279.5,
+      "wr_vs_base": 0.47,
+      "wlt_vs_base": "8-11-31"
     },
     {
       "name": "grpo_r2",
@@ -39,7 +45,9 @@
       "hallucination_rate": 0.86,
       "fact_recall": 0.886,
       "avg_slop_per_1k": 1.02,
-      "avg_words": 276.1
+      "avg_words": 276.1,
+      "wr_vs_base": 0.48,
+      "wlt_vs_base": "9-11-30"
     },
     {
       "name": "abstract_opd_v1",
@@ -52,7 +60,11 @@
       "hallucination_rate": 0.74,
       "fact_recall": 0.896,
       "avg_slop_per_1k": 0.62,
-      "avg_words": 262.4
+      "avg_words": 262.4,
+      "wr_vs_base": 0.56,
+      "wlt_vs_base": "17-11-22",
+      "wr_vs_gpt41": 0.46,
+      "wlt_vs_gpt41": "21-25-4"
     },
     {
       "name": "grpo_r3",
@@ -65,7 +77,11 @@
       "hallucination_rate": 0.7,
       "fact_recall": 0.903,
       "avg_slop_per_1k": 0.84,
-      "avg_words": 247.7
+      "avg_words": 247.7,
+      "wr_vs_base": 0.66,
+      "wlt_vs_base": "24-8-18",
+      "wr_vs_gpt41": 0.61,
+      "wlt_vs_gpt41": "27-16-7"
     },
     {
       "name": "frontier_claude_sonnet_5_5",
