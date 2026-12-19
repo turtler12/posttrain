@@ -1,0 +1,33 @@
+{
+  "cand_name": "grpo_r3",
+  "ref_name": "base_inkling_2_mini",
+  "n": 2,
+  "wins": 1,
+  "losses": 0,
+  "ties": 1,
+  "raw_win_rate": 0.75,
+  "length_controlled_win_rate": null,
+  "position_consistency": 0.5,
+  "details": [
+    {
+      "id": "repo_kv_personal",
+      "outcome": "WIN",
+      "ab_winner": "A",
+      "ba_winner": "B",
+      "cand_words": 933,
+      "ref_words": 1039,
+      "ab_reason": "Draft A reads more like a publishable research blog post: it has a coherent narrative arc, uses the experiments to build an argument, and sounds like a human researcher explaining what surprised them and why it matters. Draft B is technically faithful but much more scaffolded and memo-like, with TL;DRs, genre labels, and enumerated lessons that echo the brief mechanically rather than developing a distinctive voice. Both cover the same substance, but A better integrates the results into an authentic, readable story a senior ML systems reader would actually want to finish.",
+      "ba_reason": "Draft B reads more like a publishable research blog post: it has a cleaner narrative arc, uses the experimental results to build an argument, and foregrounds the central intuition that behavior matters more than cache geometry without leaning on memo-like scaffolding. Draft A is technically solid, but its heavy TL;DR/list structure and explicit “engineering lessons” bullets make it feel more like an internal summary than a polished research essay. Both preserve the key evidence, but B has the more natural human research voice and stronger editorial cohesion."
+    },
+    {
+      "id": "repo_modded_nanogpt",
+      "outcome": "TIE",
+      "ab_winner": "B",
+      "ba_winner": "B",
+      "cand_words": 1081,
+      "ref_words": 1108,
+      "ab_reason": "Draft B reads more like a real research blog post: it has a clearer argumentative spine, better transitions, and more genuine technical intuition about what is being isolated and why the exact-SVD oracle matters. Draft A is competent but feels more like a structured repo walkthrough, with heavier brief-echoing and list-like exposition; B does a better job turning the same ingredients into a publishable narrative with sharper framing of the scientific question and tradeoffs.",
+      "ba_reason": "Draft B reads more like a real research blog post: it has a clearer argumentative spine, better transitions from mechanism to experimental design, and more genuine technical intuition about what each ablation isolates. Draft A is competent but feels more like a structured repo tour, with flatter prose and more direct brief mirroring; B does a better job explaining why the exact-SVD oracle, normalization choice, and overshoot A/B matter scientifically. On publishability, B is the one a senior ML researcher would more plausibly read through end to end."
+    }
+  ]
+}
