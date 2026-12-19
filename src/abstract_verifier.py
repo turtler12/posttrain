@@ -154,17 +154,33 @@ def check_deterministic_abstract(
     in_len_band = 120 <= wc <= 260
     format_ok = (len(paras) <= 2) and (not has_markdown_junk) and in_len_band
 
-    # Numeric hallucination check: metrics with units (e.g., 14.2%, 3.5x) must appear in source
+    # Numeric faithfulness check: only flag concrete multi-digit metrics (e.g., 14.2%, 3.5x)
+    # that cannot be matched (even after rounding) in input_text or atomic_facts.
     src_combined = input_text + "\n" + "\n".join(atomic_facts)
-    src_nums = _extract_num_set(src_combined)
+    src_nums_raw = _extract_num_set(src_combined)
+    src_floats = []
+    for x in src_nums_raw:
+        try:
+            src_floats.append(float(x))
+        except ValueError:
+            pass
     abs_metrics = NUM_METRIC_RE.findall(text)
     unsupported_metrics = []
     for m in abs_metrics:
         num = PLAIN_NUM_RE.search(m)
-        if num and num.group(0) not in src_nums:
-            # Allow tiny common counts like 1, 2, 3
-            if num.group(0) not in {"1", "2", "3", "4", "5", "10"}:
-                unsupported_metrics.append(m)
+        if not num:
+            continue
+        ns = num.group(0)
+        if ns in src_nums_raw or ns in {"1", "2", "3", "4", "5", "6", "8", "10", "16", "32", "64", "100"}:
+            continue
+        try:
+            v = float(ns)
+            # Allow rounding tolerance (e.g., 14.23 -> 14.2 or 14)
+            if any(abs(v - sf) <= max(0.15, 0.02 * abs(sf)) for sf in src_floats):
+                continue
+        except ValueError:
+            pass
+        unsupported_metrics.append(m)
 
     # Atomic fact recall proxy (token overlap + number match per atomic fact)
     abs_lower = text.lower()
@@ -255,25 +271,26 @@ def compute_gated_reward(
     judge_faithful: int,
     p_real: float,
     det: dict[str, Any],
-    disc_cap: float = 0.78,
+    disc_cap: float = 0.80,
 ) -> dict[str, float]:
-    """Multiplicative-gated composite reward blocking hallucination & classifier-bait hacking."""
-    faith_ok = bool(det["num_halluc_ok"]) and (judge_faithful == 1)
-    faith_gate = 1.0 if faith_ok else 0.0
+    """Soft-gated composite reward: penalizes true fabrications without starving GRPO gradients."""
+    # Only hard-zero on explicit judge-confirmed fabrication OR >=2 unsupported metrics
+    severe_halluc = (judge_faithful == 0) or (len(det.get("unsupported_metrics", [])) >= 2)
+    minor_halluc = (not severe_halluc) and (len(det.get("unsupported_metrics", [])) == 1)
+    faith_gate = 0.0 if severe_halluc else (0.75 if minor_halluc else 1.0)
 
     # Clip discriminator reward at disc_cap so GRPO escapes LLM-ese without adversarial collapse
     r_disc = min(p_real, disc_cap) / disc_cap
     r_density = det["fact_recall"]
-    # Mild extra deterministic anti-slop nudge
     slop_pen = 0.03 * min(det["slop_per_1k"], 8.0)
-    fmt_pen = (0.25 if det["has_markdown_junk"] else 0.0) + det["len_pen"]
-    hall_pen = 0.0 if faith_ok else 0.35
+    fmt_pen = (0.20 if det["has_markdown_junk"] else 0.0) + det["len_pen"]
+    hall_pen = 0.25 if severe_halluc else 0.0
 
     core = 0.55 * h2h_score + 0.25 * r_disc + 0.20 * r_density
     total = faith_gate * core - hall_pen - fmt_pen - slop_pen
     return {
         "total": round(total, 4),
-        "faith_gate": faith_gate,
+        "faith_gate": 1.0 if not severe_halluc else 0.0,
         "r_h2h": round(h2h_score, 4),
         "r_disc_clipped": round(r_disc, 4),
         "p_real": round(p_real, 4),

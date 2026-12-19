@@ -389,6 +389,14 @@ BENCHMARK_DESCRIPTIONS: list[dict[str, Any]] = [
             "prompt": "kv_personal: Synthesize cross-model KV-cache transfer wins (Ultravox 8B→1B, 70B→8B, Qwen3-8B→32B 2.089× TTFT) alongside honest k=4 FP32 collapse & V-splice diagnostics.\nmodded-nanogpt: Explain exact SVD spectral maps (affine, y-clip, overshoot) and Chebyshev x-clips inside Muon without fabricating unlogged loss curves.",
         },
     },
+    {
+        "key": "abstract_grpo",
+        "name": "Abstract Temporal Benchmark (Nov–Dec 2026 arXiv)",
+        "sample_size": "n = 50 papers",
+        "role": "Abstract GRPO",
+        "judge": "gpt-5.4 (unseen AB/BA)",
+        "description": "Strictly temporally held-out Nov–Dec 2026 arXiv ML papers (post-cutoff) with 3-mix inputs synthesized from Methods & Experiments only; evaluates head-to-head WR vs. Claude Sonnet 5.5 (best prompt) and Real-Author Parity vs. the published abstract.",
+    },
 ]
 
 MODEL_META: dict[str, dict[str, Any]] = {
@@ -406,7 +414,11 @@ MODEL_META: dict[str, dict[str, Any]] = {
     "opd_hybrid_v2_prompted": {"label": "Hybrid OPD v2 (+Prompt v1)", "tag": "Post-Train", "effort": "0.25", "order": 12},
     "opd_comm_v3": {"label": "Cross-Model OPD v3", "tag": "Best", "effort": "0.25", "order": 13},
     "opd_comm_v3_comm": {"label": "Cross-Model OPD v3 (+v2)", "tag": "Best", "effort": "0.25", "order": 14},
-    "frontier_claude_sonnet_5_5": {"label": "Claude Sonnet 5.5", "tag": "Frontier", "effort": "—", "order": 15},
+    "grpo_r1": {"label": "GRPO Run 1 (R_disc v1)", "tag": "GRPO", "effort": "0.15", "order": 15},
+    "grpo_r2": {"label": "GRPO Run 2 (R_disc v2)", "tag": "GRPO", "effort": "0.15", "order": 16},
+    "abstract_opd_v1": {"label": "Abstract OPD v1", "tag": "GRPO", "effort": "0.15", "order": 17},
+    "grpo_r3": {"label": "GRPO Run 3 (OPD→GRPO)", "tag": "GRPO", "effort": "0.15", "order": 18},
+    "frontier_claude_sonnet_5_5": {"label": "Claude Sonnet 5.5", "tag": "Frontier", "effort": "—", "order": 20},
 }
 
 
@@ -453,8 +465,16 @@ def _collect_benchmark_results() -> dict[str, Any]:
     ah_dir = ext_dir / "arena_hard"
     lbw_dir = ext_dir / "longbench_write"
     repo_dir = ext_dir / "repo_to_blog"
+    grpo_eval_data = _read_json_safe(ROOT / "outputs" / "grpo" / "temporal_eval_summary.json")
+    grpo_by_name: dict[str, dict[str, Any]] = {}
+    grpo_n = int(grpo_eval_data.get("n", 50)) if grpo_eval_data else 50
+    if grpo_eval_data and isinstance(grpo_eval_data.get("models"), list):
+        for gm in grpo_eval_data["models"]:
+            gname = gm.get("name")
+            if gname and gname != "real_published":
+                grpo_by_name[gname] = gm
 
-    discovered: set[str] = set()
+    discovered: set[str] = set(grpo_by_name.keys())
     for folder, suffix in [
         (test_dir, "_eval.json"),
         (wb_dir, "_eval.json"),
@@ -591,6 +611,28 @@ def _collect_benchmark_results() -> dict[str, Any]:
                 "raw_wr_vs_base": 0.500 if name == "base_inkling_2_mini" else (repo_pw.get("raw_win_rate") if repo_pw else None),
             }
 
+        # 6. Abstract Temporal GRPO Benchmark (Nov-Dec 2026 arXiv, n=50)
+        gm = grpo_by_name.get(name)
+        abs_block = None
+        if gm:
+            wr_f = gm.get("wr_vs_frontier")
+            par_r = gm.get("parity_vs_real")
+            se_f = round(((max(0.0, wr_f * (1.0 - wr_f))) / max(grpo_n, 1)) ** 0.5, 4) if isinstance(wr_f, (int, float)) else None
+            se_p = round(((max(0.0, par_r * (1.0 - par_r))) / max(grpo_n, 1)) ** 0.5, 4) if isinstance(par_r, (int, float)) else None
+            abs_block = {
+                "wr_vs_frontier": wr_f,
+                "se_vs_frontier": se_f,
+                "wlt_vs_frontier": gm.get("wlt_vs_frontier"),
+                "parity_vs_real": par_r,
+                "se_parity": se_p,
+                "wr_vs_real": gm.get("wr_vs_real"),
+                "unseen_p_real": gm.get("unseen_p_real"),
+                "hallucination_rate": gm.get("hallucination_rate"),
+                "fact_recall": gm.get("fact_recall"),
+                "avg_slop_per_1k": gm.get("avg_slop_per_1k"),
+                "avg_words": gm.get("avg_words"),
+            }
+
         rows.append(
             {
                 "id": name,
@@ -602,6 +644,7 @@ def _collect_benchmark_results() -> dict[str, Any]:
                 "arena_hard": ah_block,
                 "longbench_write": lbw_block,
                 "repo_to_blog": repo_block,
+                "abstract_grpo": abs_block,
             }
         )
 
@@ -684,8 +727,11 @@ def get_grpo_metrics():
         "status": _read_json_safe(grpo_dir / "pipeline_status.json") or {"phase": "initializing", "detail": "Waiting for pipeline..."},
         "preflight": _read_json_safe(grpo_dir / "preflight.json"),
         "sft_warm": _read_json_safe(grpo_dir / "sft_warm_manifest.json"),
+        "sft_v1": _read_json_safe(ROOT / "outputs" / "checkpoints" / "sft_v1_manifest.json"),
+        "opd_warm": _read_json_safe(grpo_dir / "abstract_opd_v1_manifest.json"),
         "run1": _read_json_safe(grpo_dir / "grpo_r1_manifest.json"),
         "run2": _read_json_safe(grpo_dir / "grpo_r2_manifest.json"),
+        "run3": _read_json_safe(grpo_dir / "grpo_r3_manifest.json"),
         "eval_summary": _read_json_safe(grpo_dir / "temporal_eval_summary.json"),
     }
     return JSONResponse(content=payload, headers={"Cache-Control": "no-store"})

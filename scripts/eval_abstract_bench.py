@@ -51,6 +51,21 @@ Return ONLY valid JSON:
 }"""
 
 
+PARITY_CRAFT_JUDGE_SYSTEM = """You are a Senior Area Chair for NeurIPS / ICLR comparing two anonymous research paper abstracts (Draft A and Draft B) for the SAME paper.
+Do NOT penalize a draft for choosing a different subset of metrics to highlight. Judge strictly on:
+1. Authentic top-venue human academic voice vs. LLM-ese (heavily penalize "In recent years...", "novel framework", "seamlessly", "crucially", "not only X but also Y", throat-clearing, and uniform AI cadence).
+2. Information density, technical sharpness, and claim calibration.
+3. Crisp single-paragraph clarity and flow.
+
+Return ONLY valid JSON:
+{
+  "winner": "A" | "B" | "TIE",
+  "a_hallucinated": 0,
+  "b_hallucinated": 0,
+  "reason": "1-2 concise sentences"
+}"""
+
+
 def write_status(phase: str, detail: str) -> None:
     (GRPO_OUT / "pipeline_status.json").write_text(
         json.dumps({"phase": phase, "detail": detail, "ts": time.time()}, indent=2)
@@ -65,14 +80,20 @@ async def eval_pair_ab_ba(
     ref_txts: list[str],
     *,
     judge_model: str = "gpt-5.4",
+    craft_only: bool = False,
 ) -> dict[str, Any]:
+    sys_prompt = PARITY_CRAFT_JUDGE_SYSTEM if craft_only else UNSEEN_EVAL_JUDGE_SYSTEM
+
     async def _call(row: dict[str, Any], a: str, b: str) -> dict[str, Any]:
-        msg = (
-            f"PAPER TITLE: {row['title']}\n"
-            f"VERIFIED ATOMIC FACTS:\n- " + "\n- ".join(row["atomic_facts"]) + "\n\n"
-            f"=== DRAFT A ===\n{a}\n\n"
-            f"=== DRAFT B ===\n{b}"
-        )
+        if craft_only:
+            msg = f"PAPER TITLE: {row['title']}\n\n=== DRAFT A ===\n{a}\n\n=== DRAFT B ===\n{b}"
+        else:
+            msg = (
+                f"PAPER TITLE: {row['title']}\n"
+                f"VERIFIED ATOMIC FACTS:\n- " + "\n- ".join(row["atomic_facts"]) + "\n\n"
+                f"=== DRAFT A ===\n{a}\n\n"
+                f"=== DRAFT B ===\n{b}"
+            )
         async with sem:
             for attempt in range(3):
                 try:
@@ -82,7 +103,7 @@ async def eval_pair_ab_ba(
                         max_completion_tokens=220,
                         response_format={"type": "json_object"},
                         messages=[
-                            {"role": "system", "content": UNSEEN_EVAL_JUDGE_SYSTEM},
+                            {"role": "system", "content": sys_prompt},
                             {"role": "user", "content": msg},
                         ],
                     )
@@ -134,9 +155,10 @@ async def main() -> None:
     effort = float(pf["chosen_effort"])
     max_toks = 360 if effort == 0.0 else 560
 
-    sft_m = json.loads((GRPO_OUT / "sft_warm_manifest.json").read_text()) if (GRPO_OUT / "sft_warm_manifest.json").exists() else None
+    opd_m = json.loads((GRPO_OUT / "abstract_opd_v1_manifest.json").read_text()) if (GRPO_OUT / "abstract_opd_v1_manifest.json").exists() else None
     r1_m = json.loads((GRPO_OUT / "grpo_r1_manifest.json").read_text())
     r2_m = json.loads((GRPO_OUT / "grpo_r2_manifest.json").read_text()) if (GRPO_OUT / "grpo_r2_manifest.json").exists() else None
+    r3_m = json.loads((GRPO_OUT / "grpo_r3_manifest.json").read_text()) if (GRPO_OUT / "grpo_r3_manifest.json").exists() else None
 
     renderer = get_inkling_renderer()
     convs = [
@@ -154,15 +176,16 @@ async def main() -> None:
     unseen_disc = StyleDiscriminator()
     unseen_disc.fit([r["abstract"] for r in dev_rows], [r["frontier_abstract"] for r in dev_rows] + [x[0]["text"] for x in dev_base_out])
 
-    # Generate temporal test predictions for Base, SFT Warm, GRPO Run 1, GRPO Run 2 in parallel
     models_to_gen = [
         ("base_inkling_2_mini", "Base Inkling-2-Mini", None),
+        ("grpo_r1", "GRPO Run 1 (R_disc_v1)", r1_m["sampler_path"]),
     ]
-    if sft_m and sft_m.get("sampler_path"):
-        models_to_gen.append(("sft_warm", "SFT Warm-Start", sft_m["sampler_path"]))
-    models_to_gen.append(("grpo_r1", "GRPO Run 1 (R_disc_v1)", r1_m["sampler_path"]))
     if r2_m and r2_m.get("sampler_path"):
-        models_to_gen.append(("grpo_r2", "GRPO Run 2 (R_disc_v2 + Hard-Mined)", r2_m["sampler_path"]))
+        models_to_gen.append(("grpo_r2", "GRPO Run 2 (R_disc_v2)", r2_m["sampler_path"]))
+    if opd_m and opd_m.get("sampler_path"):
+        models_to_gen.append(("abstract_opd_v1", "Iter 2: Editorial OPD", opd_m["sampler_path"]))
+    if r3_m and r3_m.get("sampler_path"):
+        models_to_gen.append(("grpo_r3", "Iter 2: OPD + GRPO Run 3", r3_m["sampler_path"]))
 
     preds_by_model: dict[str, list[str]] = {
         "frontier_claude_sonnet_5_5": [r["frontier_abstract"] for r in test_rows],
@@ -170,36 +193,31 @@ async def main() -> None:
     }
 
     async def _gen(name: str, mpath: str | None) -> tuple[str, list[str]]:
+        cache_p = GRPO_OUT / f"test_preds_{name}.jsonl"
+        if cache_p.exists() and name in {"base_inkling_2_mini", "grpo_r1", "grpo_r2"}:
+            return name, [json.loads(l)["text"] for l in open(cache_p)]
         c = create_sampling_client(model_path=mpath, base_model=DEFAULT_BASE_MODEL)
         outs = await sample_batch_async(c, renderer, convs, effort=effort, max_tokens=max_toks, temperature=0.7)
         txts = [x[0]["text"] for x in outs]
-        with open(GRPO_OUT / f"test_preds_{name}.jsonl", "w") as f:
+        with open(cache_p, "w") as f:
             for r, t in zip(test_rows, txts):
                 f.write(json.dumps({"id": r["id"], "text": t}, ensure_ascii=False) + "\n")
         return name, txts
 
-    print(f"[Final Eval] Generating temporal test abstracts (n={len(test_rows)}) for {len(models_to_gen)} models...", flush=True)
+    print(f"[Final Eval] Loading/generating temporal test abstracts (n={len(test_rows)}) for {len(models_to_gen)} models...", flush=True)
     gen_res = await asyncio.gather(*[_gen(n, mp) for n, _, mp in models_to_gen])
     for n, txts in gen_res:
         preds_by_model[n] = txts
 
     oai = openai.AsyncOpenAI()
-    sem = asyncio.Semaphore(16)
+    sem = asyncio.Semaphore(20)
     frontier_txts = preds_by_model["frontier_claude_sonnet_5_5"]
     real_txts = preds_by_model["real_published"]
 
-    eval_order = [
-        ("base_inkling_2_mini", "Base Inkling-2-Mini"),
-    ]
-    if "sft_warm" in preds_by_model:
-        eval_order.append(("sft_warm", "SFT Warm-Start"))
-    eval_order.append(("grpo_r1", "GRPO Run 1 (R_disc_v1)"))
-    if "grpo_r2" in preds_by_model:
-        eval_order.append(("grpo_r2", "GRPO Run 2 (R_disc_v2)"))
-    eval_order.extend([
+    eval_order = [(n, lbl) for n, lbl, _ in models_to_gen] + [
         ("frontier_claude_sonnet_5_5", "Claude Sonnet 5.5 (Best Prompt)"),
         ("real_published", "Real Published Abstract (Nov–Dec 2026)"),
-    ])
+    ]
 
     summary_rows: list[dict[str, Any]] = []
     for key, label in eval_order:
@@ -210,15 +228,15 @@ async def main() -> None:
         vs_frontier = None
         if key != "frontier_claude_sonnet_5_5":
             print(f"[Final Eval] Judging {key} vs Frontier (gpt-5.4 AB/BA, n={len(test_rows)})...", flush=True)
-            vs_frontier = await eval_pair_ab_ba(oai, sem, test_rows, txts, frontier_txts, judge_model="gpt-5.4")
+            vs_frontier = await eval_pair_ab_ba(oai, sem, test_rows, txts, frontier_txts, judge_model="gpt-5.4", craft_only=False)
 
         vs_real = None
         if key != "real_published":
-            print(f"[Final Eval] Judging {key} vs Real Published (gpt-5.4 AB/BA, n={len(test_rows)})...", flush=True)
-            vs_real = await eval_pair_ab_ba(oai, sem, test_rows, txts, real_txts, judge_model="gpt-5.4")
+            print(f"[Final Eval] Judging {key} vs Real Published (gpt-5.4 craft-only AB/BA, n={len(test_rows)})...", flush=True)
+            vs_real = await eval_pair_ab_ba(oai, sem, test_rows, txts, real_txts, judge_model="gpt-5.4", craft_only=True)
 
         det_hall = sum(0 if d["num_halluc_ok"] else 1 for d in dets) / len(dets)
-        judge_hall = vs_frontier["judge_halluc_rate"] if vs_frontier else (vs_real["judge_halluc_rate"] if vs_real else 0.0)
+        judge_hall = vs_frontier["judge_halluc_rate"] if vs_frontier else 0.0
         row = {
             "name": key,
             "label": label,

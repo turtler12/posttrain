@@ -59,20 +59,23 @@ def co_evolve_disc_v2() -> tuple[Path, list[str], dict[str, str]]:
     base_negs = [json.loads(l)["text"] for l in open(GRPO_OUT / "train_base_negatives.jsonl")]
     r1_log_path = GRPO_OUT / "grpo_r1_rollouts.jsonl"
     r1_rollouts = [json.loads(l) for l in open(r1_log_path)] if r1_log_path.exists() else []
+    opd_log_path = GRPO_OUT / "abstract_opd_v1_rollouts.jsonl"
+    opd_rollouts = [json.loads(l) for l in open(opd_log_path)] if opd_log_path.exists() else []
 
     r1_texts = [x["text"] for x in r1_rollouts if len(x.get("text", "").split()) >= 80]
+    opd_texts = [x["text"] for x in opd_rollouts if len(x.get("text", "").split()) >= 80]
     real_tr = [r["abstract"] for r in train_rows]
-    # Negatives = frontier + base + Run 1 policy rollouts (capped to balance classes)
-    llm_tr = [r["frontier_abstract"] for r in train_rows] + base_negs + r1_texts[-220:]
+    # Negatives = frontier + base + Run 1 + OPD rollouts (capped to balance classes)
+    llm_tr = [r["frontier_abstract"] for r in train_rows] + base_negs + r1_texts[-140:] + opd_texts[-140:]
 
     disc_v2 = StyleDiscriminator()
     disc_v2.fit(real_tr, llm_tr)
     dev_real = [r["abstract"] for r in dev_rows]
-    dev_llm = [r["frontier_abstract"] for r in dev_rows] + r1_texts[:30]
+    dev_llm = [r["frontier_abstract"] for r in dev_rows] + (opd_texts[:30] or r1_texts[:30])
     auroc_v2 = disc_v2.evaluate_auroc(dev_real, dev_llm)
-    disc_v2_path = GRPO_OUT / "disc_v2.joblib"
+    disc_v2_path = GRPO_OUT / ("disc_v3.joblib" if opd_texts else "disc_v2.joblib")
     disc_v2.save(disc_v2_path)
-    print(f"[Co-Evolve] R_disc_v2 trained with {len(r1_texts[-220:])} Run-1 negatives -> dev AUROC={auroc_v2:.4f}", flush=True)
+    print(f"[Co-Evolve] {disc_v2_path.name} trained with {len(r1_texts[-140:])} R1 + {len(opd_texts[-140:])} OPD negatives -> dev AUROC={auroc_v2:.4f}", flush=True)
 
     # Mine hard prompts (lowest avg H2H or lowest fact_recall in Run 1) & cache Run 1 self-play opponents
     by_pid: dict[str, list[dict[str, Any]]] = {}
@@ -117,7 +120,8 @@ async def run_grpo(args: argparse.Namespace) -> None:
     if args.init_state_path:
         print(f"[{args.run_name}] Resuming LoRA from {args.init_state_path} | disc={disc_path.name} | effort={effort}", flush=True)
         tc = sc.create_training_client_from_state(args.init_state_path).result()
-        ref_client = sc.create_sampling_client(base_model=DEFAULT_BASE_MODEL)
+        # Anchor KL to the starting checkpoint (e.g. OPD warm-start) rather than weak base!
+        ref_client = tc.save_weights_and_get_sampling_client().result()
     elif sft_manifest_path.exists():
         sft_manifest = json.loads(sft_manifest_path.read_text())
         ref_client = sc.create_sampling_client(model_path=sft_manifest["sampler_path"])
