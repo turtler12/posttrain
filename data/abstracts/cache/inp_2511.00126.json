@@ -1,0 +1,13 @@
+{
+  "input_text": "This paper tackles the challenge of predicting ego-vehicle trajectories in complex urban driving by dynamically selecting the best model from a diverse expert ensemble. The problem is framed as a meta-learning gating task where a gating function chooses among three experts: a physics-based LSTM-KF, a Transformer-based GameFormer, and a scene-conditioned Transformer specialized for long-tail scenarios. The authors introduce a 36-dimensional meta-feature vector that includes model uncertainty (via MC Dropout), input stability under perturbations, and physics violation rates, which serve as internal signals to guide expert selection. Instead of regression or classification, the gating function is trained using a pairwise ranking loss to better handle class imbalance and calibration issues. Experiments on the nuPlan-mini dataset with 1,287 scenes show that the best single expert (GameFormer) achieves an FDE of 2.835 m, while an oracle selector could reduce this to 2.371 m, revealing a 16.4% potential improvement. The proposed gating system closes 57.8% of this oracle gap by effectively leveraging meta-features and ranking-based gating. The hybrid gating architecture also incorporates an LLM supervisor for semantic overrides in high-risk cases. This approach demonstrates that dynamic model selection based on internal expert signals can substantially improve trajectory prediction accuracy beyond monolithic models.",
+  "atomic_facts": [
+    "The task is ego-vehicle trajectory prediction over a 4.0 s future horizon with 2.0 s observation history.",
+    "The expert ensemble consists of 3 models: LSTM-KF (FDE 8.12 m), GameFormer (FDE 2.84 m), and scene-conditioned Transformer (FDE 7.07 m).",
+    "The oracle selector achieves an FDE of 2.371 m compared to the best single expert GameFormer at 2.835 m, revealing a 0.464 m (16.4%) oracle gap.",
+    "Meta-features include model uncertainty from 8 MC Dropout passes, input stability under perturbations, and physics violation rates for acceleration > 8 m/s² or curvature > 0.5.",
+    "The gating function is trained using pairwise ranking loss instead of regression or classification to handle class imbalance and calibration issues.",
+    "The gating system closes 57.8% of the oracle gap on the nuPlan-mini validation set with 1,287 scenes.",
+    "The hybrid gating architecture includes a ranking gate and an LLM supervisor for semantic overrides in difficult, high-risk scenarios.",
+    "The meta-feature vector has 36 dimensions combining geometric context and model-internal diagnostics."
+  ]
+}

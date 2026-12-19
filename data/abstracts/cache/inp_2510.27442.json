@@ -1,0 +1,14 @@
+{
+  "input_text": "We introduce CoMViT, a compact Vision Transformer tailored for medical imaging classification under resource constraints. Unlike standard ViTs that rely on fixed patch tokenization and heavy attention, CoMViT uses a shallow convolutional tokenizer with two 7×7 Conv2D layers and max-pooling to generate overlapping local tokens, enhancing spatial encoding. The model features 7 Transformer layers with 4 attention heads, a hidden size of 256, and MLP expansion of 2×, totaling 4.5M parameters. Attention is refined by learnable temperature scaling and diagonal masking to suppress self-attention. Instead of a static class token, learnable sequence pooling adaptively aggregates token representations. We evaluate CoMViT on the MedMNIST suite, comprising 12 diverse biomedical imaging datasets standardized to 224×224 resolution. Training uses AdamW for 300 epochs with data augmentations like RandAugment, Mixup, and CutMix. CoMViT achieves top-1 accuracy averaging 84.5%, outperforming ResNet-50 (82.1%) and matching MedViT-Tiny (84.0%) with less than half the parameters. On TissueMNIST, CoMViT leads among tiny models with 69.8% accuracy, surpassing DeiT-Tiny and PiT-Tiny while maintaining lower complexity. Grad-CAM visualizations confirm that CoMViT localizes clinically relevant regions across modalities, demonstrating interpretability. Overall, CoMViT balances accuracy, efficiency, and interpretability, making it a strong, scalable backbone for low-resource medical image classification tasks.",
+  "atomic_facts": [
+    "CoMViT uses a shallow convolutional tokenizer with two 7×7 Conv2D layers followed by a 3×3 max-pooling layer.",
+    "The Transformer encoder has 7 layers, hidden size of 256, 4 attention heads, and MLP expansion of 2×, totaling 4.5 million parameters.",
+    "Attention mechanism includes learnable temperature scaling and diagonal masking to suppress self-attention.",
+    "Final token aggregation is done via learnable sequence pooling instead of a static CLS token.",
+    "CoMViT was trained on MedMNIST, a suite of 12 biomedical imaging datasets standardized to 224×224 resolution.",
+    "Training used AdamW optimizer for 300 epochs with learning rate 1.1×10^-4, cosine decay, warm-up, cooldown, and augmentations like RandAugment, Mixup (α=0.8), and CutMix (α=1.0).",
+    "CoMViT achieved an average top-1 accuracy of 84.5% on MedMNIST, outperforming ResNet-50 (82.1%) and matching MedViT-Tiny (84.0%) with fewer parameters.",
+    "On TissueMNIST, CoMViT achieved 69.8% accuracy, leading among tiny models and surpassing DeiT-Tiny (59.5%) and PiT-Tiny (62.1%).",
+    "Grad-CAM visualizations show CoMViT accurately localizes pathology-relevant regions across diverse medical imaging modalities."
+  ]
+}

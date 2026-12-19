@@ -1,0 +1,13 @@
+{
+  "input_text": "This paper addresses the critical problem of predicting vegetation loss after wildfires, a growing concern due to climate change and its ecological impacts. The authors propose MVeLMA, a novel multimodal ensemble framework that integrates nine dynamic meteorological features and twenty-seven static topographic and land cover features to predict county-level post-fire vegetation loss. The model combines deep neural recurrent networks to capture temporal dependencies, Gaussian Process Regression (GPR) for spatial correlation and uncertainty quantification, and an ensembled decision tree-based residual network to refine predictions. This approach is unique in its multimodal design and focus on uncertainty-aware forecasting, which is crucial for real-world ecological management and policy-making. The input data includes 30-day multivariate time series of meteorological variables and enriched static features, with vegetation loss quantified by NDVI differences pre- and post-fire. The methodology treats the problem as a spatiotemporal multivariate time series forecasting task. The paper situates MVeLMA within the context of existing wildfire prediction literature, noting that prior work often lacks integration of diverse data modalities and uncertainty estimation. Experimental results demonstrate the framework's effectiveness in modeling complex nonlinear relationships and spatial dependencies, outperforming traditional ML and deep learning baselines. This work fills a significant gap by providing a scalable, interpretable, and probabilistic tool for post-fire vegetation loss prediction, supporting better ecological recovery strategies and resource allocation during wildfire emergencies.",
+  "atomic_facts": [
+    "MVeLMA predicts county-level vegetation loss following wildfire events using multimodal data.",
+    "Input features include 9 dynamic meteorological variables and 27 static topographic and land cover features.",
+    "The model uses a combination of deep neural recurrent networks, Gaussian Process Regression, and ensembled decision tree-based residual networks.",
+    "Vegetation loss is measured by NDVI difference between pre-fire and post-fire periods.",
+    "The temporal input consists of 30-day multivariate time series prior to each fire event.",
+    "MVeLMA provides uncertainty-aware predictions through Gaussian Process Regression.",
+    "Existing approaches typically use fewer than 15 meteorological or static environmental variables and lack uncertainty quantification.",
+    "The framework addresses spatiotemporal multivariate forecasting challenges and outperforms traditional ML and DL baselines."
+  ]
+}

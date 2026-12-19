@@ -1,0 +1,32 @@
+[
+  {
+    "id": "c1",
+    "dimension": "Concrete technical grounding (brief-specific numbers/mechanisms)",
+    "criterion": "The post states the specific intervention from the paper: that the Golden Gate Bridge feature (identified as 34M/31164353) was clamped/amplified to about 10x its maximum activation value. It also names Claude 3 Sonnet as the model and describes the feature as a specific combination of neurons that fires on both text mentions and images of the bridge. Missing the 10x figure, the model name, or the text-and-image detail fails."
+  },
+  {
+    "id": "c2",
+    "dimension": "Mechanism / WHY (what this is NOT)",
+    "criterion": "The post explicitly distinguishes the technique from all three alternatives: (a) asking the model verbally to role-play, (b) a system prompt prepending text that tells it to act like a bridge, and (c) traditional fine-tuning on extra data, which it characterizes as creating a new black box that tweaks the old one. It then positions the method as a precise, surgical change to internal activations. Omitting any one of the three alternatives or the 'surgical internal activations' contrast fails."
+  },
+  {
+    "id": "c3",
+    "dimension": "Concrete demo evidence from the brief",
+    "criterion": "The post includes at least three of the specific Golden Gate Claude behaviors from the brief: (1) spending $10 means driving across the bridge and paying the toll, (2) a love story about a car eager to cross its beloved bridge on a foggy day, (3) when asked what it imagines it looks like, it says it looks like the Golden Gate Bridge. It also notes that the bridge appears in most replies even when irrelevant. Vague claims like 'it talks about the bridge a lot' without examples fail."
+  },
+  {
+    "id": "c4",
+    "dimension": "Limitations, caveats and honest framing",
+    "criterion": "The post states that this is a research demonstration only and may behave in unexpected or jarring ways. It also handles the time-limited availability honestly: the demo was live only about 24 hours and is now offline, with readers pointed to the paper or mapping-mind post. It frames the result as increasing confidence that researchers are beginning to understand LLMs, not as proof that they fully do. Claiming full understanding, or omitting both the caveat and the offline/limited status, fails."
+  },
+  {
+    "id": "c5",
+    "dimension": "Non-generic opening and safety-implication payoff",
+    "criterion": "The post opens directly with the concrete context (the Tuesday interpretability paper, mapping Claude 3 Sonnet's inner workings, or the Golden Gate feature itself) with no throat-clearing about the 'rapidly evolving AI landscape' or similar. Near the end it ties the technique to safety-relevant features (dangerous code, criminal activity, deception) and hedges the claim with 'with further research' or similar. Both the direct opening and the hedged safety tie-in are required."
+  },
+  {
+    "id": "c6",
+    "dimension": "Structure, pacing and authentic voice",
+    "criterion": "The post is a compact explainer of roughly 400-650 words in flowing prose paragraphs, with no repetitive bullet-list templates, emoji, or hype adjectives such as 'revolutionary', 'groundbreaking' or 'game-changing'. It moves in a clear order: context, feature, dial it up, examples, how to try it, why it matters, safety. The voice is direct and lightly playful, as a researcher team's announcement, and it links to the paper or blog. Heavy listicle formatting, marketing hype, or large deviations from the length range fail."
+  }
+]

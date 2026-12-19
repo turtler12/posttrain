@@ -1,0 +1,13 @@
+{
+  "input_text": "- Problem: Understanding population responses to misinformation is crucial but real-world experiments are impractical and ethically challenging.\n- Method: Developed an agent-based simulation using Large Language Models (LLMs) to model responses to misinformation headlines.\n- Agent Personas: 8 personas spanning 5 professions (military, college students, retired persons, industrial workers, financial analysts) and 3 mental schemas (conspiracy-believer, conspiracy-susceptible, normal).\n- Dataset: Misinfo Reaction Frames corpus with 2,132 news headlines fact-checked and annotated by 63 human annotators for perceived veracity, emotional response, and sharing propensity.\n- Results GPT: GPT agents detect misinformation well; neutral (normal) agents align best with human judgments; 6/8 GPT agents outperform humans with >63% accuracy; conspiracy personas show lower agreement and more misinformation acceptance.\n- Results LLaMA: LLaMA agents show greater variance and less alignment with humans; 5/8 outperform humans but overall less consistent than GPT; mental schemas influence responses more than professions.\n- Observations: Mental schemas impact misinformation interpretation more than professional background; GPT agents have lower inter-agent variance and better human alignment; simulated agents cluster around moderate sharing likelihood unlike humans.\n- Implication: LLM-generated agents, especially GPT-based, can serve as proxies to study misinformation dynamics and test interventions in complex social systems.",
+  "atomic_facts": [
+    "Agent personas include 5 professions and 3 mental schemas for a total of 8 distinct personas.",
+    "The Misinfo Reaction Frames corpus contains 2,132 news headlines with binary misinformation labels.",
+    "63 human annotators provided perceived veracity, emotional response, and sharing likelihood ratings per headline.",
+    "Six out of eight GPT-generated agents achieved over 63% accuracy in identifying misinformation, outperforming humans.",
+    "GPT 'normal' (neutral) agents showed the highest agreement with human annotators in misinformation detection.",
+    "Agreement between conspiracy and susceptible GPT agents was 0.53, and between conspiracy and normal was 0.33.",
+    "LLaMA-generated agents exhibited greater variance and less alignment with human judgments compared to GPT agents.",
+    "Mental schemas influenced misinformation interpretation more strongly than professional background across both LLM models."
+  ]
+}

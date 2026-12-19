@@ -5,6 +5,7 @@ __pycache__/
 *.pyc
 .DS_Store
 data/raw/
+data/benchmarks/repos/
 outputs/
 checkpoints/
 *.log

@@ -1,0 +1,13 @@
+{
+  "input_text": "SpecAttn is a novel framework designed to accelerate inference in large language models (LLMs) by leveraging dynamic sparse attention. It combines a lightweight draft model and a high-capacity verifier model to selectively attend to important tokens, reducing the quadratic complexity of dense attention. The method first maps layers between the draft and verifier models using KL divergence of attention patterns, then selects tokens via a sorting-free top-p nucleus selection from the draft model's attention, and finally computes sparse attention on the verifier model attending only to these tokens. Experiments were conducted on a single NVIDIA RTX 4090 GPU using TinyLlama-1.1B as the draft model and Llama-2-7b-hf as the verifier. Perplexity was evaluated on the PG-19 dataset truncated to 2048 tokens, with 10% used for prefill and 90% for decoding. SpecAttn with p=0.95 achieved a 78.4% reduction in KV cache loading with only a 0.984 increase in perplexity (15.29% relative increase), outperforming other sparse attention methods like StreamingLLM and Quest. Speedup analysis using FlashInfer's BlockSparseAttention showed over 4x speedup for prompt length 2048 compared to full attention. Although end-to-end latency was higher due to mask generation overhead, the method shows promise for longer contexts where sparse attention gains dominate. Overall, SpecAttn balances efficiency and generation quality by dynamically pruning attention tokens during inference.",
+  "atomic_facts": [
+    "SpecAttn uses a draft model (TinyLlama-1.1B) and verifier model (Llama-2-7b-hf) for dynamic sparse attention.",
+    "Sparse attention reduces KV cache loading by up to 78.4% with p=0.95 threshold.",
+    "Perplexity increase at p=0.95 is 0.984 absolute (15.29% relative) compared to full attention perplexity of 6.435.",
+    "SpecAttn outperforms StreamingLLM (perplexity 186.242) and Quest (perplexity 7.823) sparse attention methods.",
+    "Speedup of over 4x is achieved for prompt length 2048 using sorting-free kernel and FlashInfer BlockSparseAttention.",
+    "Experiments run on a single NVIDIA RTX 4090 GPU with 24GB VRAM.",
+    "End-to-end latency is higher for SpecAttn due to mask generation time but expected to improve with longer context lengths.",
+    "Perplexity evaluation used PG-19 dataset truncated to 2048 tokens with 10% prefill and 90% decoding."
+  ]
+}

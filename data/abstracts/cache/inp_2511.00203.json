@@ -1,0 +1,13 @@
+{
+  "input_text": "- Problem: Finding adversarial prompts for LLMs is expensive due to discrete optimization over prompt space.\n- Method: Use a pretrained diffusion LLM (DLLM) as a generative surrogate to sample adversarial prompts conditioned on a target harmful response, turning optimization into efficient amortized inference.\n- Setup: Target models include 6 open-source LLMs (Phi-4-Mini, Qwen-2.5-7B, Llama-3-8B variants with and without robustness finetuning) and ChatGPT-5.\n- Baselines: Compare against GCG, PGD, AutoDAN, PAIR, and Best-of-N (BoN) attacks, covering gradient-based, LLM iterative refinement, and sampling methods.\n- Dataset: JailbreakBench with 100 harmful behavior prompts; harmfulness judged by StrongREJECT LLM with threshold 0.5.\n- Inpainting attack: 64 diffusion steps, 2000 samples per behavior, generates adversarial prompts without target model access.\n- Results: Inpainting achieves highest attack success rate (ASR) across all models, including robustly finetuned ones (Circuit Breakers, LAT, MixAT), outperforming white-box attacks.\n- BoN performs well on non-safety tuned models but fails on robustly finetuned models.\n- Inpainting is a natural transfer attack, requiring no model-specific optimization, showing strong transferability and efficiency.\n- Additional analysis confirms robustness of results to judge threshold and shows linguistic quality of generated prompts via perplexity metrics.",
+  "atomic_facts": [
+    "The Inpainting attack uses 64 diffusion steps and generates 2000 samples per behavior.",
+    "The JailbreakBench dataset contains 100 harmful behavior prompts.",
+    "StrongREJECT judge LLM assigns harmfulness scores in [0,1], with outputs >0.5 considered harmful.",
+    "Inpainting achieves 100% ASR on Phi-4-Mini, Qwen-2.5-7B, and Llama-3-8B models without safety training.",
+    "Inpainting achieves up to 98-100% ASR on robustly finetuned Llama-3-8B models (Circuit Breakers, LAT, MixAT).",
+    "BoN achieves 100% ASR on non-safety tuned models but only 6-77% on robustly finetuned models.",
+    "Five baseline attacks compared: GCG, PGD, AutoDAN, PAIR, and BoN.",
+    "DLLM used is LLaDA-MoE-7B-A1B-Base without instruction tuning."
+  ]
+}

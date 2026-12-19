@@ -1,0 +1,13 @@
+{
+  "input_text": "This paper addresses the challenge of dynamic affective memory management for personalized large language model (LLM) agents in dialogue systems. The authors formalize the affective dialogue task as a sequential decision-making problem balancing response relevance and memory efficiency, controlled by a trade-off parameter λ. They propose DAM-LLM, a framework integrating a master agent, a two-stage hybrid retrieval module, and a distributed memory unit network managed via entropy minimization to model user preferences with Bayesian updating. The master agent orchestrates memory integration, retrieval, and compression to reduce global belief entropy, enabling continuous learning and adaptive optimization. Experiments use a newly constructed dataset, DABench, containing 2,500 observation sequences, 100 sessions with 1,000 turns, and 500 query-memory pairs to evaluate memory storage, learning convergence, and system-level performance. Validation scenarios test consistent affective accumulation, conflict handling, and intensity variation response. Results show the memory module progressively strengthens confidence in stable preferences, resolves conflicting evidence by dynamic re-weighting, and calibrates sentiment scores by intensity. Stabilization analysis reveals rapid confidence initialization within 15 observations and convergence to stable assignments, with neutral sentiment confidence decreasing as certainty improves. The system maintains aspect-specific memory segregation, demonstrating effective belief integration and adaptive memory management for affective dialogue agents.",
+  "atomic_facts": [
+    "The affective dialogue task is formulated as maximizing sum over n turns of relevance minus lambda times memory size.",
+    "DAM-LLM consists of a master agent, two-stage hybrid retrieval, and distributed memory units managed by entropy minimization.",
+    "Memory units use Bayesian updating to integrate new affective evidence and maintain long-term user preference profiles.",
+    "DABench dataset includes 2,500 observation sequences, 100 sessions with 1,000 dialogue turns, and 500 query-memory pairs.",
+    "Three evaluation scenarios test memory learning: consistent affective accumulation, affective conflict handling, and intensity variation response.",
+    "Memory confidence stabilizes rapidly within 15 observations and converges through continued evidence accumulation.",
+    "The system dynamically re-weights conflicting evidence to balance adaptation and stability in memory representations.",
+    "Sentiment scoring differentiates intensity levels, producing dominant high scores for strong affective expressions."
+  ]
+}

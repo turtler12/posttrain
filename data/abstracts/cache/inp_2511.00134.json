@@ -1,0 +1,13 @@
+{
+  "input_text": "- Study analyzes 138 Indian cities stratified by Köppen–Geiger climate classes: tropical savanna (Aw), semi-arid steppe (BSh), and humid subtropical (Cwa), further divided by population density (high/low).\n- Heat Index (HI) trends from 2003–2020 show warming clusters in arid/semi-arid northwest and central peninsular corridor; cooling in high-elevation/forested regions.\n- Vegetation metrics (fPAR, LAI, EVI) strongly influence HI variability, often more than urban intensity proxies like Night-Time Lights (NTL).\n- In semi-arid (BSh) cities, fPAR is the strongest predictor linked to HI reduction (31–48% effect), while in humid-subtropical (Cwa) cities, greening variables sometimes increase HI, especially in high-density cores.\n- Vegetation cooling effects reverse in humid, dense urban cores due to increased evapotranspiration raising near-surface humidity, increasing HI by up to 1.0–1.8°C when fPAR exceeds ~0.35.\n- Structural greening (EVI, LAI) lowers HI by 0.4–1.0°C when vegetation density passes moderate thresholds (EVI ≳ 0.3, LAI ≳ 0.1–0.3).\n- Methods include downscaling 12 km Heat Index data to 1 km resolution using regression with physical predictors, and using SHapley Additive exPlanations (SHAP) and Accumulated Local Effects (ALE) to quantify feature importance and interactions.\n- Results highlight the need for climate-sensitive urban greening strategies balancing shading, evapotranspiration, and ventilation to maximize cooling benefits and avoid humidity-induced warming in compact, humid cities.",
+  "atomic_facts": [
+    "138 Indian cities analyzed, stratified by Köppen–Geiger climate and population density",
+    "Heat Index (HI) trends from 2003–2020 show warming clusters in arid/semi-arid regions and cooling in high-elevation areas",
+    "Vegetation metrics fPAR, LAI, and EVI explain most HI spatial variability, outperforming Night-Time Lights (NTL)",
+    "In semi-arid (BSh) cities, fPAR reduces HI by 31–48%",
+    "In humid-subtropical (Cwa) high-density cores, vegetation can increase HI by up to 1.0–1.8°C when fPAR exceeds ~0.35",
+    "Structural greening lowers HI by 0.4–1.0°C when EVI ≳ 0.3 and LAI ≳ 0.1–0.3",
+    "HI data downscaled from 12 km to 1 km resolution using regression with physical predictors",
+    "SHAP and ALE methods used to quantify vegetation and urban form contributions to HI variability"
+  ]
+}

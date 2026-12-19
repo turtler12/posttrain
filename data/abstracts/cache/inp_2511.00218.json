@@ -1,0 +1,13 @@
+{
+  "input_text": "This paper introduces DM-QPMNet, a novel dual-modality fusion network designed for cell segmentation in quantitative phase microscopy (QPM). The authors leverage a single-shot QPM dataset that captures four polarized intensity images at angles 0°, 45°, 90°, and 135°, alongside a pixel-aligned quantitative phase map. The key innovation lies in processing these complementary inputs through separate encoders—one for the polarized angles and one for the phase map—before fusing their features via multi-head attention at an intermediate encoder stage. This late fusion approach contrasts with naive early concatenation and is intended to preserve modality-specific characteristics and enable content-aware feature mixing. The architecture builds on a 2D nnU-Net backbone with five encoder stages and a symmetric decoder, incorporating dual-source skip aggregation to combine modality features effectively. Experiments use 24 training and 6 test samples spanning various cell confluence levels. DM-QPMNet achieves a mean Dice score of 0.888 ± 0.026 and IoU of 0.799 ± 0.040, outperforming a monolithic 5-channel nnU-Net baseline (Dice 0.863 ± 0.026, IoU 0.782 ± 0.041) and significantly surpassing single-modality models. Ablation studies confirm the importance of multi-head attention fusion at stage 2, with alternative fusion strategies yielding lower accuracy. Leave-one-out analysis of polarization angles shows no single angle dominates performance, underscoring the value of angular diversity. Qualitative results demonstrate robust segmentation across high, medium, and low cell densities. Overall, DM-QPMNet provides a reproducible and effective framework for leveraging dual-modality QPM data to improve cell segmentation accuracy.",
+  "atomic_facts": [
+    "The dataset includes four polarized intensity images at 0°, 45°, 90°, and 135° plus one quantitative phase map.",
+    "Training used 24 samples and testing used 6 samples covering high, medium, and low confluence regimes.",
+    "DM-QPMNet uses separate encoders for angles and phase, fusing features at encoder stage 2 via multi-head attention.",
+    "DM-QPMNet achieves mean Dice 0.888 ± 0.026 and IoU 0.799 ± 0.040 on test samples.",
+    "A monolithic 5-channel nnU-Net baseline achieves Dice 0.863 ± 0.026 and IoU 0.782 ± 0.041.",
+    "Single-modality models perform worse: angles-only Dice 0.857 ± 0.084, phase-only Dice 0.472 ± 0.246.",
+    "Fusion ablation shows multi-head attention at stage 2 outperforms concatenation (+1% Dice) and cross-gating (-1.5% Dice).",
+    "Leave-one-out angle ablation reveals no single polarization angle is critical; all contribute similarly to performance."
+  ]
+}

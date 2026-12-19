@@ -1,0 +1,13 @@
+{
+  "input_text": "Problem: Large Language Model (LLM) agent serving suffers from prefix-cache thrashing under high traffic surges, causing severe latency inflation and throughput collapse. Core Method: The paper models session queues with prefix caching, analyzing stability thresholds under FCFS admission and LRU eviction. It proposes session concurrency caps, shedding, and pausing as admission control to prevent collapse. Key Baselines & Datasets: Experiments use synthetic workloads with 2,000 initial tokens plus 650 tokens per turn, replaying 500 SWE-bench Verified trajectories, and real LLM engines including SGLang (Qwen2.5-7B), vLLM, Llama-3.1-8B, and TP4 Qwen2.5-32B on GPUs (A100, A40, H200). Quantitative Results: Surges above the reference arrival rate λ_ref cause persistent thrashing and ≥20× latency inflation (e.g., median latency 1,571s vs. 58.6s capped at 1.35×λ_ref). Collapse occurred in all 30/30 runs across setups and GPUs during 1-minute surges. Post-surge recovery occurs only below ~0.80×λ_ref; localized stability boundary is 1.0055×λ_ref (95% CI [0.9709,1.0371]), matching theoretical deep-queue capacity μ_*λ_ref=1.019×λ_ref. Admission control with caps and shedding prevents collapse and improves goodput (up to 0.80× baseline vs. 0.03 without). Four-replica escape routing cascades collapse, but per-replica caps contain it. Limitations: Recovery near threshold is slow (only 1/6 runs recovered at 0.95×λ_ref in 12h). The model assumes processor sharing and excludes some practical overheads. Admission control requires careful tool-time sizing. Overall, the study provides theoretical and empirical insights into stability limits of prefix caching and practical admission controls to maintain LLM serving stability under load surges.",
+  "atomic_facts": [
+    "Traffic surges above λ_ref trigger persistent KV-cache thrashing with ≥20× latency inflation.",
+    "1-minute surges collapsed all 30 of 30 runs across five single-GPU setups and GPUs including A40 and A100.",
+    "Post-surge recovery occurs only below approximately 0.80×λ_ref; no recovery observed at 0.85×λ_ref within 8,700 seconds.",
+    "Fine 12-hour cuts localize the stability boundary at 1.0055×λ_ref with 95% confidence interval [0.9709, 1.0371].",
+    "Theoretical deep-queue capacity μ_*λ_ref is 1.019×λ_ref, matching empirical boundary.",
+    "Admission control using session concurrency caps, shedding, and pausing prevents collapse and improves goodput to 0.80× baseline versus 0.03 without control.",
+    "Four homogeneous A100 replicas without shared prefixes show collapse cascades with 13.7× latency, contained by per-replica caps of 32.",
+    "Recovery near threshold is slow: only 1 of 6 runs recovered at 0.95×λ_ref in 12 hours."
+  ]
+}

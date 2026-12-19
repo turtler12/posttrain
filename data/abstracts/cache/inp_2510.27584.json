@@ -1,0 +1,14 @@
+{
+  "input_text": "- Problem: Learn compact binary hash codes preserving semantic similarity from foundation model embeddings for image retrieval.\n- Method: CroVCA (Cross-View Code Alignment), an information-theoretic framework balancing alignment (small Hamming distance between paired views) and diversity (high-entropy balanced bits).\n- HashCoder module: pretrained frozen or LoRA fine-tuned encoder + lightweight MLP (2-layer small or 3-layer large) with batch normalization.\n- Training: Paired views with one branch binarized as teacher, other soft as student; binary cross-entropy loss aligns codes; coding-rate regularization ensures diversity.\n- Experiments: Evaluated on CIFAR10, ImageNet100, ImageNet1k, Flickr25K, COCO, NUS-WIDE datasets with vision transformer backbones (SimDINOv2, DINOv2, DINOv3, DFN, SWAG, DeiT).\n- Training details: 5 epochs, AdamW optimizer, batch size 256, learning rates 1e-3 or 1e-4, LoRA rank 16, 40% crop size.\n- Results: Unsupervised LoRA fine-tuning with CroVCA matches or surpasses state-of-the-art unsupervised hashing methods at 16, 32, 64 bits.\n- Ablations: Removing BatchNorm degrades performance; removing coding-rate regularization causes representation collapse.\n- Example numbers: On CIFAR10 at 16 bits, CroVCA with DINOv2 ViT-B achieves 98.6% mAP; SWAG full model 92.8%; w/o BatchNorm drops to 85.2%.\n- Takeaway: CroVCA enables efficient lightweight adaptation of foundation models for compact binary hashing with strong retrieval performance.",
+  "atomic_facts": [
+    "CroVCA is an information-theoretic framework balancing alignment and diversity for binary hashing codes.",
+    "HashCoder is a lightweight MLP on top of frozen or LoRA fine-tuned foundation model embeddings.",
+    "Training uses paired views with one hard binarized teacher and one soft student branch updated via binary cross-entropy loss.",
+    "Experiments run on six datasets including CIFAR10, ImageNet100, ImageNet1k, Flickr25K, COCO, and NUS-WIDE.",
+    "Vision transformer backbones used include SimDINOv2, DINOv2, DINOv3, DFN, SWAG, and DeiT.",
+    "Models trained for 5 epochs with AdamW optimizer, batch size 256, learning rates 1e-3 or 1e-4, and LoRA rank 16.",
+    "CroVCA achieves up to 98.6% mAP@1k on CIFAR10 with DINOv2 ViT-B at 16-bit unsupervised hashing.",
+    "Ablation removing BatchNorm reduces mAP from 92.8% to 85.2% on CIFAR10 with SWAG backbone at 16 bits.",
+    "Removing coding-rate regularization causes representation collapse, showing its necessity."
+  ]
+}

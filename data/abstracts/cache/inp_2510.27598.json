@@ -1,0 +1,13 @@
+{
+  "input_text": "InnovatorBench is a benchmark designed to evaluate AI agents' ability to conduct end-to-end, innovation-oriented AI research tasks derived from influential AI papers and their codebases. Each task includes a description, starter workspace, hints, evaluation scripts, and a reference solution. The agent's goal is to surpass the reference solution's performance. InnovatorBench currently contains 20 tasks from 14 papers covering diverse LLM research areas such as data construction, filtering, augmentation, loss and reward design, and scaffold construction, sourced from top-tier conferences like NeurIPS and ICLR. The ResearchGym environment supports asynchronous command execution, multi-machine control, and snapshot saving/loading to simulate real-world research workflows. Agents interact with ResearchGym by receiving observations and issuing actions grouped into command, file, parse, web search, and browse categories. Experiments evaluated leading LLMs—Claude Sonnet 4, GPT-5, GLM-4.5, and Kimi-K2—using a ReAct-style agent with summarization capabilities. Agents ran inside Docker containers with access to powerful GPU clusters. Results show all agents achieved non-zero scores, with Claude Sonnet 4 performing best overall, especially on data-related tasks where noise tolerance is higher. Algorithmic design tasks proved more brittle, leading to lower scores. For example, Claude Sonnet 4 scored 25.47 final and 26.88 best on data construction, outperforming GPT-5 and GLM-4.5. This benchmark and environment enable comprehensive assessment of AI agents' research innovation capabilities across diverse, realistic tasks.",
+  "atomic_facts": [
+    "InnovatorBench comprises 20 research tasks from 14 influential AI papers.",
+    "Tasks cover LLM research areas including data construction, filtering, augmentation, loss design, reward design, and scaffold construction.",
+    "ResearchGym supports 42 primitive actions, multi-machine control via HTTP, asynchronous command execution, and snapshot saving/loading.",
+    "Agents evaluated include Claude Sonnet 4, GPT-5, GLM-4.5, and Kimi-K2 using a ReAct-style agent with summarization.",
+    "Experiments run inside Docker containers on Ubuntu 22.04 with 800 GB memory and access to servers with 8 × 80 GB GPUs and 1600 GB memory each.",
+    "Claude Sonnet 4 achieved the highest average final and best scores, leading on four of six tasks.",
+    "Data-related tasks yield higher scores than algorithmic tasks due to robustness to noise.",
+    "Claude Sonnet 4 scored 25.47 final and 26.88 best on data construction, outperforming GPT-5 and GLM-4.5."
+  ]
+}

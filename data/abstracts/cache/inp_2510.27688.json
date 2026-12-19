@@ -1,0 +1,13 @@
+{
+  "input_text": "This paper introduces Continuous Autoregressive Language Models (CALM), which reformulate language modeling by encoding chunks of discrete tokens into continuous latent vectors via a context-free autoencoder. The autoencoder maps K=4 tokens into a latent vector of dimension l=10, achieving over 99.9% token-level reconstruction accuracy with a lightweight architecture (hidden dimension d=512). To ensure robustness against small perturbations in latent space, the authors employ a variational autoencoder with a KL divergence regularization term weighted by beta=0.001. CALM models the sequence of latent vectors autoregressively, predicting the next continuous vector rather than the next discrete token. Since likelihood computation over continuous latent vectors is intractable, the authors propose a likelihood-free training approach using an energy-based generative head that enables single-step generation, avoiding expensive iterative sampling methods like diffusion or flow matching. For evaluation, they develop a likelihood-free metric that aligns with the principle that the metric is minimized only when the model distribution matches the true data distribution, addressing the inability to compute perplexity in this setting. The approach is validated empirically, demonstrating high-fidelity reconstruction and efficient continuous sequence modeling, though context-aware autoencoders and further exploration of generative heads remain future work.",
+  "atomic_facts": [
+    "The autoencoder encodes chunks of K=4 tokens into latent vectors of dimension l=10.",
+    "Token-level reconstruction accuracy of the autoencoder exceeds 99.9%.",
+    "The autoencoder uses a shallow architecture with hidden dimension d=512.",
+    "Variational regularization with a KL divergence loss weighted by beta=0.001 is applied to smooth the latent space.",
+    "CALM models the sequence of latent vectors autoregressively, predicting next vectors in R^l rather than discrete tokens.",
+    "Likelihood over continuous latent vectors is intractable, so a likelihood-free training method with an energy-based generative head is used.",
+    "The generative head enables single-step vector generation, avoiding iterative sampling methods like diffusion or flow matching.",
+    "A likelihood-free evaluation metric is proposed to assess model performance since perplexity cannot be computed."
+  ]
+}

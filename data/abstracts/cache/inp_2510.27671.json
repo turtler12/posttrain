@@ -1,0 +1,13 @@
+{
+  "input_text": "- Problem: Structure-based drug design (SBDD) aims to generate ligands that bind to a given protein pocket, formulated as conditional molecule generation based on protein 3D structure and residue annotations.\n- Method: MolChord framework with 4.2B parameters includes a structure encoder (pretrained diffusion-based model on AlphaFoldDB and PDB), a sequence generator pretrained on SMILES and protein sequences, and an adapter with a variational autoencoder to align encoder and generator.\n- Dataset: Uses CrossDocked2020 dataset filtered to 100K complexes with RMSD <1Å and protein sequence identity <30%, with 100 proteins reserved for testing.\n- Baselines: Compared against liGAN, GraphBP, AR, Pocket2Mol, TamGen, TargetDiff, DecompDiff, MolCRAFT, and FlowSBDD covering structure-based, autoregressive, diffusion, BFN-based, and flow-based methods.\n- Evaluation metrics: Vina Dock score (binding affinity), High Affinity fraction, QED (drug-likeness), SA (synthetic accessibility), Diversity (Tanimoto similarity), and Success Rate (QED>0.25, SA>0.59, Vina Dock<-8.18).\n- Results: MolChord outperforms baselines in Vina Dock (-7.62), High Affinity (55.1%), QED (0.56), SA (0.77), Success Rate (33.2%), and diversity (0.76).\n- RL variants MolChord-RL and MolChord-RL dock further improve binding affinity and success rate, with MolChord-RL dock achieving best Vina Dock (-9.29) and High Affinity (83.7%), and MolChord-RL achieving 74.6% High Affinity and 53.4% Success Rate.\n- MolChord balances strong binding affinity with drug-likeness and synthesizability, outperforming strong autoregressive and diffusion baselines.\n- Diversity remains competitive, second only to GraphBP which has poor overall performance.",
+  "atomic_facts": [
+    "MolChord model has 4.2 billion parameters.",
+    "Training dataset contains 100,000 protein-ligand complexes with RMSD < 1Å and protein sequence identity < 30%.",
+    "Evaluation uses 100 proteins reserved for testing from CrossDocked2020.",
+    "MolChord achieves Vina Dock score of -7.62, High Affinity 55.1%, QED 0.56, SA 0.77, Diversity 0.76, and Success Rate 33.2%.",
+    "MolChord-RL dock variant achieves best Vina Dock score of -9.29 and High Affinity 83.7%.",
+    "MolChord-RL variant achieves High Affinity 74.6% and Success Rate 53.4%.",
+    "Baselines include liGAN, GraphBP, AR, Pocket2Mol, TamGen, TargetDiff, DecompDiff, MolCRAFT, and FlowSBDD.",
+    "Success Rate is defined as fraction of molecules with QED > 0.25, SA > 0.59, and Vina Dock < -8.18."
+  ]
+}

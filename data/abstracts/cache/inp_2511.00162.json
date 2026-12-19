@@ -1,0 +1,13 @@
+{
+  "input_text": "Problem: The ARC-GEN paper addresses the challenge of procedurally generating benchmarks that comprehensively cover the ARC-AGI-1 dataset's 400 training tasks while mimicking the original dataset's constraints and distribution. Core Method: ARC-GEN is an open-source procedural benchmark generator that parameterizes each puzzle with task-specific arguments (e.g., pixel coordinates, sprites, boolean toggles). It uses conditional logic to ensure parameter consistency (e.g., avoiding overlapping boxes) and separates parameterization from generation for flexibility. The generator produces pixel-perfect grid representations and includes a validation function to verify correctness. Key Baselines & Datasets: ARC-GEN is compared against BARC's synthetic generator and RE-ARC's generation utilities on the ARC-AGI-1 dataset. ARC-GEN achieves 100% task coverage and validation coverage, outperforming BARC (27% task coverage) and matching RE-ARC (100% task coverage). Quantitative Results: ARC-GEN achieves a 100% success rate on both BARC source programs and RE-ARC verifiers, whereas BARC and RE-ARC show lower cross-compatibility success rates (e.g., BARC source success on RE-ARC samples is 3.7%). Application: ARC-GEN was used to synthesize 100,000 examples for the 2025 Google Code Golf Championship, requiring program submissions to solve all generated examples per task to prevent overfitting and discourage hardcoded solutions. Limitations: While ARC-GEN ensures comprehensive coverage and validation, the paper notes the challenge of disincentivizing hardcoded solutions in program synthesis competitions without extensive example variation.",
+  "atomic_facts": [
+    "ARC-GEN procedurally generates benchmarks covering all 400 ARC-AGI-1 training tasks.",
+    "ARC-GEN mimics the original ARC dataset's constraints and distributional properties.",
+    "ARC-GEN parameterizes puzzles with task-specific arguments such as pixel coordinates and sprites.",
+    "ARC-GEN achieves 100% task coverage and 100% validation coverage on ARC-AGI-1.",
+    "BARC generator covers 27% of ARC-AGI-1 tasks; RE-ARC covers 100%.",
+    "ARC-GEN attains 100% success rate on BARC source programs and RE-ARC verifiers.",
+    "BARC source success rate on RE-ARC samples is 3.7%; RE-ARC verifier success on BARC samples is 16.25%.",
+    "ARC-GEN synthesized 100,000 examples used in the 2025 Google Code Golf Championship to prevent overfitting."
+  ]
+}

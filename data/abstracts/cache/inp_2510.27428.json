@@ -1,0 +1,13 @@
+{
+  "input_text": "- Problem: Learning generalizable dynamics models for soft robots with nonlinear, high-dimensional, deformable dynamics is challenging.\n- Method: SoftAE, an active exploration strategy that uses epistemic uncertainty to guide data collection towards underexplored state-action regions.\n- Platforms: Evaluated on four soft robotic systems: (A) soft continuum arm, (B) deformable fish in fluid, (C) musculoskeletal leg with electrohydraulic actuation, and (D) real-world pneumatically actuated SoPrA arm.\n- Baselines: Compared against Random exploration (uniform action sampling) and H-UCRL (task-specific model-based RL).\n- Experiments: Simulated environments include continuum arm (58D state, 12D action), articulated fish (15-18D state, 4D action), musculoskeletal leg; tasks vary from reaching, swimming, hopping.\n- Results: SoftAE improves data coverage and model accuracy, enabling robust zero-shot planning on diverse downstream tasks without retraining.\n- Real-world validation: SoftAE applied to SoPrA arm maintains performance despite sensing noise and actuation delays.\n- Discussion: SoftAE scales to diverse morphologies and control regimes, but challenges remain for very high-dimensional sensory inputs (e.g., vision), and exploration efficiency in very high-dimensional spaces.\n- Future work: Combine uncertainty with task relevance, enable online model refinement, integrate low-fidelity priors, and improve MPC optimization for faster control.\n- Method details: Uses probabilistic ensembles for dynamics modeling and MPC with improved Cross-Entropy Method (iCEM) for planning.\n- Key takeaway: Active, uncertainty-driven exploration enables scalable, data-efficient learning of soft robotic dynamics across platforms and tasks.\n",
+  "atomic_facts": [
+    "SoftAE targets regions of high model uncertainty to improve data coverage and model accuracy.",
+    "Simulated environments include a soft continuum arm (58D state, 12D action), articulated fish (15-18D state, 4D action), and musculoskeletal leg.",
+    "SoftAE outperforms Random exploration and H-UCRL baselines in zero-shot downstream task performance.",
+    "SoftAE enables zero-shot planning without task-specific retraining across multiple soft robotic platforms.",
+    "Real-world validation performed on pneumatically actuated SoPrA arm with reliable performance under noise and delays.",
+    "All methods use probabilistic ensembles for dynamics and MPC with improved Cross-Entropy Method (iCEM) for control.",
+    "Random exploration samples actions uniformly but does not ensure uniform state-action space coverage.",
+    "SoftAE operates episodically with fixed-length exploration budgets and offline model learning."
+  ]
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "c1",
+    "dimension": "Concrete technical grounding (CLT/SEM)",
+    "criterion": "The post states that the quantity of interest is the theoretical mean over a 'question universe' (underlying skill) rather than the observed average, and gives the SEM-based 95% confidence interval as mean ± 1.96 × SEM, recommending that an SEM be reported next to each score. PASS only if all three elements are present."
+  },
+  {
+    "id": "c2",
+    "dimension": "Concrete technical grounding (clustering and paired numbers)",
+    "criterion": "The post includes both of these specific empirical figures: clustered standard errors on popular evals can be more than 3x the naive SEs, and frontier-model question-score correlations are roughly 0.3–0.7. It also names at least two clustered-question evals from the brief (DROP, QuAC, RACE, SQuAD) or gives the same-passage example. FAIL if either number is missing or misstated."
+  },
+  {
+    "id": "c3",
+    "dimension": "Mechanism / why (variance reduction)",
+    "criterion": "The post explains the variance-reduction logic mechanistically. It decomposes each question score into a question mean plus a random component, and invokes the law of total variance to say that shrinking the random component shrinks the SE. It then gives both strategies: resampling with question-level averages for CoT (Inspect `epochs`), and using next-token probabilities, such as P('B') for a multiple-choice answer, when there is no CoT. PASS requires the decomposition, the variance argument, and both strategies."
+  },
+  {
+    "id": "c4",
+    "dimension": "Mechanism / why (clustering and paired tests)",
+    "criterion": "The post explains why naive CLT fails under clustering: same-passage questions carry less independent information, so the SE is underestimated and a nonexistent difference can be 'detected'. It also explains why a paired test beats a two-sample t-test using only the two SEMs: the shared question list lets the test remove question-difficulty variance, and a higher Pearson correlation gives a smaller SE of the mean difference. FAIL if either explanation is only asserted without the causal link."
+  },
+  {
+    "id": "c5",
+    "dimension": "Limitations, tradeoffs, and practical consequences",
+    "criterion": "The post discusses what goes wrong or what is costly when practice is naive or evals are small, with at least two concrete points. Examples: small evals give wide CIs, so only large gaps are significant and small real differences go undetected; power analysis may show an eval is not worth running on a given model pair; no known open-source framework implements the next-token-probability technique; statistics is only one part of a broader 'science of evals'. It should also give the power-analysis setup (e.g., a 3 pp hypothesis vs. a tie null, solved for the number of questions). FAIL if the discussion is generic hedging."
+  },
+  {
+    "id": "c6",
+    "dimension": "Opening, structure, and voice",
+    "criterion": "The post opens directly with the concrete question (does model A beating model B on a benchmark reflect a real gap or luck of the question draw?) with no generic 'rapidly evolving AI landscape' preamble. It is organized into the five recommendations in a logical order (CLT, clustering, within-question variance, paired differences, power), written in a plain, direct researcher voice with no hype or marketing language, and each section is developed in prose or targeted formulas rather than repetitive bullet templates. FAIL if the opening is throat-clearing, the structure is missing or scrambled, or the tone is promotional."
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "input_text": "This paper addresses the challenge of training large language models (LLMs) using 4-bit floating-point (FP4) precision, specifically the NVFP4 format, which uses 16-element groups with an 8-bit E4M3 scaling factor for finer granularity and precision. To overcome NVFP4's limited scaling range [-448, 448], the authors propose a double-block quantization scheme with an outer block of size 128 and inner blocks of size 16, enabling accurate scaling and hardware-friendly quantization. They adopt deterministic rounding for forward passes and stochastic rounding for backward passes to maintain unbiased gradients. A key problem identified is weight oscillation near quantization thresholds during late training stages, causing instability in quantized weights despite low learning rates. To detect oscillating weights, they track the ratio of quantized weight changes to master weight changes (OsciRisk) and monitor only the top 5% weights near thresholds to save memory. To suppress oscillation, they reset master weights of high-risk elements, improving convergence. Additionally, to mitigate large outliers in activations and gradients that harm quantization, they apply Random Hadamard Transformation (RHT), which involves random sign flipping followed by block Hadamard rotation, distributing values more evenly and reducing quantization variance. Experiments demonstrate that their finer outer-block scaling outperforms prior per-tensor scaling methods, and oscillation suppression improves training stability. The approach enables accurate NVFP4 training of LLM linear layers with unbiased gradients and controlled outliers, advancing low-bit precision training for large models.",
+  "atomic_facts": [
+    "NVFP4 format partitions matrices into 16-element groups with 8-bit E4M3 scaling factors",
+    "Double-block quantization uses an outer block of 128 elements and inner blocks of 16 elements for scaling",
+    "Deterministic rounding (round-to-nearest) is used in forward passes to minimize quantization error",
+    "Stochastic rounding is used in backward passes to ensure unbiased gradient estimation",
+    "Weight oscillation occurs near quantization thresholds when learning rate approaches zero in late training",
+    "Oscillation risk (OsciRisk) is defined as ratio of quantized weight change to master weight change over time",
+    "Top 5% of weights near thresholds are tracked for oscillation detection with ~0.6 bytes per parameter overhead",
+    "Random Hadamard Transformation (RHT) applies random sign flipping and block Hadamard rotation to reduce outliers",
+    "Their finer outer-block scaling yields better performance than per-tensor second quantization scaling",
+    "Oscillation suppression by resetting master weights improves convergence and stability in NVFP4 training"
+  ]
+}

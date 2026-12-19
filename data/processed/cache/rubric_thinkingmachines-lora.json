@@ -1,0 +1,32 @@
+[
+  {
+    "id": "c1",
+    "dimension": "Concrete technical grounding (brief-specific numbers)",
+    "criterion": "The post states the RL information-budget arithmetic with the brief's specific numbers: about 10k MATH problems x 32 samples = ~320k bits, rank-1 LoRA on Llama-3.1-8B having ~3M parameters (about 10x more), and DeepSeek-R1-Zero's 10,400 steps x 32 questions x 16 samples = ~5.3M episodes. It also gives the O(1) bits per episode for policy gradient versus O(tokens) for SFT. PASS only if at least three of these figures appear and are used correctly in the argument."
+  },
+  {
+    "id": "c2",
+    "dimension": "Concrete technical grounding (layers/parameter counts)",
+    "criterion": "The post shows that attention-only LoRA underperforming is not a parameter-count effect, using the Llama-3.1-8B counts (mlp r256 = 0.49B, attn r256 = 0.25B, all r256 = 0.70B, mlp r128 = 0.24B). It states that attn r256 still loses to mlp r128 at about the same parameter count. It also mentions the MoE setup of one LoRA per expert with rank = total rank / 8 active experts, so that the LoRA-to-FullFT parameter ratio is preserved."
+  },
+  {
+    "id": "c3",
+    "dimension": "Mechanism / explaining WHY",
+    "criterion": "The post explains mechanisms rather than only reporting results. It must include at least two of these: (a) why the 1/r factor makes the optimal LR roughly rank-independent, via BA as a sum of r rank-1 terms with equal first-step expected updates, which also explains why early curves are identical across ranks; (b) the Adam two-parameter invariance (alpha -> alpha/(pq), init_A -> p*init_A, LR_A -> p*LR_A, LR_B -> q*LR_B), leaving 2 effective degrees of freedom; (c) why short runs want a higher LoRA/FullFT LR ratio (~15x) than long runs (~10x), because B starts at zero and the effective LR rises as B grows; (d) the eNTK argument that LoRA must cover the parameter-heavy layers."
+  },
+  {
+    "id": "c4",
+    "dimension": "Honest limitations and failure modes",
+    "criterion": "The post openly states where LoRA does not match FullFT or where the evidence is weak. This includes at least three of: LoRA degrades at large batch sizes and the gap does not shrink with rank (attributed to the BA parametrization, with both doing best at small batch); LoRA is capacity-limited on datasets exceeding its parameter budget; the 1B model's mixed results across two datasets, attributed to random variation; the ~2 bits/param capacity figure being an upper-bound or open question for SFT; the ~1 bit/episode figure applying only to policy gradient; RL results being limited by noise or by the choice of Llama over Qwen."
+  },
+  {
+    "id": "c5",
+    "dimension": "Strong non-generic opening",
+    "criterion": "The first paragraph or two opens with a concrete, substantive observation, such as trillion-parameter models versus small post-training datasets, the wastefulness of a terabit of weights for megabits of data, or a direct statement of the LoRA vs FullFT question. It does not open with generic boilerplate about the rapidly evolving AI landscape, LLMs transforming industries, or the importance of fine-tuning. It also gets to the core question or claim within the first few paragraphs."
+  },
+  {
+    "id": "c6",
+    "dimension": "Structure, pacing and authentic voice",
+    "criterion": "The post is organized into logically sequenced sections (e.g., motivation, setup, rank, batch size, layers, RL, hyperparameters, discussion). Findings are presented in connected prose with specific evidence rather than repetitive templated bullet fragments. The tone is a direct researcher voice, using hedged claims such as 'likely' and 'we suspect' where appropriate and describing surprises (e.g., worrying that a bug ignored the rank parameter). It avoids hype words such as 'revolutionary', 'game-changing' and 'unlock', and avoids filler summaries that restate earlier sections."
+  }
+]

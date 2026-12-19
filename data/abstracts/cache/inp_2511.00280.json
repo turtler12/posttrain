@@ -1,0 +1,13 @@
+{
+  "input_text": "- Problem: Investigate how calibration evolves across layers in transformer-based LLMs using multiple-choice question answering (MCQA) tasks.\n- Method: Evaluate model confidence and accuracy layer-wise by projecting residual streams through the unembedding matrix; analyze calibration metrics Expected Calibration Error (ECE) and Maximum Calibration Error (MCE).\n- Setup: Use MCQA prompts with randomized answer option order to mitigate position bias; primary dataset is MMLU with 4 answer choices per question across 57 subjects.\n- Key findings:\n  * Accuracy in Phi-2 model rises from layer 22 and saturates around layer 25-26.\n  * Calibration metrics (ECE, MCE) increase after layer 25, peak near layer 28, then decline, indicating a \"confidence correction phase\" in later layers.\n  * Similar calibration trends observed in Llama-3-8B, Mistral-7B, and Llama-2-7B models.\n  * Reconstruction of unembedding matrix using top 85%, 90%, 95% singular values shows accuracy stable but calibration metrics fluctuate, suggesting null space components contribute to calibration.\n  * Adding a discovered calibration direction to the residual stream reduces calibration errors across datasets, validating its regulatory role.\n- Interpretation: Calibration is a distinct representational property modulated in upper transformer layers, separable from accuracy.\n- Limitations: Calibration directions are partly model- and domain-specific; generalization across architectures remains to be studied.\n- Future work: Explore universal confidence-modulating features, extend analysis to generative tasks and diverse domains.",
+  "atomic_facts": [
+    "Model accuracy in Phi-2 rises from layer 22 and saturates by layer 25/26.",
+    "ECE and MCE calibration errors increase after layer 25, peak around layer 28, then decline in final layers.",
+    "Calibration correction phase occurs in upper transformer layers with minor accuracy changes.",
+    "Unembedding matrix truncated to top 85%, 90%, 95% singular values shows stable accuracy but fluctuating calibration metrics.",
+    "Adding a learned calibration direction to the residual stream lowers calibration errors across multiple datasets.",
+    "MCQA setup uses randomized answer options to mitigate position bias, primarily evaluated on MMLU benchmark with 4 answer choices.",
+    "Similar calibration evolution trends found in Llama-3-8B, Mistral-7B, and Llama-2-7B models.",
+    "Calibration directions are model- and domain-specific and do not generalize directly across architectures."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "input_text": "- Problem: Existing knowledge editing methods in large language models (LLMs) mainly focus on updating MLP output parameters, neglecting the role of Attention (Attn) modules in knowledge storage.\n- Method idea: Conduct causal tracing on Qwen2.5-7B to identify causal contributions of MLP and Attn modules to factual recall; find Attn modules in early layers (1-5) have strong causal influence, suggesting they act as key-value associative memories.\n- Proposed approach: IntAttn-Edit, a novel model editing method that updates both Attn and MLP modules simultaneously, incorporating Attn modules into the linear associative memory framework.\n- Experimental setup: Evaluate on Mistral-7B and Qwen2.5-7B models; compare against baselines Fine-Tuning, ROME, R-ROME, MEMIT, and AlphaEdit using EasyEdit framework.\n- Datasets: ZsRE and WikiData counterfact datasets.\n- Metrics: Edit Success (correct edited knowledge output), Portability (accuracy on portability set), Locality (preserving original predictions on unrelated samples), and Fluency.\n- Results: Causal tracing shows MLP modules peak in middle layers at last subject token; Attn modules peak early layers at middle and last subject tokens with rapid increase and decline in logit difference and probability metrics.\n- Insight: Attn modules function as semantic filters and routers early in processing, critical for encoding factual associations.\n- IntAttn-Edit leverages this by explicitly targeting Attn and MLP modules for parameter updates, aiming for more effective and unified knowledge editing in LLMs.",
+  "atomic_facts": [
+    "Autoregressive LLMs predict next token probability using a D-layer Transformer decoder with MLP and Attn modules.",
+    "Causal tracing involves clean, corrupted, and patched runs to identify knowledge storage locations.",
+    "MLP modules show strong causal effects in middle layers, especially at the last subject token.",
+    "Attn modules show strongest causal influence in early layers (1 to 5), particularly at middle and last subject tokens.",
+    "IntAttn-Edit is the first method to explicitly update both Attn and MLP modules for knowledge editing.",
+    "Experiments conducted on Mistral-7B and Qwen2.5-7B models.",
+    "Baselines include Fine-Tuning, ROME, R-ROME, MEMIT, and AlphaEdit.",
+    "Evaluation uses ZsRE and WikiData counterfact datasets with metrics Edit Success, Portability, Locality, and Fluency."
+  ]
+}

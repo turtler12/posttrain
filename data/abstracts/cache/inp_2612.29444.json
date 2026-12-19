@@ -1,0 +1,13 @@
+{
+  "input_text": "- Problem: Video world models generate samples by repeatedly running neural models along solver trajectories, which is computationally expensive, especially on edge devices.\n- Method: Introduce Defect-Adaptive Reanchoring Controller (DARC), which selectively decides at each solver node whether to perform a fresh model evaluation or use a predicted output based on previous fresh evaluations and current state geometry.\n- DARC closes a prediction-measurement-reanchoring loop using two recent fresh anchors to predict outputs without additional model calls, balancing accuracy and computational cost.\n- Experiments cover four world-model families, five checkpoint configurations, and seven evaluation settings including text, image, camera, and action-conditioned generation.\n- Benchmarks used include SANA-Bench, VBench-I2V, PAI-Bench-G, Cosmos-Predict2.5-2B, MiniWorld, and Astra on Sekai dataset.\n- Results on SANA-WM model show DARC achieves 3.3× speedup and 65.0% energy saving on VBench-I2V with minimal quality drop (97.6 vs 97.7 quality score).\n- On Cosmos-Predict2.5-2B, DARC achieves 2.8× speedup and 64.3% energy saving on VBench-T2V with less than 0.3 point quality decrease.\n- DARC outperforms other acceleration methods like EasyCache, WorldCache, FlowCache, and NaviCache in speedup and energy savings while maintaining comparable or better quality.\n- Latency reductions reach up to 3.3× and energy savings up to 65% across benchmarks.\n- DARC's adaptive routing and state-conditioned output transport enable efficient acceleration of video world models at the edge without significant quality degradation.",
+  "atomic_facts": [
+    "DARC selectively performs fresh model evaluations or uses predicted outputs at solver nodes to accelerate video world models.",
+    "DARC uses two recent fresh anchors with timestep and latent state signatures to predict outputs without extra model calls.",
+    "Experiments evaluate four world-model families across seven benchmarks including SANA-Bench, VBench-I2V, PAI-Bench-G, Cosmos-Predict2.5-2B, MiniWorld, and Astra.",
+    "On SANA-WM model with VBench-I2V, DARC achieves 3.3× speedup and 65.0% energy saving with quality score 97.6 vs baseline 97.7.",
+    "On Cosmos-Predict2.5-2B with VBench-T2V, DARC achieves 2.8× speedup and 64.3% energy saving with a quality drop of 0.3 points.",
+    "DARC outperforms other acceleration methods such as EasyCache, WorldCache, FlowCache, and NaviCache in speed and energy efficiency.",
+    "Latency and energy savings vary per benchmark but reach up to 3.3× speedup and 65% reduction respectively.",
+    "DARC maintains comparable or slightly better quality scores while significantly reducing computational cost."
+  ]
+}

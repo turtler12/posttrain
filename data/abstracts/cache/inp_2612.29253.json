@@ -1,0 +1,13 @@
+{
+  "input_text": "- Problem: Need to verify evolving code states (complete programs, editing states, trajectory prefixes, repo patches) for early feedback and RL rewards.\n- Method: Model code states as sequences with 4 input forms (sol, turn, prefix, repo) each with verdict sets (e.g. AC, WA, TLE, CE for sol). Output structured as rationale, repair regions, and verdict.\n- Training: Two-stage training of CodeVerifier. Stage I projects teacher evidence onto repair intervals for supervised fine-tuning (SFT). Stage II uses field-wise policy gradient (RVPG) to assign separate advantages to verdict and repair regions, preventing signal cancellation.\n- Evaluation: Tested on 1,435 held-out code states from AtCoder, NowCoder, SWE-Gym, and R2E-Gym. Models trained on Qwen3.5 backbones at 2B, 4B, 9B parameters.\n- Baselines: Compared against size-matched base models, CodeScaler, AceCodeRM, and CodeJudge.\n- Metrics: Exact task-label accuracy (A_exact), binary success accuracy (A_bin), failed-instance repair-region line IoU (I_err), and geometric mean G = sqrt(A * I).\n- Results: Field-wise advantage routing maintains verification signal better than scalar reward. Larger 9B model shows improved verified repair and bug fix effects. Verification quality balances accuracy and execution cost.\n- Additional: Structured outputs enable repair-grounded feedback; continuous and repeated judgments improve candidate ranking and policy learning.",
+  "atomic_facts": [
+    "CodeVerifier models code states as sequences with four input forms: sol, turn, prefix, repo.",
+    "Verdict sets include {AC, WA, TLE, CE} for sol with AC as success; repo uses {PASS, FAIL} with PASS as success.",
+    "Training involves two stages: Stage I supervised fine-tuning with evidence projection; Stage II field-wise policy gradient (RVPG) with separate advantages for verdict and repair regions.",
+    "Evaluation uses 1,435 held-out code states from AtCoder, NowCoder, SWE-Gym, and R2E-Gym datasets.",
+    "Models trained on Qwen3.5 backbones with 2B, 4B, and 9B parameters.",
+    "Metrics reported include exact task-label accuracy (A_exact), binary success accuracy (A_bin), repair-region line IoU (I_err), and geometric mean G = sqrt(A * I).",
+    "CodeVerifier outperforms size-matched base models, CodeScaler, AceCodeRM, and CodeJudge under a binary verdict protocol.",
+    "Field-wise advantage routing prevents cancellation of verdict and repair region signals, improving verification and repair feedback."
+  ]
+}

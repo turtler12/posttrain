@@ -1,0 +1,13 @@
+{
+  "input_text": "Problem: Blood vessel segmentation in medical images is challenging due to limited annotated data and domain shifts across imaging modalities, with existing datasets like DRIVE and CHASE_DB1 containing only a few dozen images. Standard CNN transfer learning tends to learn texture rather than shape, limiting generalization. Core Method: VessShape introduces a synthetic dataset generator that creates 2D images with tubular vessel-like shapes defined by Bézier curves, combined with diverse foreground and background textures sampled from ImageNet. This encourages models to learn shape priors over texture cues. The generator randomizes parameters such as number of curves (1-20), Bézier control points (2-20), displacement scale (50-150 px), and vessel radius (1-5 px). Images are blended using alpha mattes with Gaussian smoothing (σ=1-2) to produce realistic vessel boundaries. Key Baselines & Datasets: Evaluation is performed on real-world datasets including DRIVE and CHASE_DB1, with comparisons to models trained from scratch and prior vessel segmentation methods. Quantitative Results: Models pre-trained on VessShape require only 4-10 annotated samples for fine-tuning to achieve accurate segmentation across different domains. Remarkably, zero-shot segmentation is also demonstrated, where the pre-trained model segments vessels in new domains without target-specific training. Limitations: The approach focuses on shape priors and may not capture texture variations due to disease or imaging device changes. Also, the synthetic images do not replicate all real-world complexities. Overall, VessShape leverages synthetic shape-biased pre-training to improve few-shot blood vessel segmentation robustness and generalization across modalities.",
+  "atomic_facts": [
+    "DRIVE and CHASE_DB1 datasets contain only a few dozen annotated images each",
+    "VessShape generates vessel shapes using Bézier curves with 1 to 20 segments and 2 to 20 control points",
+    "Displacement scale for curve tortuosity is sampled uniformly between 50 and 150 pixels",
+    "Initial vessel radius is randomly chosen between 1 and 5 pixels",
+    "Foreground and background textures are randomly sampled from ImageNet classes",
+    "Gaussian smoothing with sigma between 1 and 2 is applied to blend vessel masks with textures",
+    "Pre-trained models on VessShape achieve accurate segmentation with only 4 to 10 annotated samples for fine-tuning",
+    "Zero-shot segmentation capability demonstrated where no target domain training is required"
+  ]
+}

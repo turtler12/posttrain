@@ -1,0 +1,14 @@
+{
+  "input_text": "- Problem: Long-horizon agentic video generation involves making sequential decisions and tool executions to create videos from a creative brief and input assets.\n- Task structure: Each task consists of multiple branchable tool classes; a four-shot execution example has 26 decisions and 8 generation decisions.\n- Training: The agent learns to generate arguments for tools at checkpoints, optimizing the expected terminal video score using a fixed continuation agent and frozen outcome bank rewards.\n- ReelBranch method: Uses semantic clustering and budgeted tree pruning to select representative checkpoints for expansion, clustering candidates by tool executed and semantic similarity using BGE-M3 embeddings.\n- Clustering thresholds τ_pre and τ_stage ensure clusters have consistent upstream and current-stage content; clusters are pruned by proposal mass to focus compute budget.\n- AsyncFlow implementation separates rollout, actor-forward, reference-forward, and optimization into pools, managing reward availability and forward probabilities asynchronously.\n- Evaluation: ReelBranch RL starts from Qwen3.8-27B, samples 5 siblings per checkpoint, and is evaluated on VBench (6D), VBench-Long (6D), and ViMax-Bench.\n- Results: ReelBranch RL outperforms Qwen3.8-27B and GPT-6 Astra by 4.64, 5.28, and 4.08 points on VBench (6D), ViMax-Bench, and VBench-Long (6D) respectively.\n- Qualitative example: In a wine-tasting video task, ReelBranch RL produces better hand–bottle interaction (hand supports bottle) compared to the baseline (hand separated from bottle).\n- The method supports recoverable checkpoints storing history, artifacts, and tool state, enabling efficient reuse of past executions and reward estimation.",
+  "atomic_facts": [
+    "A four-shot execution contains 26 argument decisions and 8 generation decisions across shots.",
+    "The policy optimizes the expected normalized terminal score r_term(x, τ) in [0,1].",
+    "Semantic clustering uses BGE-M3 embeddings to compare narrative, characters, and scenes.",
+    "Clusters are formed by greedy complete-link clustering with thresholds τ_pre and τ_stage.",
+    "Proposal mass is computed from action proposal frequencies to prune clusters, retaining at most B_f clusters covering fraction ρ of mass.",
+    "AsyncFlow runs rollout, actor-forward, reference-forward, and optimization in separate asynchronous pools.",
+    "ReelBranch RL samples K=5 siblings per checkpoint starting from Qwen3.8-27B.",
+    "ReelBranch RL improves over Qwen3.8-27B by 4.64 points on VBench (6D), 5.28 on ViMax-Bench, and 4.08 on VBench-Long (6D).",
+    "In the wine-tasting task, ReelBranch RL shows hand supporting the bottle at all sampled instants, unlike the baseline."
+  ]
+}

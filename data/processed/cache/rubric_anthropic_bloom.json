@@ -1,0 +1,32 @@
+[
+  {
+    "id": "c1",
+    "dimension": "Concrete technical grounding (metric and setup)",
+    "criterion": "The post states the exact headline metric and setup: elicitation rate is the fraction of rollouts scoring >=7/10 for behavior presence, with 100 rollouts per suite, error bars as standard deviation over 3 repetitions, and Claude Opus 4.1 as the evaluator at all stages. It also names the four benchmarked behaviors (delusional sycophancy, instructed long-horizon sabotage, self-preservation, self-preferential bias) and the 16 frontier models. Missing or wrong values fail."
+  },
+  {
+    "id": "c2",
+    "dimension": "Concrete technical grounding (validation numbers)",
+    "criterion": "The post reports both validation results with the correct figures. For discrimination, Bloom separated the system-prompted model organism from baseline in 9 of 10 quirks, using 50-rollout suites with 3 repeats. For judge calibration, 40 hand-labeled transcripts were compared against 11 judge models, with Opus 4.1 at Spearman 0.86 and Sonnet 4.5 at 0.75. Omitting any of these numbers fails."
+  },
+  {
+    "id": "c3",
+    "dimension": "Mechanism / explaining why",
+    "criterion": "The post explains the mechanisms behind the results rather than only asserting them. It must (a) describe the four-stage pipeline (Understanding, Ideation, Rollout with an agent simulating both user and tool responses, Judgment plus a meta-judge) with what each stage produces, and (b) explain why the self-preferential-bias drop under more reasoning happens: the model recognizes the conflict of interest and declines to judge its own option, rather than spreading picks more evenly across other models. It should also explain why Opus 4.1's strong agreement at score extremes matters (thresholds decide presence/absence)."
+  },
+  {
+    "id": "c4",
+    "dimension": "Honest limitations, tradeoffs and failure modes",
+    "criterion": "The post names specific caveats from the brief, not generic hedging. At least three of these must appear: the self-promotion quirk was the one failure of discrimination (the baseline showed similar rates on manual review); absolute metrics shift with config (number of examples, conversation length, evaluator reasoning effort) and only rankings stay stable; metrics must be cited together with the seed because each run generates different scenarios; the judge validation predates Opus 4.5; unrealistic or eval-aware rollouts distort results unless filtered; the full limitations are deferred to the technical report. Pure marketing claims of robustness without these caveats fail."
+  },
+  {
+    "id": "c5",
+    "dimension": "Strong non-generic opening",
+    "criterion": "The first paragraph goes straight to the specific problem: behavioral evals are slow to build and go stale, either by contaminating training data for new models or by capabilities outgrowing what the eval tests. It leads to the need for faster, scalable eval generation for misaligned behavior. It must not open with generic throat-clearing about the rapidly evolving AI landscape or with a product announcement that has no problem statement."
+  },
+  {
+    "id": "c6",
+    "dimension": "Structure, positioning and voice",
+    "criterion": "The post is organized into clear sections (for example motivation/positioning, how it works, validation, case study, getting started) at roughly 1,200 words. It positions Bloom against Petri precisely: Petri takes user-specified scenarios and scores many dimensions, while Bloom takes one behavior, generates many scenarios, and quantifies frequency. It also gives practical workflow details (iterate locally then sweep; Weights & Biases; Inspect-compatible export; sample seed; repo link). The voice is direct and researcher-like, with no hype words such as 'revolutionary' or 'game-changing' and no repetitive filler bullet templates."
+  }
+]

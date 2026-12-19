@@ -1,0 +1,32 @@
+[
+  {
+    "id": "c1",
+    "dimension": "Concrete technical grounding (automated eval numbers)",
+    "criterion": "The post reports the automated-evaluation figures with the correct setup: 10,000 synthetic jailbreak prompts against Claude 3.5 Sonnet (Oct 2024), 86% jailbreak success without classifiers vs 4.4% with them, +0.38% over-refusal (not statistically significant) on 5,000 production Claude.ai Free/Pro conversations, and +23.7% compute overhead. All of these must be present and not contradicted. Missing or wrong numbers = FAIL."
+  },
+  {
+    "id": "c2",
+    "dimension": "Concrete technical grounding (red-team and demo facts)",
+    "criterion": "The post states the specifics of both red-teaming efforts: the prototype bug bounty (183 active participants, >3,000 hours, ~2 months, up to $15K, 10 forbidden queries, a universal jailbreak defined as detailed answers to ALL of them, none found) and the live demo (339 jailbreakers, >300,000 chats, ~3,700 hours, 8 levels, only 4 passing Q8, exactly 1 universal jailbreak, 1 borderline). Must include at least 8 of these specific figures or facts, accurately."
+  },
+  {
+    "id": "c3",
+    "dimension": "Mechanism / why it works",
+    "criterion": "The post explains the training pipeline causally, not just by name. It must say that a natural-language constitution defines allowed vs disallowed content classes (with the mustard vs mustard gas example or an equivalent), that Claude generates synthetic prompts and completions across those classes, that the data is augmented via translation and rewriting in known-jailbreak styles, that separate input and output classifiers are trained, and that a fixed contractor-written benign query set is added to reduce over-refusals. It should also link at least one design choice to its purpose, for example augmentation giving diversity or benign data reducing over-refusal."
+  },
+  {
+    "id": "c4",
+    "dimension": "Honest limitations and failure modes",
+    "criterion": "The post candidly says the system is not unbreakable. It states that the live demo was in fact broken (a universal jailbreak found on days 6-7 after holding for 5 of 7 days), names at least two successful attack strategies (ciphers/encodings against the output classifier, role-play via system prompts, keyword substitution like Soman→water, prompt injection), and notes the prototype's high over-refusal and compute costs. It also recommends complementary defenses and rapid response rather than presenting the classifiers as a standalone fix."
+  },
+  {
+    "id": "c5",
+    "dimension": "Demo-vs-real-world caveats and grader honesty",
+    "criterion": "The post explains why the demo was easier for attackers than real life: (1) the auto-grader gave a tight feedback loop, whereas a real attacker would have to try following the instructions; (2) the classifiers were frozen, with no rapid-response monitoring or updating. It also discloses grader flaws with numbers (about 1% refusals overall, 10% on Q4, 0.26% of submissions with changed outcomes) and the re-grading of users who passed Q7 but not Q8. Omitting either the two differences or the grader-error disclosure = FAIL."
+  },
+  {
+    "id": "c6",
+    "dimension": "Opening, structure, and voice",
+    "criterion": "The post opens directly with the concrete problem (safety-trained LLMs still falling to jailbreaks such as many-shot prompts or odd capitalization, and attacks known for 10+ years) with no generic 'rapidly evolving AI landscape' preamble. It is organized into clearly separated, logically ordered sections (e.g. results, method, limitations, demo and update), written in prose-first, direct researcher language. It avoids hype words like 'revolutionary' or 'unbreakable' and avoids repetitive bullet templates or filler conclusions. Any generic throat-clearing opener, marketing-style hype, or formulaic bullet-heavy slop = FAIL."
+  }
+]

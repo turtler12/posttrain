@@ -1,0 +1,15 @@
+{
+  "input_text": "- Problem: Post-hoc dimensionality reduction of large text embeddings from frozen models, aiming to preserve downstream task performance when reducing from n to k dimensions.\n- Method: GeoPres, a simple linear map f(y) = Wy trained via backpropagation to preserve Euclidean distances between embeddings, minimizing loss L = average squared difference of pairwise distances before and after projection.\n- GeoPres is motivated by connections to the Johnson-Lindenstrauss lemma, metric MDS, and PCA, refining random linear projections to better preserve geometry.\n- Experimental setup: Four embedding backbones tested (Jina 512-d, MPNet 768-d, mGTE 768-d, Qwen 1024-d), reducing to target dims 512, 256, 128, 64, 32, and 2. Training data: 10 million English passages from C4 corpus.\n- Baselines: PCA, random projection, random selection, autoencoder (single-layer encoder + linear decoder trained on reconstruction loss), and truncation (only for MRL-trained backbones).\n- Results: GeoPres consistently achieves highest average retention of MTEB scores across nearly all compression ratios and backbones.\n- PCA is competitive but generally behind GeoPres; random methods and autoencoder underperform, with autoencoder showing training instability.\n- Truncation works well only on MRL-trained backbones (mGTE, Qwen), but GeoPres still yields consistent marginal gains.\n- GeoPres outperforms others on most individual tasks and dimensions, including for MRL-trained models, indicating MRL is not always optimal.\n- Training is efficient: 10 million samples, 10 epochs, ~10 minutes on RTX 3090 GPU; inference overhead negligible compared to backbone.\n- GeoPres optimizes Euclidean distance preservation rather than cosine similarity, which surprisingly yields better downstream performance.",
+  "atomic_facts": [
+    "GeoPres uses a linear map f(y) = Wy trained to preserve Euclidean distances between embeddings.",
+    "Training data consists of 10 million text passages sampled from the English subset of the C4 corpus.",
+    "Four embedding backbones evaluated: Jina (512-d), MPNet (768-d), mGTE (768-d), Qwen (1024-d).",
+    "Target reduced dimensions tested: 512 (Qwen only), 256, 128, 64, 32, and 2.",
+    "GeoPres training converges in about 10 minutes on a single RTX 3090 GPU for 10 million samples over 10 epochs.",
+    "GeoPres consistently achieves the highest average normalized MTEB score retention across all compression ratios and backbones.",
+    "PCA is a competitive baseline but generally underperforms compared to GeoPres.",
+    "Autoencoder baseline shows substantial training instability and underperforms compared to GeoPres and PCA.",
+    "Truncation is effective only for MRL-trained backbones (mGTE and Qwen), but GeoPres still yields marginal gains over truncation.",
+    "GeoPres optimizes Euclidean distance preservation rather than cosine similarity, contrary to expectations, yielding better results."
+  ]
+}

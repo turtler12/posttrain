@@ -1,0 +1,13 @@
+{
+  "input_text": "- Problem: Existing voice conversion (VC) and emotional VC (EVC) datasets are mostly acted, studio-quality, and lack natural spontaneity, emotional nuance, and speaker diversity, limiting model expressiveness.\n- Method: Introduced NaturalVoices, a large-scale spontaneous podcast dataset with 5,049 hours of recordings from thousands of speakers capturing natural emotional dynamics and prosodic cues.\n- Developed an automated processing pipeline for multi-level annotations including transcripts, speaker attributes, categorical and dimensional emotion labels, speech quality metrics, and sound events.\n- Pipeline stages: data collection (6,790 Creative Commons podcast episodes, avg. 45 min each), document-level annotation, segment-level annotation, filtering and extraction.\n- Compared to existing datasets: ESD (30 hours, acted, 10 speakers), Expresso (40 hours, 4 speakers), VCTK and CMU-Arctic (studio-quality neutral speech), LibriTTS (585 hours, 2,456 speakers, scripted neutral), MSP-Podcast (large-scale but lacks speech quality metrics).\n- NaturalVoices supports flexible filtering for task-specific subsets, addressing challenges like overlapping speakers, background noise, and variable recording quality.\n- The dataset and pipeline enable research on expressive and emotional VC with more realistic, spontaneous speech data.\n- The pipeline integrates pre-trained models for speaker diarization, speech recognition, emotion prediction, speech quality evaluation, and sound event detection.\n- NaturalVoices provides original sample rates and 16kHz downsampled audio for high-fidelity research.\n- The dataset aims to bridge the gap between controlled acted datasets and the variability of real-world emotional speech for improved VC model performance.",
+  "atomic_facts": [
+    "NaturalVoices dataset contains 5,049 hours of spontaneous podcast recordings",
+    "Dataset includes thousands of speakers and diverse conversational settings",
+    "Automated pipeline provides multi-level annotations: transcripts, speaker attributes, emotion labels, speech quality, sound events",
+    "Collected 6,790 podcast episodes under Creative Commons licenses, average duration ~45 minutes each",
+    "Existing Emotional Speech Dataset (ESD) has 30 hours of acted speech with 10 speakers",
+    "LibriTTS dataset has 585 hours and 2,456 speakers but is scripted and neutral",
+    "NaturalVoices includes both original sample rates and 16kHz downsampled audio",
+    "Pipeline modules include speaker diarization, speech recognition, emotion prediction, speech quality evaluation, and sound event detection"
+  ]
+}

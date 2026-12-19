@@ -1,0 +1,32 @@
+[
+  {
+    "id": "c1",
+    "dimension": "Concrete technical grounding (brief-specific numbers and examples)",
+    "criterion": "The post states at least four of these specifics accurately: Claude 3.5 Haiku shares more than twice the proportion of cross-language features compared with a smaller model; the 'opposite of small' prompt in English/French/Chinese; the 36+59 addition example with rough-approximation and last-digit paths; the 'Babies Outlive Mustard Block' (BOMB) acrostic; the Michael Jordan vs. Michael Batkin contrast. PASS only if at least four appear with the correct details, and none are contradicted or invented."
+  },
+  {
+    "id": "c2",
+    "dimension": "Mechanism explained, not just asserted (interventions)",
+    "criterion": "For at least three case studies, the post describes a specific causal intervention or mechanism and its result, not just an observation. Examples: subtracting 'rabbit' yields 'habit' and injecting 'green' yields a line ending in 'green'; swapping Texas for California features changes Austin to Sacramento; activating 'known answer' features or inhibiting 'can't answer' features makes the model claim Batkin plays chess. The post must also explain what the intervention shows, e.g. planning, intermediate-step use, or a default circuit being inhibited."
+  },
+  {
+    "id": "c3",
+    "dimension": "Explains WHY for failure modes (hallucination and jailbreak)",
+    "criterion": "The post gives a causal account for both failures. Hallucination: refusal is an on-by-default circuit, a 'known entity' feature inhibits it, and a misfire happens when a name is recognized but little else is known. Jailbreak: grammatical-coherence and self-consistency features pressure the model to finish the sentence, and it pivots to refusal ('However, I cannot provide…') only after the sentence is grammatically complete. Both must be covered, not just described as 'the model gets tricked'."
+  },
+  {
+    "id": "c4",
+    "dimension": "Honest limitations and tradeoffs",
+    "criterion": "The post explicitly states all three of these limitations of the method: it captures only a fraction of the computation even on short prompts; the mechanisms seen may include tool artifacts that do not reflect the underlying model; and it takes hours of human effort per circuit on prompts of only tens of words, so scaling to long reasoning chains needs better methods, possibly with AI assistance. Vague hedges like 'more research is needed' do not count."
+  },
+  {
+    "id": "c5",
+    "dimension": "Non-generic opening and framing",
+    "criterion": "The first paragraph or two open directly on the core problem: models are trained rather than programmed, so their internal strategies are inscrutable. They may also open on the concrete motivating questions, such as which language Claude uses 'in its head', whether it plans ahead, and whether its stated reasoning is real. The opening avoids stock throat-clearing such as 'In today's rapidly evolving AI landscape', 'AI has transformed…', or 'Large language models are revolutionizing…'. It should reach a concrete claim or question within the first ~100 words."
+  },
+  {
+    "id": "c6",
+    "dimension": "Structure, pacing, and authentic voice",
+    "criterion": "The post is organized as a framing section followed by distinct case-study sections, each with its own heading. Each section follows a hypothesis-or-expectation, surprise, evidence arc and is written in connected prose, not repeated identical bullet templates. At least one surprise is stated candidly, e.g. expecting no planning in poetry and finding planning. The voice stays measured and first-person-plural researcher, with no hype words like 'revolutionary' or 'game-changing' and no unsupported claims that interpretability 'solves' safety. It also covers the unfaithful-reasoning findings: the faithful sqrt(0.64) case, the cosine 'bullshitting' case, and hint-driven motivated reasoning."
+  }
+]

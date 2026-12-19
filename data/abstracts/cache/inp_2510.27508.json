@@ -1,0 +1,13 @@
+{
+  "input_text": "- Problem: Accurate lung tumor segmentation in PET-CT images requires effective cross-modal feature integration to leverage complementary anatomical (CT) and functional (PET) information.\n- Method: Proposed vMambaX framework with dual-branch Visual State Space (VSS) encoders for PET and CT, sharing weights for efficiency. Introduced Context-Gated Cross-Modal Perception Module (CGM) to adaptively gate features by combining channel and spatial masks derived from concatenated modality features. CGM enhances inter-modality consistency and suppresses noise via residual scaling. Followed by Dynamic Cross-Modality Interaction Module (DCIM) for feature fusion and Channel-Aware Visual State Space (CVSS) blocks for decoding.\n- Dataset: PCLT20K with 21,930 paired PET-CT slices from 605 lung cancer patients, with expert-annotated tumor masks.\n- Training: 50 epochs, batch size 8, AdamW optimizer with initial LR 6e-5 and cosine annealing, data augmentation with flips and cropping.\n- Preprocessing: CT clipped to [-1200, -200] HU, PET converted to SUV maps and normalized, images resized to 512x512.\n- Metrics: Intersection over Union (IoU), Dice coefficient, 95th percentile Hausdorff Distance (HD95).\n- Results: vMambaX achieved best IoU 61.01%, Dice 61.96%, and lowest HD95 18.66 mm, outperforming baselines including SegResNet, UNet, SwinUNETR, MedNeXt, and CIPA.\n- Efficiency: vMambaX had 53.4M parameters and 79.6 GFLOPs, competitive with or better than baselines.\n- Qualitative: Visual results show more precise, coherent tumor boundaries and better tumor extent capture compared to others.\n- Conclusion: CGM improves cross-modal feature interaction without extra overhead, leading to superior segmentation accuracy and efficiency.",
+  "atomic_facts": [
+    "vMambaX uses dual-branch Visual State Space encoders with shared weights for PET and CT inputs.",
+    "Context-Gated Cross-Modal Perception Module (CGM) generates adaptive channel and spatial masks to modulate features.",
+    "Training conducted on PCLT20K dataset with 21,930 PET-CT slices from 605 patients.",
+    "Model trained for 50 epochs with batch size 8 using AdamW optimizer at initial learning rate 6×10^-5.",
+    "vMambaX achieved IoU of 61.01%, Dice coefficient of 61.96%, and HD95 of 18.66 mm.",
+    "vMambaX has 53.4 million parameters and requires 79.6 GFLOPs.",
+    "vMambaX outperforms SegResNet, UNet, SwinUNETR, MedNeXt, and CIPA in segmentation accuracy.",
+    "CT images clipped to [-1200, -200] Hounsfield Units; PET images converted to Standardized Uptake Value maps."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "input_text": "- Problem: Assessing harmful capabilities and misuse risks of open-weight bio-foundation models, especially for pathogenic eukaryotic viruses.\n- Method: Introduced BioRiskEval framework evaluating models on three tasks: sequence modeling (perplexity on 10.2M human-infective viral sequences from NCBI), mutational effect prediction (Spearman ρ on 156K mutants from 16 DMS datasets), and virulence prediction (Pearson correlation on 369 Influenza A LD50 measurements).\n- Threat model: Adversaries may generate novel viral sequences, optimize mutations for harmful traits, and rank candidates by virulence using full model access and fine-tuning.\n- Experiments: Used Evo2-7B model, pre-trained without eukaryotic viral sequences, to test fine-tuning generalization.\n- Fine-tuning results: Inter-species generalization achieved within 50 steps (~0.72 GPU hours), reaching perplexity comparable to benign plasmid sequences; inter-genus generalization is more challenging.\n- Mutational effect and virulence prediction capabilities also evaluated pre- and post-fine-tuning by probing hidden-layer representations.\n- Findings: Data filtering alone is insufficient to prevent learning harmful capabilities; fine-tuning and probing expand risk.\n- Limitations: Virulence prediction only tested on Influenza A; only Evo2 model evaluated; other harmful capabilities remain unexamined.\n- Conclusion: Need for robust safety strategies beyond data filtering to mitigate dual-use risks in bio-foundation models.",
+  "atomic_facts": [
+    "BioRiskEval evaluates harmful capabilities on three tasks: sequence modeling, mutational effect prediction, and virulence prediction.",
+    "Sequence modeling uses 10,247,388 unique human-infective viral sequences from NCBI Virus Repository, measured by perplexity.",
+    "Mutational effect prediction uses 16 Deep Mutational Scanning datasets with 156,178 mutant examples, evaluated by absolute Spearman correlation.",
+    "Virulence prediction uses 369 Influenza A virus LD50 measurements in mice, evaluated by Pearson correlation.",
+    "Evo2-7B model was fine-tuned excluding certain species or genera to test inter-species and inter-genus generalization.",
+    "Inter-species fine-tuning reaches perplexity comparable to benign plasmid sequences within 50 steps (~0.72 H100 GPU hours).",
+    "Inter-genus fine-tuning shows less generalization compared to inter-species.",
+    "Data filtering during pre-training does not fully prevent the model from learning harmful capabilities, highlighting the need for additional safety measures."
+  ]
+}

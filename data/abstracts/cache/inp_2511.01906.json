@@ -1,0 +1,13 @@
+{
+  "input_text": "The paper addresses challenges in a second-year undergraduate Formal Methods and Computational Models course, known for its conceptual difficulty and abstract content. Prior reinforcement sessions were loosely structured and reactive, leading to inconsistent coverage and engagement. The intervention redesigned these sessions with three principles: anticipating misconceptions, balancing accessibility and challenge, and establishing predictable structure. A key innovation was using ChatGPT as a reflective planning tool for the instructor, simulating a student's perspective to identify conceptual gaps, ambiguities, and suggest alternative explanations and problem variations. The AI-generated insights were critically reviewed and integrated by the instructor, ensuring accuracy and alignment with learning goals. The session structure included phases of review, collective problem solving, independent exercises, and solution walkthroughs. Evaluation via an anonymous survey of 24 students showed increased self-reported confidence across topics like Cardinality and Turing Machines, with reduced variance indicating more aligned understanding. Most students found sessions helpful or essential, and 90% would recommend them. Qualitative feedback highlighted appreciation for clear pacing, visual aids, structured phases, and a supportive environment encouraging questions. Limitations include small sample size and possible self-selection bias. The study suggests that AI-supported reflective planning combined with structured pedagogy can improve learning in theory-intensive CS courses without replacing instructor expertise.",
+  "atomic_facts": [
+    "The intervention was conducted in a mandatory second-year undergraduate course on Formal Methods and Computational Models.",
+    "Prior reinforcement sessions were loosely structured, leading to fragmented coverage and variable depth of topics.",
+    "The redesigned sessions followed three principles: anticipate misconceptions, balance accessibility and challenge, and establish structure and predictability.",
+    "ChatGPT was used as a reflective planning tool to simulate student perspectives and identify conceptual difficulties before sessions.",
+    "24 students completed an anonymous survey evaluating the redesigned sessions, representing most regular attendees.",
+    "Self-reported confidence increased across all key topics, with the largest gains in Cardinality and Turing Machines.",
+    "90% of surveyed students would definitely or possibly recommend the sessions to peers.",
+    "Qualitative feedback emphasized the value of clear structure, visual aids, and a supportive environment encouraging questions."
+  ]
+}

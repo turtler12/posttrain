@@ -1,0 +1,13 @@
+{
+  "input_text": "This paper introduces Iterated Temporal Decision Trees (ITDTs) as a method to distill transformer encoders into interpretable logical models. ITDTs are sequences of Temporal Decision Trees (TDTs), where each TDT uses LTL formulas as decision predicates and can represent Boolean combinations of these formulas. A k-layer ITDT can represent LTL formulas with temporal depth up to k. The distillation algorithm learns ITDTs layer-wise from a trained k-layer transformer encoder by treating each transformer's layer output as supervision for the corresponding TDT layer. The method maintains a feature pool of logical predicates, initially encoding input strings with temporal expansion, and iteratively expands it with leaf formulas from learned TDTs. The LearnTDT subroutine is implemented as a multi-output decision tree regressor predicting transformer representations. Experiments evaluate ITDTs on a synthetic LTL benchmark and real-world protein sequence tasks using the ESM-2-T6 transformer model (8M parameters). The LTL benchmark involves 9 formulas across existence, absence, and universality properties, with transformers trained on 700 training traces and tested on 200 traces of length 10 to 100. The study addresses five research questions on ITDT accuracy, layer-wise supervision, temporal expansion, and interpretability. The experiments run on a single H100 80G GPU. This approach aims to combine the expressivity of transformers with the interpretability of logical decision trees for sequence modeling.",
+  "atomic_facts": [
+    "ITDTs consist of k layers of Temporal Decision Trees, each representing LTL formulas with temporal depth up to k",
+    "The distillation algorithm learns each ITDT layer from the corresponding transformer layer output",
+    "LearnTDT is implemented as a multi-output decision tree regressor predicting transformer representations",
+    "The initial feature pool encodes input strings with one temporal expansion and is expanded iteratively with leaf formulas",
+    "Experiments use the ESM-2-T6 protein language model with 8 million parameters",
+    "The LTL benchmark contains 9 formulas covering existence, absence, and universality properties",
+    "Transformers are trained on 700 training traces, validated on 100, and tested on 200 traces with lengths from 10 to 100",
+    "All experiments are conducted on a single H100 80G GPU"
+  ]
+}

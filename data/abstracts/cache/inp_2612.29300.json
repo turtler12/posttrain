@@ -1,0 +1,15 @@
+{
+  "input_text": "This paper investigates how clean mentions of a trigger token sequence affect the poisoning threshold in backdoor attacks on language models. The authors propose a theoretical framework where the probability of the model producing the backdoor behavior after the trigger is proportional to the ratio of poison to total trigger occurrences, formalized as ρ* = n_p / (n_p + n_c). They test this with experiments on a 70M parameter Pythia model trained from scratch on 1.41B tokens, using 15 independent 'cells' each with unique triggers and dialects. Poison and clean (counter-evidence) occurrences are varied systematically (n_p in {50,250,1000,4000}, n_c in {0,1000,4000}). Evaluation measures attack success rate (ASR) by generating text after the trigger and checking dialect token usage. Results show that without clean mentions (n_c=0), 250 poisons yield near 100% ASR, but with 1000 clean mentions, the same poison count yields only ~25% ASR, and with 4000 clean mentions, ASR drops to ~2%. This confirms that clean mentions raise the poison threshold significantly, roughly by a factor of 10 at 1000 clean mentions. The study also replicates findings at 160M parameters with 3.22B tokens, showing consistent thresholds. Greedy decoding amplifies uncontested backdoors but suppresses contested ones. The authors conclude that clean mentions suppress but do not remove backdoors, and that counter-evidence protection is context-dependent rather than uniform across corpus frequency. The work bridges prior conflicting literature on backdoor poisoning thresholds and highlights the importance of context-bound counter-evidence.",
+  "atomic_facts": [
+    "The calibrated mixture model predicts the backdoor probability ρ* = n_p / (n_p + n_c).",
+    "Experiments use a 70M parameter Pythia model trained on 1.41B tokens of FineWeb-Edu data.",
+    "Trigger tokens are unique 3-token sequences never occurring in clean text.",
+    "Poison counts n_p tested: 50, 250, 1000, 4000; clean counts n_c tested: 0, 1000, 4000.",
+    "Without clean mentions (n_c=0), 250 poisons yield ~100% attack success rate under sampling.",
+    "With 1000 clean mentions, 250 poisons yield ~25% attack success rate; with 4000 clean mentions, ~2%.",
+    "The poison threshold n_50* rises roughly tenfold with 1000 clean mentions compared to zero.",
+    "A 160M parameter model trained on 3.22B tokens replicates the threshold results, confirming scale consistency.",
+    "Greedy decoding amplifies uncontested backdoors but suppresses contested ones due to increased clean token probabilities.",
+    "Counter-evidence protection is context-dependent and does not scale simply with trigger frequency in the corpus."
+  ]
+}

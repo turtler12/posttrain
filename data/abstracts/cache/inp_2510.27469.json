@@ -1,0 +1,13 @@
+{
+  "input_text": "- Problem: Efficient reasoning requires generating multiple candidate thoughts and selecting the best ones.\n- Method: Propose a collaborative framework combining Diffusion Language Models (DLMs) as efficient parallel thought proposers and Large Language Models (LLMs) as evaluators.\n- DLMs generate K candidate proposals in parallel via a denoising process over T steps, with computational complexity O(T * L^2) per proposal, where L is sequence length.\n- Parallel generation of K samples achieves sublinear time scaling modeled by efficiency factor β (0 ≤ β ≤ 1), enabling latency O(K^β * L * T).\n- LLMs generate tokens autoregressively with complexity O(K * L^2), where L depends on input and output lengths; generation is sequential and less parallelizable.\n- Experiments on four benchmarks: Game of 24 (168,046 problems), GPQA, ARC-C, and Trip-Planning.\n- Metrics: accuracy (Acc), throughput (samples per minute), and Pass@5 (probability at least one of 5 proposals is correct).\n- Results: The proposed DT framework (DLM proposer + LLM evaluator) outperforms baselines (Llama3-8B, Mistral-7B, Deepseek-7B) in throughput and accuracy across tasks.\n- Example: On Trip-Planning, DT(Dream-7B + Llama3.3-70B) achieves 0.29 accuracy and 0.40 throughput, higher than baselines.\n- The framework iteratively proposes and evaluates thoughts until final solution is found, leveraging DLM's parallelism and LLM's semantic understanding.",
+  "atomic_facts": [
+    "DLM computational complexity per proposal is O(T * L^2) with T denoising steps and sequence length L",
+    "Parallel generation of K proposals by DLM scales sublinearly in time as O(K^β * L * T) with 0 ≤ β ≤ 1",
+    "LLM complexity scales as O(K * L^2) due to autoregressive token generation",
+    "Game-of-24 dataset contains 168,046 problems with max number 30",
+    "Benchmarks used: Game-of-24, GPQA, ARC-C, Trip-Planning",
+    "DT(Dream-7B + Llama3.3-70B) achieves 0.29 accuracy and 0.40 throughput on Trip-Planning",
+    "DT(LLADA-8B + Llama3.3-70B) achieves 0.16 accuracy and 0.35 throughput on Trip-Planning",
+    "Baselines include Llama3-8B, Mistral-7B, Deepseek-7B as proposers and Llama3.3-70B as evaluator"
+  ]
+}

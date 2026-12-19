@@ -1,0 +1,13 @@
+{
+  "input_text": "- Problem: Designing robust, adaptive packet routing for ultra-dense LEO satellite networks is challenging due to massive scale, dynamic topology, and significant propagation delays.\n- Centralized control is impractical; routing must be decentralized and asynchronous using only local info.\n- Existing MARL methods mostly use synchronous time-slots, causing artificial delays and scalability bottlenecks.\n- Independent asynchronous MARL methods risk conflicting decisions without coordination.\n- Prior risk-aware routing often relies on heuristic reward shaping, lacking formal guarantees and requiring extensive tuning.\n- Proposed approach models packet routing as an asynchronous event-driven Partially-Observed Constrained Semi-Markov Decision Process (POCSMDP).\n- Each packet's journey is a finite-horizon learning episode; satellites act as independent agents making routing decisions based on local observations.\n- Network modeled as time-varying directed graph with satellites arranged in Walker constellation; packets have TTL and FIFO queues.\n- Delay components include propagation delay (distance/speed of light), transmission delay (packet size and link data rate), and queuing delay.\n- Transmission delay modeled via Shannon-Hartley theorem for Ka-Band GSLs, considering SNR based on antenna power, gains, path loss, and noise temperature.\n- The asynchronous MARL framework aims to manage risks from uncoordinated decentralized actions with formal constrained reinforcement learning.\n- This approach addresses limitations of synchronous MARL and heuristic risk methods, enabling scalable, real-time, risk-aware packet routing in LEO networks.",
+  "atomic_facts": [
+    "LEO satellite networks operate at altitudes of 500 to 2000 kilometers with thousands of satellites interconnected by ISLs.",
+    "Packets have a Time-to-Live (TTL) field initialized to a maximum TTL H and are processed in FIFO order.",
+    "Propagation delay is calculated as the Euclidean distance between nodes divided by the speed of light.",
+    "Transmission delay depends on packet size and link data rate, modeled by Shannon-Hartley theorem for Ka-Band GSLs.",
+    "The network is modeled as a time-varying directed graph with satellites arranged in a Walker constellation topology.",
+    "Routing decisions are modeled as a Partially-Observed Constrained Semi-Markov Decision Process (POCSMDP) with asynchronous event-driven updates.",
+    "Existing synchronous MARL methods enforce action synchronization causing delays and scalability bottlenecks.",
+    "The proposed asynchronous MARL approach uses independent agents and formal constrained reinforcement learning to manage risk and QoS objectives."
+  ]
+}

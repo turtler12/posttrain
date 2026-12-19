@@ -1,0 +1,13 @@
+{
+  "input_text": "- Problem: Storing static functions f: K → V efficiently, especially when keys are large and values have structure.\n- Standard approach: Hash tables store keys and values, but are space-inefficient.\n- Static functions (SFs) store f without keys, using about n log2|V| bits.\n- Compressed static functions (CSFs) improve space to about nH0 bits, where H0 is zero-order entropy of value distribution.\n- Limitation: CSFs can't exploit correlations between keys and values beyond frequency.\n- Proposed method: Learned static functions (LSFs) combine a learned model ℳ predicting probability distributions μ_k over V for each key k, plus an auxiliary data structure 𝒟 storing corrections.\n- ℳ outputs a distribution μ_k; the auxiliary 𝒟 stores prefix codes of f(k) based on μ_k, enabling space proportional to surprisal log2(1/μ_k(f(k))).\n- This approach leverages key-specific predictions to compress better than CSFs when values correlate with keys.\n- Experiments use a base SF called BuRR and Huffman codes in 𝒟.\n- Applications include large-scale datasets where space is critical, e.g., bioinformatics, log management.\n- SF variants include r-bit SFs, variable-length SFs (VL-SFs), CSFs, and LSFs.\n- VL-SFs handle variable-length values by treating bits as independent keys.\n- LSFs require model ℳ and 𝒟 to be stored; query time involves computing μ_k and decoding from 𝒟.\n- Theoretical space cost: sum over keys of surprisal plus model encoding size.\n- LSFs are especially useful when H0 ≈ log2|V| but key-value correlations exist.\n- The paper discusses the architecture, theoretical background, and practical considerations for LSFs.",
+  "atomic_facts": [
+    "Static functions store mappings f: K → V using about n log2|V| bits.",
+    "Compressed static functions (CSFs) reduce space to approximately nH0 bits, where H0 is the zero-order empirical entropy of the value distribution.",
+    "Learned static functions (LSFs) combine a learned model ℳ outputting a distribution μ_k on V for each key k with an auxiliary data structure 𝒟 storing prefix codes based on μ_k.",
+    "The storage cost per key in LSFs is ideally log2(1/μ_k(f(k))) bits, the surprisal of the true value under the predicted distribution.",
+    "LSFs can achieve better compression than CSFs when there are correlations between keys and values, even if H0 ≈ log2|V|.",
+    "The model ℳ must be stored alongside 𝒟, and queries require computing μ_k and decoding from 𝒟.",
+    "VL-SFs handle variable-length values by treating each bit as a separate key-value pair internally.",
+    "The paper builds upon the BuRR SF as a base for constructing LSFs."
+  ]
+}

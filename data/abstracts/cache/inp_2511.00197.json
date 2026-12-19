@@ -1,0 +1,13 @@
+{
+  "input_text": "This paper presents an empirical study analyzing the behavior of code agents by examining their execution trajectories on the SWE-Bench benchmark. The study focuses on three state-of-the-art open-source code agents: OpenHands, SWE-agent, and Prometheus, evaluated on both SWE-Bench Lite and Verified datasets. The research addresses three key questions: (1) identifying bugs uniquely resolved by each agent and analyzing their problem-solving strategies through a five-phase trajectory framework (Diagnosis, Problem Reproduction, Hypothesis and Plan, Implementation, Verification); (2) comparing structural differences between successful and failed trajectories, particularly trajectory length and variance; and (3) assessing fault localization precision at file, function, and hunk levels to understand how well agents identify problematic code before patching. The study constructs a normalized dataset of execution traces, enabling a detailed comparative analysis that moves beyond binary success metrics. Results reveal systematic patterns in trajectory lengths correlating with failure modes and highlight differences in strategies across agents. The work contributes eight key takeaways on agent behavior, emphasizing robustness and interpretability over raw leaderboard scores. This research fills a gap in understanding agent failures and successes by leveraging trajectory-level insights, offering foundational knowledge for improving autonomous software engineering systems.",
+  "atomic_facts": [
+    "The study analyzes three code agents: OpenHands, SWE-agent, and Prometheus.",
+    "Evaluations are conducted on SWE-Bench Lite and Verified datasets.",
+    "Agent trajectories are segmented into five phases: Diagnosis, Problem Reproduction, Hypothesis and Plan, Implementation, and Verification.",
+    "Uniquely solved bugs by each agent are identified using set difference of resolved issues.",
+    "Trajectory length and variance are quantified to distinguish successful from failed attempts.",
+    "Fault localization accuracy is assessed at file, function, and hunk granularities.",
+    "Prometheus uses GPT-4o and Devstral Medium 2507 LLMs; OpenHands uses CodeAct 2.1 Sonnet; SWE-agent uses Claude 4 Sonnet.",
+    "The study provides eight takeaways on agent behavior focusing on trajectory length, strategies, failure patterns, and fault localization."
+  ]
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "c1",
+    "dimension": "Concrete technical grounding (brief-specific)",
+    "criterion": "PASS if the post names the specific domains where autonomous AI works without human input (chess via pure self-play, and math with frontier models solving open problems) AND states the two shared traits that explain why (a static, expressible goal; no hidden knowledge because the rules are universal and the board is visible). FAIL if either the examples or both traits are missing or only vaguely alluded to."
+  },
+  {
+    "id": "c2",
+    "dimension": "Concrete technical grounding (brief-specific)",
+    "criterion": "PASS if the post critiques the METR time-horizon benchmark by name, saying it measures only autonomous/solo capability on software tasks rather than human+AI joint outcomes, AND says joint evaluation cannot be done by a lab alone and must be judged by each organization. FAIL if METR is not named, or the critique is generic ('benchmarks are limited') without these specifics."
+  },
+  {
+    "id": "c3",
+    "dimension": "Explaining WHY / mechanism",
+    "criterion": "PASS if the post explains the mechanism for why centralized AI is the wrong path by tying Hayek's argument (central planning fails because knowledge is tacit, local, fleeting, and private, not for lack of intelligence) to aggregating knowledge into one AI, and supports it with at least one concrete example of tacit/local knowledge (e.g., chef, shopkeeper, or Toyota's Kawai bringing craftsmen back onto the line). FAIL if it only asserts that centralization is bad or that diversity is good without this causal argument."
+  },
+  {
+    "id": "c4",
+    "dimension": "Explaining WHY / mechanism (alignment)",
+    "criterion": "PASS if the post explains at least two specific mechanisms behind its alignment claims: (a) the flagship-trains-next-flagship loop (previous model supplies data and reward signal, so every generation inherits its parent's character), and (b) why values must be in the weights (prompting changes only surface behavior while deeper habits persist, and prompt-malleable centralized models are exposed to repeated attacks). FAIL if either mechanism is missing or stated only as a bare conclusion."
+  },
+  {
+    "id": "c5",
+    "dimension": "Honest limitations / tradeoffs",
+    "criterion": "PASS if the post acknowledges real counterweights rather than only advocacy: it concedes that some domains (chess, math) don't need human participation, says machines should act alone when they can do something reliably, AND addresses dual-use risk (von Neumann's lions and lambs, i.e. the power to customize is also the power to cause harm) and admits that safety is an ongoing judgment rather than solved. FAIL if it presents customization and distribution as costless or ignores misuse risk."
+  },
+  {
+    "id": "c6",
+    "dimension": "Opening, structure, and voice",
+    "criterion": "PASS if all hold: the opening states a concrete position or mission in its first few sentences, with no generic 'rapidly evolving AI landscape' throat-clearing; the body is organized into distinct argumentative sections, with prose carrying the reasoning rather than repetitive bullet templates; and the tone is a direct, first-person-plural lab voice that makes specific claims, with no hype words or empty superlatives. FAIL if the opening is boilerplate, the structure is mostly formulaic bullets, or the voice relies on hype or filler."
+  }
+]

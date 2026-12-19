@@ -1,0 +1,13 @@
+{
+  "input_text": "Existing service discovery methods that rank by payment count or volume fail due to Sybil spam and infrastructure bias, rewarding low-quality services with many low-reputation payers. The paper introduces TraceRank, which weights payments by payer reputation, payment value (log-scaled), and recency (exponential decay), propagating reputation through a payment graph. Seed scores s_i are assigned from external data, with zero for unknown addresses. TraceRank iterates r^(t+1) = s + α W^T r^(t), converging to r = (I - α W^T)^(-1) s, ensuring Sybil resistance since payments from zero-seed payers contribute no reputation. The system combines TraceRank scores with semantic similarity of service profiles using cosine similarity and multiplicative fusion for ranking. Experiments illustrate that a spam service with 10,000 low-reputation payers and $10,000 volume ranks below a legitimate service with 50 high-reputation payers and $5,000 volume. Implementation uses PostgreSQL with pgvector for efficient retrieval. Counterfactual baselines include semantic-only, TraceRank-only, and volume/count-based rankings. The approach effectively surfaces high-quality services preferred by reputable agents while resisting Sybil attacks and wash trading.",
+  "atomic_facts": [
+    "Naive ranking favors spam service with 10,000 payments and $10,000 volume over legitimate service with 50 payments and $5,000 volume",
+    "TraceRank weights payments by payer seed reputation, log-scaled payment value, and exponential temporal decay",
+    "Seed scores s_i assigned from external signals; addresses without seed data receive s_i = 0",
+    "TraceRank ranking computed by fixed point iteration r = (I - α W^T)^(-1) s with α in (0,1)",
+    "Payments from zero-seed payers contribute zero propagated reputation, ensuring Sybil resistance",
+    "Service discovery ranking combines TraceRank score with cosine similarity of service profile embeddings",
+    "Implementation uses PostgreSQL with pgvector, supporting vector and btree indexes for efficient retrieval",
+    "Counterfactual baselines tested include semantic-only, TraceRank-only, and volume/count-based query techniques"
+  ]
+}

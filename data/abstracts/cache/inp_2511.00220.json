@@ -1,0 +1,15 @@
+{
+  "input_text": "This paper addresses the problem of fine-tuning language models on multiple reward objectives simultaneously. The authors formalize the multi-objective fine-tuning problem as minimizing a weighted sum of losses corresponding to each reward. They review two baseline approaches: MORLHF, which combines rewards into a single scalar and optimizes jointly, and Rewarded Soups, which trains separate expert policies per objective and merges them by linear parameter interpolation. The paper proposes IterativeRS, an iterative fine-tuning algorithm that alternates between optimizing expert policies on individual objectives and periodically merging them into a shared parameter vector. This merging synchronizes expert policies and reduces variance. The merging weights can be fixed or optimized via Monte Carlo sampling. The authors analyze convergence under convexity assumptions and show that MORLHF and Rewarded Soups are special cases of IterativeRS. Experiments are conducted on diverse tasks including small molecule generation, DNA sequence generation, and text summarization. Baselines compared are MORLHF, Rewarded Soups, and Rewards-in-Context, with all objectives equally weighted. PPO is used for fine-tuning. Performance is evaluated by average rewards per objective and an inverse coefficient of variation (ICV) metric that measures consistency across objectives. Higher ICV indicates more balanced performance. The code is publicly available. The results demonstrate that IterativeRS achieves better trade-offs and more stable performance across multiple objectives compared to baselines.",
+  "atomic_facts": [
+    "Multi-objective fine-tuning minimizes weighted sum of losses ℒ_i(π_θ) with weights w_i summing to 1.",
+    "MORLHF combines multiple rewards into a single scalar reward and optimizes policy parameters jointly using gradient descent.",
+    "Rewarded Soups trains expert policies separately on each objective and merges parameters by weighted linear combination.",
+    "IterativeRS alternates between optimizing expert policies individually and merging them every m steps to synchronize parameters.",
+    "Merging weights λ_i,t can be fixed proportional to w_i or optimized via Monte Carlo sampling.",
+    "Experiments cover small molecule generation, DNA sequence generation, and text summarization tasks.",
+    "Baselines compared include MORLHF, Rewarded Soups, and Rewards-in-Context, with equal objective weights w_i = 1/3.",
+    "Performance metrics include average rewards per objective and inverse coefficient of variation (ICV) measuring consistency across objectives.",
+    "IterativeRS shows improved trade-offs and more balanced performance (higher ICV) compared to baselines.",
+    "PPO is used as the optimization algorithm for fine-tuning in all methods."
+  ]
+}

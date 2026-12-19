@@ -1,0 +1,13 @@
+{
+  "input_text": "- Problem: Detecting software vulnerabilities using large language models (LLMs) is challenging; current few-shot learning methods yield low precision, recall, and F1 scores.\n- Goal: Improve LLM vulnerability detection by optimizing the selection of few-shot examples in prompts.\n- Methods: Two main algorithms for selecting few-shot examples:\n  1. Learn-from-Mistakes (LFM): selects examples where the model consistently errs (or alternatively, consistently correct) to guide learning.\n  2. Learn-from-Nearest-Neighbors (LFNN): selects examples semantically similar to the test program using code embeddings and cosine similarity.\n- Also explored combinations of LFM and LFNN to balance example usefulness and semantic similarity.\n- Models evaluated: Qwen2.5-Coder-7B-Instruct, Gemma-3-4B-it (open-source), and GPT-5-mini (closed-source).\n- Datasets: Four challenging datasets with programs in C/C++, Python, JavaScript.\n- Results:\n  * LFNN alone can improve baseline vulnerability detection but varies by model and dataset.\n  * LFM tends to bias predictions toward positive class, limiting its standalone use.\n  * Combined methods yield more stable and balanced performance, sometimes improving accuracy and F1 scores, but gains are inconsistent.\n- Conclusion: Selecting few-shot examples based on model mistakes and semantic similarity can improve LLM vulnerability detection, but effectiveness depends on model and dataset characteristics.",
+  "atomic_facts": [
+    "Large language models evaluated include Qwen2.5-Coder-7B-Instruct, Gemma-3-4B-it, and GPT-5-mini.",
+    "Two few-shot example selection algorithms studied: Learn-from-Mistakes (LFM) and Learn-from-Nearest-Neighbors (LFNN).",
+    "LFNN uses code embeddings and cosine similarity to select semantically similar examples.",
+    "LFM selects examples where the model consistently makes mistakes or is consistently correct.",
+    "Four datasets with C/C++, Python, and JavaScript programs were used for evaluation.",
+    "LFNN alone can improve vulnerability detection performance but varies across models and datasets.",
+    "LFM introduces a bias toward positive class predictions, limiting its standalone applicability.",
+    "Combining LFM and LFNN yields more balanced and sometimes improved accuracy and F1 scores, but improvements are not uniform."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "input_text": "Problem: AI agents handing over control software often face silent failures due to missing executable contracts that govern interface state-awareness and applicability domains. TENET addresses this by encoding transferable methods as typed six-tuple records, capturing interface, program lock, applicability, verifier, dependency graph, and accountability. Core Method: TENET introduces orthogonal dual-hash identities separating computational outputs from qualification verdicts, enabling deterministic replay equivalence and precise rollback of stale approvals. It enforces semantic interface preflight checks and applicability-domain refusals to prevent invalid compositions. Experimental Setup: The primary study used a three-joint robotic arm with 76 paired lineages under five relay conditions (previous deployment, searchable text, callable skill library, typed tool graph, TENET catalogue) using Qwen2.5-Coder-14B-Instruct (14B). A scaling extension tested 16 lineages with Qwen3-Coder-Next (80B). Checkpoints saved every 3,000 tokens ensured continuity. Results: On a 100-input finite composition benchmark, semantic adapter checks eliminated false admissions/refusals. Independent verifiers rejected all 8 faulty candidates, admitting all 8 valid ones, unlike shared evaluators. TENET’s gating and rollback mechanisms prevented mid-lineage capability loss, recovering dormant skills. The 80B model narrowed performance gaps but did not fully close them. Limitations: The study focused on deterministic physical simulations, not hardware validation. Some tests failed prespecified thresholds (e.g., rotary gate P=0.634 vs 0.01). Prospective randomized trials are needed to assess long-term impacts on code invention. TENET is not a code synthesis engine but a governance kernel ensuring verifiable, auditable, rollback-safe cross-generation knowledge.",
+  "atomic_facts": [
+    "TENET encodes each transferable method as a typed six-tuple record: (D, P, A, V, G, O).",
+    "Semantic adapter checks on a 100-input benchmark reduced false admissions and refusals to zero.",
+    "Independent verifiers rejected all 8 faulty candidates and admitted all 8 valid ones in coordinate-mirroring fault tests.",
+    "The primary robotic-arm study ran 76 paired lineages using Qwen2.5-Coder-14B-Instruct (14B).",
+    "The scaling extension tested 16 lineages with Qwen3-Coder-Next (80B) model.",
+    "Checkpoints were saved every 3,000 output tokens to maintain session continuity.",
+    "The rotary gate test failed its prespecified threshold with P=0.634 against 0.01.",
+    "TENET’s orthogonal dual-hash identities separate computational hash a_i and qualification hash q_i for deterministic replay and rollback."
+  ]
+}

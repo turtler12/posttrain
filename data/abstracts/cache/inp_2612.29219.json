@@ -1,0 +1,13 @@
+{
+  "input_text": "Problem: The paper addresses learning in environments where bargaining over transferable assets is embedded within a larger sequential decision problem, modeled as a hierarchy of two linked stochastic games: a macro game and a state-conditioned bargaining game. Core Method: The macro game governs the overall environment and agent actions, including initiating bargaining, while the bargaining game governs negotiation over asset reallocations. The approach is instantiated in the board game Settlers of Catan, a four-player environment with five asset classes and a ten-victory-point threshold. Agents are trained using PPO and generalized advantage estimation with an allocation-sensitive auxiliary value function (value bridge) to guide bargaining. The bargaining protocol allows proposals, counteroffers, and accepts, with a limit of ten bargaining events per game. Training uses a self-play league with frozen historical policies and specialized exploiters, employing prioritized fictitious self-play. Key Baselines & Datasets: The main evaluation is on Settlers of Catan with two independent training runs. Quantitative Results: In two league runs, win rates against intermediate opponents improved by 12.4 and 9.0 percentage points respectively from update 50 to update 450. Policy-swap experiments show that improvement is mainly due to the bargainer component, with learned bargainers outperforming random ones by 19.5 to 25.8 percentage points. Macro policy improvements were not statistically significant. Limitations: Performance gains plateau after 300–400 updates, and improvements are measured only against trained opponent populations, not generalization beyond them. Additional architectural and training details are in appendices.",
+  "atomic_facts": [
+    "The hierarchical model consists of a macro game and a state-conditioned bargaining game.",
+    "The environment used is a four-player Settlers of Catan with five asset classes and a ten-point victory threshold.",
+    "Agents are trained with PPO and generalized advantage estimation using an allocation-sensitive auxiliary critic called the value bridge.",
+    "Bargaining games have a ten-event limit and involve proposals, counteroffers, and acceptance.",
+    "Training uses a self-play league with frozen historical policies and prioritized fictitious self-play.",
+    "Win rates improved by 12.4 and 9.0 percentage points in two independent training runs from update 50 to update 450.",
+    "Learned bargainers outperform random bargainers by 19.5 to 25.8 percentage points in paired policy-swap tests.",
+    "Macro policy improvements were not statistically significant, indicating gains mainly come from improved bargaining."
+  ]
+}

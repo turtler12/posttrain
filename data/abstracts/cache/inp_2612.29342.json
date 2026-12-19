@@ -1,0 +1,13 @@
+{
+  "input_text": "- SwiftWAM architecture splits visual planning and action execution into a rolling multi-horizon flow-matching world model (WM) and a language-blind inverse dynamics model (Flow-IDM).\n- Uses frozen vision encoder (DINOv2-S or DINOv3-S, 22M params) for latent features (256 spatial points, 384 dims) and frozen Flan-T5-Large (341M) for language encoding.\n- Future prediction slots combine dense near-term (1 to 8) and sparse far-horizon slots (e.g., 16, 24, 32 for LIBERO; up to 64 for RoboTwin 2.0).\n- WM trained from scratch with rolling noise schedule (α=13) and linear flow matching; uses horizon-weighted velocity loss.\n- Evaluated on RoboTwin 2.0 (50 tasks × 100 episodes Easy/Hard), LIBERO variants, and MIKASA-Robo-VLA.\n- On RoboTwin 2.0, SwiftWAM (clean data) achieves 83.92% Easy, 11.96% Hard, 47.94% Avg success, outperforming LiLa-WAM (37.5%) and GAWM-S (39.11%) by ~10 pp.\n- Adding 2D pixel augmentation boosts SwiftWAM to 85.82% Easy, 36.08% Hard, 60.95% Avg, surpassing pretrained baselines like π0.5 (58.33%) and matching La-JEPA (60.8%).\n- With 3D re-rendering, SwiftWAM reaches 85.36% Easy, 72.10% Hard, 78.73% Avg, outperforming scaled LiLa-WAM-X and GAWM-X baselines (~73%).\n- WM capacity scaling on RoboTwin 2.0 shows smooth performance gains from 44.07% (11.9M params) to 76.95% (483M params); removing far slots reduces performance significantly.\n- Larger IDM sizes and longer training steps yield diminishing returns beyond ~175M WM parameters.\n- SwiftWAM-Async variant overlaps WM updates with IDM decoding, improving real-time efficiency with minor performance trade-offs.\n- Extensive benchmarks, ablations, and hardware calibrations detailed in Appendix A and B.",
+  "atomic_facts": [
+    "SwiftWAM uses a frozen DINOv2-S or DINOv3-S vision encoder with 22M parameters.",
+    "The world model predicts future latent features at 11 slots (near: 1-8, far: 16,24,32) for LIBERO and 13 slots (up to 64) for RoboTwin 2.0.",
+    "Training uses a rolling noise schedule with alpha=13 and probability 0.5 for rolling noise profiles.",
+    "On RoboTwin 2.0 clean demonstrations, SwiftWAM achieves 83.92% Easy, 11.96% Hard, and 47.94% average success rates.",
+    "Adding 2D pixel augmentation improves SwiftWAM average success to 60.95%, surpassing pretrained π0.5 (58.33%) and matching La-JEPA (60.8%).",
+    "With 3D visual re-rendering, SwiftWAM reaches 85.36% Easy, 72.10% Hard, and 78.73% average success, outperforming LiLa-WAM-X and GAWM-X baselines (~73%).",
+    "World model parameter scaling from 11.9M to 483M increases average success from 44.07% to 76.95% on RoboTwin 2.0.",
+    "Removing far-horizon slots reduces performance by over 6 percentage points at comparable model sizes."
+  ]
+}

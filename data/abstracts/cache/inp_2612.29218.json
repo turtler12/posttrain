@@ -1,0 +1,15 @@
+{
+  "input_text": "MisLocus is a benchmark dataset derived from six U2OS imaging batches in the VarChAMP collection, using multiplexed Cell Painting with four fluorescence channels (GFP-tagged protein, nuclear DNA, AGP, mitochondria). The dataset contains 3,332,309 QC-passed single-cell crops organized in a five-level hierarchy (batch, plate, well, imaging site, single cell) with metadata linking proteins and variants. It includes 1,541 tested proteins (250 references, 1,291 variants) across 282 genes, with 1,055 reference-variant pairs for mislocalization analysis. The benchmark uses technical replicates T1–T4 for training, validation, and testing splits to separate biological signal from technical variation. Evaluation metrics include supervised XGBoost AUROC and unsupervised phenotypic activity (PA) mAP_norm scores, validated against expert mislocalization calls and blinded analyst ratings. Fine-tuned SubCell models (ViT and MAE backbones) achieve high AUROC (up to 0.92) and average precision (up to 0.73) for detecting mislocalization, outperforming baselines like cell count and non-protein stain intensities. Frozen pretrained models also perform well but slightly below fine-tuned models. The benchmark confirms that the protein channel carries most signal for mislocalization detection. Limitations include imperfect annotations, differences in cell lines and tagging assays, and incomplete clinical labels. Despite this, learned representations recover nearly all expert-annotated mislocalizations and show robust generalization to unseen genes.",
+  "atomic_facts": [
+    "MisLocus dataset contains 3,332,309 quality-controlled single-cell crops from six U2OS imaging batches.",
+    "Dataset includes 1,541 tested proteins: 250 reference proteins and 1,291 variants across 282 genes.",
+    "There are 1,055 reference–variant pairs used for mislocalization analysis.",
+    "Technical replicates T1 and T2 are used for training, T3 for validation, and T4 for testing to control technical variation.",
+    "Fine-tuned SubCell ViT model achieves up to 0.92 AUROC and 0.73 average precision in supervised XGBoost mislocalization detection.",
+    "Unsupervised phenotypic activity (PA) mAP_norm scores also show strong separation of mislocalized variants (up to 0.63 AP).",
+    "Frozen pretrained models perform slightly worse than fine-tuned models but still achieve AUROC around 0.91.",
+    "Cell-count and non-protein stain intensity baselines perform near chance (AUROC ~0.51).",
+    "Expert mislocalization annotations cover 64 variants with 9 mislocalized; models detect 8–9 of these with AUROC 0.83–0.92.",
+    "Learned representations generalize well to 24 unseen genes withheld during training, maintaining AUROC ~0.80."
+  ]
+}

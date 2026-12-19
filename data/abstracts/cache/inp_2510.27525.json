@@ -1,0 +1,13 @@
+{
+  "input_text": "Problem: Structural Health Monitoring (SHM) often faces limited labelled data in target domains, making transfer learning (TL) challenging due to domain divergence and risk of negative transfer. Core Method: This paper proposes an active transfer learning framework using a novel Bayesian domain adaptation model called DA-Relevance Vector Machine (DA-RVM). DA-RVM employs a linear mapping decomposed into scale, translation, and rotation components to align target data with source domain, reducing distribution divergence. The model incorporates uncertainty in the mapping to avoid overconfident misclassification and supports active sampling for labelling informative target data. Key Baselines & Datasets: Experiments were conducted on a population of three lab-scale beam and slab bridges with varying span lengths, temperatures, and four pseudo-damage states. The bridges were constructed using a modular kit allowing controlled variation. Quantitative Results: The DA-RVM mapping uses truncated normal priors for scale and rotation parameters and normal priors for translation, enabling estimation with minimal target data. The method aims to minimize target domain risk R(f) and prevent negative transfer by leveraging limited labelled target data actively. Limitations: The linear mapping assumption may be restrictive in some scenarios, potentially requiring kernelization or additional transformation terms for complex domain shifts. Overall, the approach addresses SHM challenges in large heterogeneous bridge populations, such as those managed by National Highways in the UK with over 9,000 bridges.",
+  "atomic_facts": [
+    "Transfer learning leverages labelled source data and limited or unlabelled target data to improve predictive models in SHM.",
+    "DA-RVM uses a linear mapping decomposed into scale (s ∈ ℝ^d), translation (t ∈ ℝ^d), and rotation (θ ∈ ℝ^m with m=½ d(d-1)) components.",
+    "Mapping parameters have priors: scale and rotation components follow truncated normal distributions, translation components follow normal distributions.",
+    "The experimental dataset includes three lab-scale beam and slab bridges with varying span lengths and four pseudo-damage states.",
+    "The bridges were constructed using a bespoke modular kit allowing controlled variation in deck length, number of supports, and support locations.",
+    "Negative transfer is quantified by the target domain risk R(f) = E_{(x_t,y_t)~D_{t,l}}[ℓ(f(x_t), y_t)].",
+    "The DA-RVM model incorporates uncertainty in the mapping to reduce overconfident classification on target data.",
+    "The approach is motivated by real-world SHM challenges, such as managing 9,392 bridges by National Highways in the UK."
+  ]
+}

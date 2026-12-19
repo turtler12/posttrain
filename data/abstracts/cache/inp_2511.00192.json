@@ -1,0 +1,13 @@
+{
+  "input_text": "This paper introduces EL-MIA, a novel benchmark for evaluating entity-level membership inference attacks (MIAs) on large language models (LLMs), focusing on sensitive personally identifiable information (PII) entities. Unlike traditional MIAs that infer membership of entire samples, EL-MIA targets specific entity values within redacted templates, reflecting realistic attacker scenarios where only partial information or templates are known. The attacker aims to decide if a candidate entity value was present in the training data by querying the model for token-level log-probabilities and comparing likelihoods against a reference set of plausible alternatives. The benchmark dataset is built on AI4Privacy, containing annotated PII categories like names, phone numbers, and emails. Three subsets—Trained, Untrained, and Mix—simulate different attacker knowledge scenarios. The paper benchmarks four prior MIA methods: Lowest loss, Zlib, Min k% probs, and Recall, finding limitations in their entity-level applicability. To improve attack success rates (ASR), the authors propose reference-set normalization, scoring candidates relative to matched entity sets, and suffix scoring, focusing on tokens immediately following the candidate to sharpen signals. Experiments use Pythia models from 160M to 6.9B parameters, trained for 4 epochs on EL-MIA, allowing analysis of memorization and vulnerability dynamics across model scale and training progress. This work highlights the privacy risks of entity-level memorization in LLMs and provides tools for systematic evaluation and attack development.",
+  "atomic_facts": [
+    "EL-MIA benchmark targets entity-level membership inference attacks on PII in LLMs.",
+    "Attacker observes redacted templates and candidate entity values to infer membership.",
+    "Dataset built on AI4Privacy with annotated PII categories including names, phone numbers, and emails.",
+    "Three dataset subsets: Trained (non-members from trained candidates), Untrained (non-members unseen by model), and Mix (equal mix).",
+    "Four prior MIA methods evaluated: Lowest loss, Zlib, Min k% probs, and Recall.",
+    "Proposed methods include reference-set normalization using log-likelihood ratios against matched entity sets.",
+    "Suffix scoring focuses on tokens following candidate entity to enhance membership signals.",
+    "Experiments conducted on Pythia models ranging from 160M to 6.9B parameters, trained for 4 epochs on EL-MIA."
+  ]
+}

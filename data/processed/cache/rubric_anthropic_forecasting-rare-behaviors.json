@@ -1,0 +1,32 @@
+[
+  {
+    "id": "c1",
+    "dimension": "Concrete technical grounding (numbers)",
+    "criterion": "The post reports all of these specific results accurately and attributes each to the right setting: ~900 queries extrapolated to ~90,000 with forecasts within one order of magnitude of true risk for 86% of forecasts (dangerous info); average absolute error 0.05 vs 0.12 for the baseline, about 2.5x lower (misaligned actions); and the optimal model identified 79% of the time where the choice mattered (automated red-teaming). Missing or misattributing any one number fails."
+  },
+  {
+    "id": "c2",
+    "dimension": "Mechanism / why it works",
+    "criterion": "The post explains the forecasting method as a sequence: (a) estimate per-prompt probability of a harmful response (e.g., by sampling many completions per prompt and taking the fraction harmful), (b) take the highest-risk queries, (c) plot their (log) risk against the number of queries tested, (d) observe a power-law relationship, and (e) extrapolate that fit to millions of queries. It must state that power laws' well-understood mathematical properties are what make the extrapolation possible, not merely that the post 'uses scaling laws'."
+  },
+  {
+    "id": "c3",
+    "dimension": "Concrete grounding in the scale-mismatch problem",
+    "criterion": "The opening section frames the scale mismatch concretely: evals use on the order of thousands of samples while deployment sees billions of queries per day, and it gives an example such as a jailbreak that looks ineffective after thousands of eval attempts but succeeds after about a million real attempts. It also explains why this matters (a single failure could be catastrophic). A generic claim like 'evals can miss rare things' without these specifics fails."
+  },
+  {
+    "id": "c4",
+    "dimension": "Honest limitations and tradeoffs",
+    "criterion": "The post explicitly states that the method is imperfect or has limited accuracy, for example that forecasts are only within an order of magnitude, that the 86% and 79% figures mean some forecasts or choices were wrong, or that the paper lists future directions to improve accuracy and practicality. It must also say that standard evals cannot cover the rarest risks. A single throwaway 'not perfect' without tying it to the reported results is weak, and a post that is purely promotional fails."
+  },
+  {
+    "id": "c5",
+    "dimension": "Opening strength and voice",
+    "criterion": "The first paragraph begins directly with the substantive goal (predicting dangerous model behaviors before they occur) or the scale problem. It avoids throat-clearing such as 'In today's rapidly evolving AI landscape', and avoids hype words like 'revolutionary', 'groundbreaking' or 'game-changing' anywhere in the post. The tone is a direct, first-person-plural researcher voice ('we found', 'we calculated')."
+  },
+  {
+    "id": "c6",
+    "dimension": "Structure, pacing and illustrative detail",
+    "criterion": "The post has a logical progression (problem, method, three results, conclusion/pointer to paper) in roughly 800-1,000 words, written mainly as explanatory prose rather than repeated identical bullet templates. It includes at least two illustrative devices drawn from the brief, such as the lake-temperature analogy for extrapolating from shallow to deep, the 'create new policies' (power-seeking) vs 'analyze existing policies' (aligned) multiple-choice example with occupational system prompts, or the small-model-many-queries vs large-model-fewer-queries red-teaming tradeoff. It also ends with the paper link."
+  }
+]

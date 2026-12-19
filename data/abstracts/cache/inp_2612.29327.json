@@ -1,0 +1,14 @@
+{
+  "input_text": "This paper introduces WellLogBench, a comprehensive expert-reviewed benchmark for subsurface well-log interpretation consisting of 1,075 QA pairs from 40 public LAS wells across three basins and six petrophysical categories. The benchmark spans three reasoning levels: Single-Formation, Cross-Formation, and Multi-Well, reflecting increasing complexity from analyzing logs within one stratigraphic interval to regional correlation across wells. Data sources include Geolink (667 pairs), COSTA (271 pairs), and Danish (137 pairs) datasets, covering clastic, carbonate, and chalk lithologies. The authors developed Petrophys, an open-source petrophysics library, to transform high-dimensional well-log data into structured contexts with lithology-based segmentation and modules for QA/QC, petrophysical log derivation, rule-based flagging, and context assembly. Evaluation uses a dual LLM-as-a-Judge protocol scoring answers on 13 sub-metrics grouped into four rubrics: Response Adequacy, Trustworthiness, Style, and Petrophysical Reasoning Quality, combined into an overall score with Response Adequacy weighted double. The automated judge shows good agreement with expert petrophysicists (ICC=0.721) and robustness across different LLM judges (Pearson r≥0.91). To handle long contexts, the authors propose Dynamic Feature Selection (DFS) to reduce single-formation input tokens by up to 70%, and hierarchical decomposition for cross-formation and multi-well queries, enabling scalable inference. Finally, WellLog-LLM is introduced, a petrophysics-specialized LLM trained with preference optimization and rollout-based reinforcement learning to improve domain performance.",
+  "atomic_facts": [
+    "WellLogBench contains 1,075 expert-reviewed QA pairs from 40 public LAS wells across three basins",
+    "QA pairs are distributed as 667 from Geolink, 271 from COSTA, and 137 from Danish datasets",
+    "WellLogBench covers six petrophysical categories: Numerical & QC, Porosity, Saturation, Hydrocarbon, Permeability, and Lithology",
+    "Three reasoning levels are defined: Single-Formation, Cross-Formation, and Multi-Well",
+    "Petrophys library segments logs by lithology and processes data through QA/QC, log derivation, rule-based flagging, and context assembly",
+    "Evaluation uses a dual LLM-as-a-Judge protocol scoring 13 sub-metrics grouped into four rubrics with overall score = 0.4 RA + 0.2 Trust + 0.2 Style + 0.2 RQ",
+    "Automated judge correlates well with expert scores (ICC=0.721) and is robust across alternative judge models (Pearson r≥0.91)",
+    "Dynamic Feature Selection reduces single-formation context tokens by up to 70% for efficient LLM input",
+    "Hierarchical decomposition enables scalable inference for cross-formation and multi-well questions by decomposing queries into stages"
+  ]
+}

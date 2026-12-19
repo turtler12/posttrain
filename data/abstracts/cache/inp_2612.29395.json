@@ -1,0 +1,13 @@
+{
+  "input_text": "Problem: Agentic AI systems act autonomously in consequential environments, raising concerns about their responsibility (loyalty and care) to stakeholders. Due to limited oversight and information asymmetry, verifying AI responsibility is challenging, akin to the principal-agent problem in economics and law. Core Method: The authors model the AI system, user, and environment as a structural causal model (SCM). Responsibility properties (loyalty and care) are defined via interventional distributions on the SCM. Using identifiability theory, they determine what observations, disclosures, and prior knowledge a third-party verifier requires to assess responsibility. Key Baselines & Datasets: The paper uses two motivating examples: (1) a psychological crisis case involving ChatGPT and alleged harm, and (2) an advertising conflict of interest case in ChatGPT's responses. These illustrate the need for causal knowledge beyond mere observations. Quantitative Results: Theoretical results include four verification requirements: (1) knowledge of the causal structure (Theorem 1), (2) observations beyond the user's (Theorem 3), (3) disclosures or world knowledge when alternative system designs lack variable overlap (Theorem 4), and (4) corollaries on identifiability (Corollary 5). Observations alone cannot establish responsibility; counterfactual comparisons with alternative designs are necessary. Limitations: The method requires detailed causal modeling and prior knowledge that may not be available. User observations alone are insufficient due to limited oversight and gaps in variable overlap across system designs. The approach is theoretical and illustrated on simplified models rather than large-scale empirical datasets.",
+  "atomic_facts": [
+    "Agentic AI systems act with autonomy and limited oversight, creating a principal-agent problem.",
+    "Responsibility properties (loyalty and care) are defined on structural causal models via interventional distributions.",
+    "Verification requires knowledge of the causal structure (Theorem 1) and observations beyond the user's (Theorem 3).",
+    "When alternative designs lack variable overlap with the deployed system, disclosures or world knowledge are needed (Theorem 4 and Corollary 5).",
+    "Two motivating examples: a psychological crisis involving ChatGPT and an advertising conflict of interest case.",
+    "Observations alone cannot verify responsibility; counterfactual comparisons with alternative designs are necessary.",
+    "The model assumes a static LLM harnessed with tools and user input, not dynamically retrained.",
+    "The method is theoretical, demonstrated on simplified models, and highlights limitations of observational verification."
+  ]
+}

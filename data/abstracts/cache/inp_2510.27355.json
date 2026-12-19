@@ -1,0 +1,13 @@
+{
+  "input_text": "- Problem: Exploring LLM reasoning chains and trees to improve answer quality and coverage, addressing candidate selection and answer determination challenges.\n- Method: ThoughtProbe framework uses probing of LLM token-level representations to classify and rank chain-of-thought (CoT) reasoning steps.\n- Probing: Logistic Regression classifiers trained on hidden states, attention, and MLP activations from Mistral-7b, Gemma2-2b, Phi-1.5 LLMs; achieve over 80% AUC-ROC and F1 in distinguishing CoT vs non-CoT.\n- Classifier logits serve as ranking scores for beam search tree exploration, theoretically justified by Bradley-Terry model equivalence.\n- Beam search setup: depth m=3, beam width n=3, k=10 candidates per step, token lengths [1,20,20], completion with 2 greedy steps generating 100 tokens each.\n- Datasets: GSM8K, MultiArith, SVAMP, MAWPS (math reasoning), CoinFlips (logical reasoning).\n- Baselines: Greedy decoding, Zero-shot CoT prompting, Zero-shot Tree of Thought, Activation-Steering, Chain-of-Thought Decoding, Self-consistency.\n- Results on GSM8K: ThoughtProbe achieves 38.1% accuracy, outperforming all baselines (Zs ToT 33.82%, Zs CoT 26.17%, SC 17.13%, Greedy 11.92%).\n- Analysis: Layer-wise probing shows hidden states best for Mistral-7b, attention activations best for Phi-1.5 and Gemma2-2b; classifier logits correlate with CoT correctness and quality.\n- Framework improves exploration and answer selection by leveraging classifier-guided beam search and marginalization over answer pools.\n- Appendix includes theoretical proof, time complexity, and hyperparameter impact studies.",
+  "atomic_facts": [
+    "ThoughtProbe uses Logistic Regression classifiers on token-level representations from Mistral-7b, Gemma2-2b, and Phi-1.5 LLMs to distinguish CoT vs non-CoT responses.",
+    "Classifiers achieve over 80% AUC-ROC and F1-score in CoT classification across optimal layers and representation types.",
+    "Classifier logits are theoretically justified as ranking scores for CoT candidate selection based on Bradley-Terry model equivalence.",
+    "Beam search parameters: depth m=3, beam width n=3, k=10 candidates per step, token generation lengths [1,20,20].",
+    "Datasets used include GSM8K, MultiArith, SVAMP, MAWPS for math reasoning, and CoinFlips for logical reasoning.",
+    "ThoughtProbe achieves 38.1% accuracy on GSM8K, outperforming baselines such as Zero-shot Tree of Thought (33.82%) and Zero-shot CoT (26.17%).",
+    "Layer-wise analysis shows hidden states best for Mistral-7b, attention activations best for Phi-1.5 and Gemma2-2b in CoT classification.",
+    "Completion phase extends leaf nodes with two greedy decoding steps generating 100 tokens each."
+  ]
+}

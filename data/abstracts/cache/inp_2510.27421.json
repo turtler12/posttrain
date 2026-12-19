@@ -1,0 +1,13 @@
+{
+  "input_text": "- Problem: Investigate age and ethnic bias in breast cancer segmentation using the MAMA-MIA dataset, which includes 1,506 female breast cancer DCE-MRI cases from four cohorts (DUKE, I-SPY1 & 2, NACT).\n- Dataset: Ethnicity distribution is 74.9% Caucasian, 16.0% African-American, 5.7% Asian, 3.4% other; Age groups divided into Young (<40, 23.2%), Middle (40-55, 50.1%), Older (>55, 26.6%).\n- Methodology: Dual annotations with gold (expert radiologists) and silver (automated model) labels; silver labels rated qualitatively. Bias measured using Dice score, HD95, expert ratings, Demographic Parity Difference (DPD), and Disparate Impact Ratio (DIR).\n- Controlled experiment: Trained nnU-Net on an age-balanced cohort (n=1,047) to isolate representational imbalance effects.\n- Results: Significant age bias found; younger patients have lower segmentation quality (Dice DPD=0.0887, DIR=0.699). Bias persists after adjusting for data source and balancing training data (fairness gap 0.0399, p=0.026).\n- Ethnic bias masked by data aggregation; Asian subgroup shows significant HD95 disparity (p=0.0046, DIR=0.52). Data source is a major confounder, with disparities amplified in specific cohorts (e.g., ISPY2 Dice DPD=10%).\n- Different metrics reveal different bias types: Dice shows intrinsic bias, HD95 bias largely due to data source confounding.\n- Implications: Biases could worsen health inequities if unaddressed; transparency aims to promote equitable AI in healthcare.",
+  "atomic_facts": [
+    "MAMA-MIA dataset contains 1,506 female breast cancer DCE-MRI cases from four cohorts: DUKE, I-SPY1 & 2, and NACT.",
+    "Ethnicity distribution: 74.9% Caucasian, 16.0% African-American, 5.7% Asian, 3.4% other minorities.",
+    "Age groups: Young (<40 years, 23.2%), Middle (40-55 years, 50.1%), Older (>55 years, 26.6%).",
+    "Automated segmentation quality shows age bias with Dice score DPD of 0.0887 and DIR of 0.699 favoring older patients.",
+    "Age-related bias persists after adjusting for data source and balancing training cohort (fairness gap 0.0399, p=0.026).",
+    "Ethnic bias masked by data aggregation; Asian subgroup has significant HD95 disparity (p=0.0046) with DIR of 0.52.",
+    "Data source is a significant confounder for both Dice (F=11.78, p=1.2×10⁻⁷) and HD95 (F=9.10, p=6.0×10⁻⁶) metrics.",
+    "Within ISPY2 cohort, ethnic Dice score disparity (DPD) increased to 10%, showing site-specific bias amplification."
+  ]
+}

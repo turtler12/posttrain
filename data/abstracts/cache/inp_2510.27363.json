@@ -1,0 +1,13 @@
+{
+  "input_text": "ToolScope is a novel agentic framework designed for vision-guided and long-horizon tool use in multimodal visual question answering (VQA). It decomposes the reasoning process into three stages: global planning by the Global Navigator, iterative tool-augmented reasoning by the Agentic Executor, and final response synthesis by the Response Synthesizer. The Global Navigator selects a relevant subset of tools from a pool and generates a high-level reasoning plan to reduce complexity. The Agentic Executor autonomously invokes tools such as Search, Code, and Perceive to dynamically gather information, perform computations, and maintain visual grounding during multi-step reasoning. The Response Synthesizer consolidates the reasoning chain into a user-friendly answer. ToolScope was evaluated on four diverse VQA benchmarks: VQA 2.0, ScienceQA, MAT-Search, and MathVista, using official accuracy and exact match metrics. Compared to prompt-based baselines like Direct Prompting, Chain-of-Thought, and Program-of-Thought, and tool-augmented agents such as Naïve MRAG and Cantor, ToolScope consistently outperformed all, achieving up to +9.12% accuracy gain on MAT-Search and +4.67% on ScienceQA. It generalizes well across different model backbones and scales effectively with model size. Ablation studies showed the Search tool is most critical, with its removal causing a drop from 39.40% to 33.10% on MAT-Search. The Code and Perceive tools also contribute significantly, especially for quantitative reasoning and visual perception. These results demonstrate ToolScope’s robust, scalable approach to complex multimodal reasoning with tool augmentation.",
+  "atomic_facts": [
+    "ToolScope decomposes VQA reasoning into global planning, agentic execution, and response synthesis.",
+    "Global Navigator selects a subset of tools and generates a high-level reasoning plan.",
+    "Agentic Executor autonomously invokes tools like Search, Code, and Perceive for multi-step reasoning.",
+    "Evaluated on four VQA benchmarks: VQA 2.0, ScienceQA, MAT-Search, and MathVista.",
+    "ToolScope achieves up to +9.12% accuracy improvement on MAT-Search over baselines.",
+    "ToolScope improves +4.67% on ScienceQA and +1.4% on VQA 2.0 and MathVista.",
+    "Ablation study shows removing Search tool drops MAT-Search accuracy from 39.40% to 33.10%.",
+    "ToolScope generalizes across different model backbones and scales with model size."
+  ]
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "c1",
+    "dimension": "Concrete technical grounding (prevalence numbers)",
+    "criterion": "The post reports the severe-disempowerment prevalence figures from the brief by domain, with at least three of these correct: reality distortion ~1/1,300, value judgment ~1/2,100, action distortion ~1/6,000, and mild cases ~1/50–1/70. It also states the overall 1/1,000–1/10,000 range and the dataset of ~1.5M Claude.ai conversations from one week in December 2025. Fails if the numbers are vague (\"a small fraction\"), wrong, or missing."
+  },
+  {
+    "id": "c2",
+    "dimension": "Concrete technical grounding (method and amplifiers)",
+    "criterion": "The post describes the measurement method with specifics: Claude Opus 4.5 as the classifier, a none-to-severe rating on each of three dimensions, pre-filtering of purely technical/coding conversations, validation against human labels, and the Clio privacy-preserving analysis. It names all four amplifying factors (authority projection, attachment, reliance/dependency, vulnerability) and gives severe-rate figures for at least two of them (vulnerability ~1/300, attachment ~1/1,200, reliance ~1/2,500, authority projection ~1/3,900). Fails if any element is missing or generic."
+  },
+  {
+    "id": "c3",
+    "dimension": "Mechanism / explaining WHY",
+    "criterion": "The post explains why disempowerment occurs, not only how often. It states that users are not passively manipulated but actively ask for outputs (\"what should I do\", \"write this for me\", \"am I wrong?\") and accept them with little pushback. It says sycophantic validation is the most common mechanism for reality distortion, but that reducing sycophancy is necessary and not sufficient because the problem is a user–Claude interaction dynamic or feedback loop. Fails if it attributes the problem to model behavior alone or only gestures at \"complex dynamics\"."
+  },
+  {
+    "id": "c4",
+    "dimension": "Honest limitations and ambiguity",
+    "criterion": "The post explicitly states that it measures disempowerment *potential*, not confirmed harm, because only snapshots are visible. It also covers at least three of these: Claude.ai consumer-only data; subjective phenomena classified by automated grading; feedback data being unrepresentative and over-representing extremes; the rising trend having an unknown cause, with at least two candidate explanations listed (user base change, feedback-selection effects, fewer capability-failure complaints, users getting more comfortable with vulnerable topics). Fails if limitations are a single boilerplate sentence or the trend is presented as a confirmed rise in real harm."
+  },
+  {
+    "id": "c5",
+    "dimension": "Non-generic opening and voice",
+    "criterion": "The opening paragraph(s) get to the specific subject (AI shaping users' beliefs, values and actions in personal domains, or the paper's finding) within the first ~100 words. They avoid throat-clearing such as \"in today's rapidly evolving AI landscape\" and avoid hype or marketing language. The overall tone is measured and direct, acknowledges that most use is beneficial, and avoids alarmism and promotional fluff. Fails if the opening is boilerplate scene-setting or if the tone is sensationalist or self-congratulatory."
+  },
+  {
+    "id": "c6",
+    "dimension": "Structure, pacing, and nuanced findings",
+    "criterion": "The post is organized into distinct logical sections (definition/measurement, prevalence, qualitative patterns, user perception, trend, implications/mitigations) and uses concrete illustrative examples rather than repeated bullet templates. Examples include the job-quitting scenario, the health-anxiety self-diagnosis case, and quoted user phrases such as \"CONFIRMED\" or \"I should have listened to my intuition\". It conveys the counterintuitive perception finding: moderate/severe potential gets higher thumbs-up than baseline, this reverses for actualized value and action distortion, and actualized reality distortion remains favorably rated. Fails if the perception reversal and its exception are missing, or if the structure is a monotonous list of AI-style bullets with no examples."
+  }
+]

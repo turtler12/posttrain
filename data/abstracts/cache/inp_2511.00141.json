@@ -1,0 +1,13 @@
+{
+  "input_text": "- Problem: Efficiently compress visual tokens from long videos for video language models (LMMs) without losing key information.\n- Method: FLoC uses a facility location submodular function to select a subset of visual tokens maximizing coverage and diversity under a token budget K.\n- Facility location function sums max similarity of each token to selected subset, similarity measured by cosine similarity of embeddings.\n- Optimization via lazy greedy algorithm guarantees ~63.2% of optimal solution.\n- Framework divides video into temporal blocks for efficiency and streaming extension.\n- Experiments on Qwen2.5-VL, InternVL3, Qwen2-VL, and LLaVA-Next-Video models.\n- Benchmarks: Video-MME, LongVideoBench, MLVU, EgoSchema covering long and short videos.\n- Results: FLoC outperforms other token compression methods (TS-LLaVA, LongVU, DivPrune, Random, DyCoke, PruneVid, STTM, Scissor, FastVID) at compression ratios 2^{-3}, 2^{-4}, 2^{-5}.\n- Example: At 2^{-3} compression on Qwen2.5-VL-7B, FLoC achieves average score 64.93 vs next best 64.70 (LongVU).\n- Implementation uses lmms-eval toolkit on NVIDIA H100 GPUs with multiprocessing.\n- FLoC balances representativeness and diversity, enabling better downstream tasks like captioning and question answering with fewer tokens.",
+  "atomic_facts": [
+    "FLoC selects visual tokens by maximizing a facility location submodular function using cosine similarity between token embeddings.",
+    "The lazy greedy algorithm used for optimization guarantees a solution with at least 63.2% of the optimal value.",
+    "FLoC divides input videos into temporal blocks to improve computational efficiency and support streaming scenarios.",
+    "Experiments conducted on Qwen2.5-VL, InternVL3, Qwen2-VL, and LLaVA-Next-Video models.",
+    "Benchmarks used include Video-MME, LongVideoBench, MLVU, and EgoSchema, covering videos from minutes to over one hour.",
+    "At a compression ratio of 2^{-3}, FLoC achieves an average score of 64.93 on Qwen2.5-VL-7B, outperforming other methods like LongVU (64.70).",
+    "The method is implemented using the lmms-eval toolkit and evaluated on NVIDIA H100 GPUs with multiprocessing.",
+    "FLoC improves efficiency and accuracy for downstream video understanding tasks such as captioning, question answering, and event detection."
+  ]
+}

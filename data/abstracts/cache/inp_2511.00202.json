@@ -1,0 +1,13 @@
+{
+  "input_text": "- Vibe coding is a new workflow where developers write software by conversing with LLMs, enabling rapid prototyping and iterative refinement.\n- Challenges include accumulating inconsistent natural language constraints over time, leading to technical debt, bugs, and security flaws; only 28% of LLM-generated code is secure and correct in a benchmark of 318 programs.\n- Formal verification can check security properties and system invariants but requires burdensome specification writing and maintenance.\n- Existing formal methods + LLM systems are Type I (verification in the loop with feedback) and Type II (post-processing outputs to satisfy specs), both needing human-supplied specs and manual integration.\n- The paper proposes Type III: Vibe Reasoning, a developer-first system that autoformalizes specifications, continuously verifies critical invariants, and integrates human and verifier feedback collaboratively.\n- The Vibe Reasoning side-car runs alongside vibe coding, managing autoformalization, verification, and feedback loops.\n- Autoformalization converts developer intent and coding best practices into formal specs, handling universal checks (e.g., exhaustive variant handling, SQL injection prevention) and application-specific constraints.\n- Key challenges in autoformalization include aligning specs with explicit/implicit intent and managing contradictions or unwieldy numbers of specs.\n- Promising LLM-based autoformalization techniques include Internal Coherence Maximization and probabilistic consensus to improve specification quality.\n- Vibe Reasoning aims to reduce developer overhead and improve code consistency and security in iterative vibe coding workflows.",
+  "atomic_facts": [
+    "LLM-generated code is secure and correct at a rate of only 28% on a 318-program benchmark",
+    "Vibe coding involves iterative development guided by accumulating natural language constraints",
+    "Type I systems use formal verification feedback loops; Type II systems post-process outputs to satisfy specs",
+    "Type III system (Vibe Reasoning) autoformalizes specs, verifies critical invariants continuously, and integrates feedback collaboratively",
+    "Universal autoformalizable checks include exhaustive variant handling and parameterized SQL enforcement",
+    "Internal Coherence Maximization is an unsupervised LLM technique for selecting consistent autoformalizations",
+    "Technical debt patterns in vibe coding include constraint inconsistency, partial-propagation bugs, state-machine divergence, and duplication debt",
+    "Formal verification integration aims to keep human involvement collaborative rather than overhead"
+  ]
+}

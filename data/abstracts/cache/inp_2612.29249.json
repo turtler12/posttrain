@@ -1,0 +1,13 @@
+{
+  "input_text": "- Problem: Improve flow-matching (FM) policies for autonomous driving by post-training with closed-loop self-finetuning (CL-SFT).\n- Methods: Propose two Corrected Self-Distillation (CSD) methods: Expert-CSD (E-CSD) and Reward-CSD (R-CSD).\n  - E-CSD blends executed plans with recorded human drives using a cubic blending function, training on blended trajectories.\n  - R-CSD uses the policy's own sampled plans, checking and repairing plans that violate reward-derived rules (collision, road boundaries, corridor, progress).\n- Rollouts: At each tick, K plans are sampled; R-CSD executes a random plan, E-CSD picks the plan closest to recorded human drive.\n- Training requires online sensor simulation at scale, provided by AlpaGym.\n- Experiments compare CL-SFT methods (RoaD, E-CSD, R-CSD) with single-turn RL baselines (Flow-GRPO, FPO++).\n- Results on A2E policy:\n  - R-CSD achieves highest score 0.939±0.003, km/inf 16.96±3.60, low collision 0.7%±0.1, and lowest off-road 0.5%±0.1.\n  - E-CSD improves over RoaD with score 0.914±0.010 and km/inf 17.53±5.46.\n  - RoaD score 0.901±0.008, km/inf 11.15±1.91.\n- Results on TF-PAI-flow policy:\n  - R-CSD achieves best score 0.942±0.001, progress 90.0%±0.6, but slightly higher collision 1.7%±0.2.\n  - E-CSD and RoaD perform similarly with scores ~0.936 and 0.934.\n- Training compute: R-CSD requires 243 GPU-hours on A2E, less than Flow-GRPO (410) and RoaD (358).\n- Policies use multi-camera or front camera inputs; A2E uses 22 RGB frames from 6 cameras, TF-PAI-flow uses 2 RGB frames from 1 camera.\n- Pretraining A2E with BC took ~9,500 H100 GPU-hours.\n- Overall, R-CSD effectively leverages reward-based corrections for closed-loop post-training, outperforming expert-guided methods and RL baselines in driving performance and efficiency.",
+  "atomic_facts": [
+    "E-CSD blends executed plans with recorded human drives using a cubic blending function over Nb waypoints.",
+    "R-CSD samples K plans per tick, checks plans against four reward-derived rules, repairs or retargets violating plans.",
+    "On A2E, R-CSD achieves score 0.939±0.003, km/inf 16.96±3.60, collision 0.7%±0.1, off-road 0.5%±0.1, GPU hours 243.",
+    "On A2E, E-CSD achieves score 0.914±0.010, km/inf 17.53±5.46, collision 0.3%±0.1, off-road 0.9%±0.4, GPU hours 346.",
+    "On A2E, RoaD achieves score 0.901±0.008, km/inf 11.15±1.91, collision 0.5%±0.1, off-road 1.2%±0.2, GPU hours 358.",
+    "On TF-PAI-flow, R-CSD achieves score 0.942±0.001, progress 90.0%±0.6, collision 1.7%±0.2, GPU hours 192.",
+    "A2E policy uses 22 RGB frames from 6 cameras and outputs 64 future ego poses at 10 Hz over 6.4 s.",
+    "Pretraining A2E with behavioral cloning took approximately 9,500 H100 GPU-hours."
+  ]
+}

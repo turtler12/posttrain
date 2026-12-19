@@ -1,0 +1,13 @@
+{
+  "input_text": "ORGEval is a novel evaluation framework for assessing modeling equivalence in optimization modeling, focusing on MILP/LP problems. It formalizes model equivalence via instance-level isomorphism, allowing permutation of variables and constraints but disallowing changes that alter the model's physical meaning. Models and their instances are represented as weighted bipartite graphs, where nodes correspond to constraints and variables, and edges are weighted by constraint coefficients. ORGEval reduces the problem of modeling equivalence to graph isomorphism testing, approximated efficiently by the Weisfeiler-Lehman test. The evaluation is conducted on Bench4Opt, a benchmark dataset of 394 optimization problems with separated model and data components, including 209 LP and MILP instances from hand-crafted and MIPLIB sources. Experiments show ORGEval is more efficient than solver-based equivalence testing, especially on hard and open instances from MIPLIB. The framework supports automated evaluation of LLM-generated models from natural language problem descriptions, aiming to improve the automation of the pre-modeling and modeling stages in optimization workflows. ORGEval's strict equivalence definition ensures that only models differing by variable/constraint reindexing are considered equivalent, excluding formulations that add slack variables or otherwise alter formulation strength.",
+  "atomic_facts": [
+    "ORGEval evaluates MILP/LP modeling equivalence via instance-level isomorphism allowing permutations of variables and constraints.",
+    "MILP/LP instances are represented as weighted bipartite graphs with variable and constraint nodes connected by edges weighted by coefficients.",
+    "Graph isomorphism testing is approximated using the Weisfeiler-Lehman test for computational efficiency.",
+    "Bench4Opt dataset contains 394 optimization modeling problems with separated model and data files, including 209 LP and MILP instances.",
+    "Bench4Opt problems come from hand-crafted sources and the MIPLIB dataset.",
+    "ORGEval demonstrates significantly higher evaluation efficiency than solver-based methods, especially on hard and open MIPLIB instances.",
+    "Model equivalence in ORGEval excludes transformations that alter the physical meaning, such as adding slack variables.",
+    "ORGEval supports automated evaluation of LLMs that generate mathematical models and solver-ready code from natural language descriptions."
+  ]
+}

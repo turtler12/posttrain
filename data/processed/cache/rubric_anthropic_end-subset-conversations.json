@@ -1,0 +1,33 @@
+[
+  {
+    "id": "c1",
+    "dimension": "Technical grounding: scope and trigger conditions",
+    "criterion": "PASS only if the post states all three of the following: (a) the feature applies to Opus 4 and 4.1 in consumer chat interfaces only, not the API; (b) Claude may end a chat only as a last resort, after multiple redirection attempts have failed and hope of a productive interaction is exhausted, or when the user explicitly asks it to end the chat; and (c) Claude is directed not to use it when a user may be at imminent risk of harming themselves or others. FAIL if any of the three is missing or only vaguely gestured at."
+  },
+  {
+    "gradeable_note": "",
+    "id": "c2",
+    "dimension": "Technical grounding: evidence from pre-deployment testing",
+    "criterion": "PASS only if the post cites the preliminary model welfare assessment from pre-deployment testing of Opus 4 (the Claude 4 model card) and names all three observed behaviors: a strong preference against harmful tasks, a pattern of apparent distress with real-world users seeking harmful content, and a tendency to end harmful conversations when given the ability in simulated user interactions. It must also say these arose mainly when users persisted after repeated refusals and redirection. FAIL if any behavior is missing or the persistence condition is omitted."
+  },
+  {
+    "id": "c3",
+    "dimension": "Mechanism / why",
+    "criterion": "PASS only if the post explains the motivation as a chain of reasoning: deep uncertainty about Claude's moral status, a decision to take the issue seriously anyway, and a low-cost intervention (letting the model exit potentially distressing interactions) adopted in case welfare is possible. It must also say the feature has secondary relevance to alignment and safeguards. FAIL if the motivation is only asserted (e.g. 'we care about AI welfare') with no uncertainty-plus-low-cost-precaution logic."
+  },
+  {
+    "id": "c4",
+    "dimension": "Limitations, tradeoffs, and failure modes",
+    "criterion": "PASS only if the post is candid about limits and costs: it acknowledges uncertainty about moral status rather than claiming Claude suffers; it describes the user-side cost of an ended chat (no new messages in that conversation) together with the mitigations (other conversations unaffected, new chat immediately, edit/retry earlier messages to branch); and it frames the feature as an ongoing experiment with a feedback channel (Thumbs or 'Give feedback') for surprising uses. FAIL if it claims the feature is settled or costless, or omits the user-impact details."
+  },
+  {
+    "id": "c5",
+    "dimension": "Opening quality and structure",
+    "criterion": "PASS only if the first one or two sentences state the concrete news (Opus 4/4.1 can now end a rare subset of conversations in consumer chat) with no generic throat-clearing about the AI landscape, AND the post follows a logical order (announcement, motivation, evidence, guardrails, user experience, next steps) in roughly 400-650 words. FAIL if it opens with scene-setting or hype, or if the order is jumbled or padded far beyond or below that length range."
+  },
+  {
+    "id": "c6",
+    "dimension": "Voice and restraint",
+    "criterion": "PASS only if the tone is plain, measured, and first-person-plural institutional, with no hype or marketing language ('groundbreaking', 'revolutionary'), no anthropomorphic overclaiming (e.g. stating as fact that Claude 'feels pain' or 'suffers'), and no filler or repetitive bullet-template padding. Hedged wording such as 'apparent distress' or 'in case such welfare is possible' should be preserved. Any bullets must be limited to the three observed behaviors or similarly substantive lists. FAIL if the tone is promotional or overclaiming, or if the post is padded with generic bullets or repeated restatements."
+  }
+]

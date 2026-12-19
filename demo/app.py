@@ -500,6 +500,7 @@ MODEL_META: dict[str, dict[str, Any]] = {
     "abstract_opd_v1": {"label": "Abstract OPD v1", "tag": "GRPO", "effort": "0.15", "order": 17},
     "grpo_r3": {"label": "GRPO Run 3 (OPD→GRPO)", "tag": "GRPO", "effort": "0.15", "order": 18},
     "frontier_claude_sonnet_5_5": {"label": "Claude Sonnet 5.5", "tag": "Frontier", "effort": "—", "order": 20},
+    "frontier_gpt41": {"label": "GPT-4.1 (Vanilla)", "tag": "Frontier", "effort": "—", "order": 21},
 }
 
 
@@ -553,7 +554,35 @@ def _collect_benchmark_results() -> dict[str, Any]:
         for gm in grpo_eval_data["models"]:
             gname = gm.get("name")
             if gname and gname != "real_published":
-                grpo_by_name[gname] = gm
+                grpo_by_name[gname] = dict(gm)
+
+        base_gm = grpo_by_name.get("base_inkling_2_mini", {})
+        # Enrich Claude Sonnet 5.5 with exact inverse WR vs. Base from base_inkling_2_mini
+        if "frontier_claude_sonnet_5_5" in grpo_by_name and grpo_by_name["frontier_claude_sonnet_5_5"].get("wr_vs_base") is None:
+            b_vs_f = base_gm.get("wr_vs_frontier")
+            if isinstance(b_vs_f, (int, float)):
+                grpo_by_name["frontier_claude_sonnet_5_5"]["wr_vs_base"] = round(1.0 - b_vs_f, 3)
+                wlt = base_gm.get("wlt_vs_frontier", "")
+                if isinstance(wlt, str) and wlt.count("-") == 2:
+                    w, l, t = wlt.split("-")
+                    grpo_by_name["frontier_claude_sonnet_5_5"]["wlt_vs_base"] = f"{l}-{w}-{t}"
+
+        # Add GPT-4.1 (Vanilla) frontier reference from measured base_inkling_2_mini vs. GPT-4.1
+        b_vs_g = base_gm.get("wr_vs_gpt41")
+        if isinstance(b_vs_g, (int, float)):
+            wlt_g = base_gm.get("wlt_vs_gpt41", "")
+            inv_wlt_g = None
+            if isinstance(wlt_g, str) and wlt_g.count("-") == 2:
+                w, l, t = wlt_g.split("-")
+                inv_wlt_g = f"{l}-{w}-{t}"
+            grpo_by_name["frontier_gpt41"] = {
+                "name": "frontier_gpt41",
+                "label": "GPT-4.1 (Vanilla)",
+                "wr_vs_base": round(1.0 - b_vs_g, 3),
+                "wlt_vs_base": inv_wlt_g,
+                "wr_vs_gpt41": 0.5,
+                "wlt_vs_gpt41": "anchor",
+            }
 
     discovered: set[str] = set(grpo_by_name.keys())
     for folder, suffix in [
@@ -706,7 +735,7 @@ def _collect_benchmark_results() -> dict[str, Any]:
                 "se_vs_base": None if name == "base_inkling_2_mini" else _bse(wr_b),
                 "wlt_vs_base": gm.get("wlt_vs_base"),
                 "wr_vs_gpt41": wr_g,
-                "se_vs_gpt41": _bse(wr_g),
+                "se_vs_gpt41": None if name == "frontier_gpt41" else _bse(wr_g),
                 "wlt_vs_gpt41": gm.get("wlt_vs_gpt41"),
                 "wr_vs_frontier": wr_f,
                 "se_vs_frontier": _bse(wr_f),

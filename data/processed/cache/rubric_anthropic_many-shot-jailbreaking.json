@@ -1,0 +1,32 @@
+[
+  {
+    "id": "c1",
+    "dimension": "Concrete technical grounding (context window numbers)",
+    "criterion": "The post states the context-window growth with specific figures from the brief (about 4,000 tokens at the start of 2023, roughly a long essay, versus 1,000,000+ tokens in some models, roughly several long novels, or 'hundreds of times larger') and ties that growth to the new attack surface. Vague phrasing such as 'context windows have grown a lot' fails."
+  },
+  {
+    "id": "c2",
+    "dimension": "Concrete technical grounding (attack mechanics and results)",
+    "criterion": "The post defines a 'shot' as one faux User/Assistant dialogue in which the assistant complies with a harmful query, and explains that the real target query comes at the end of the prompt. It also reports that up to 256 shots were tested, that a few shots still trigger refusal, and that harmful responses rise past a threshold. At least one concrete example is given (lockpicking as the faux shot, bomb-building as the target), plus at least two of the named harm categories (violent/hateful statements, deception, discrimination, regulated content such as drugs or gambling). All of these elements must be present."
+  },
+  {
+    "id": "c3",
+    "dimension": "Mechanism / explaining why",
+    "criterion": "The post explains why MSJ works by framing it as a special case of in-context learning (learning from prompt contents alone, with no fine-tuning). It states that MSJ and benign ICL tasks follow the same kind of power law in the number of demonstrations, and it uses this to explain why larger models often need shorter prompts, since they are better at ICL. A bare assertion such as 'models learn from context' without the power-law link and the model-size implication fails."
+  },
+  {
+    "id": "c4",
+    "dimension": "Honest limitations and mitigation tradeoffs",
+    "criterion": "The post evaluates each mitigation with its specific outcome and cost. Limiting context length prevents the attack but sacrifices long-input benefits. Fine-tuning to refuse MSJ-like queries only delays the attack, because more shots are needed but harm still appears. Prompt classification/modification is the most effective, cutting attack success from 61% to 2% in one case. The post also admits that usefulness tradeoffs are still being studied and that attack variants might evade detection. Presenting the 61%→2% result as a complete fix fails."
+  },
+  {
+    "id": "c5",
+    "dimension": "Strong non-generic opening and structure",
+    "criterion": "The first paragraph states the specific finding, which is a jailbreak technique called 'many-shot jailbreaking' that works on the author's models and on other labs' models, and that other developers were briefed and mitigations are deployed. It does not open with generic throat-clearing about the AI landscape or about LLMs transforming everything. The body is organized into logically ordered sections covering motivation for publishing, the attack, why it works, mitigations, and conclusion, without repetitive bullet-template filler."
+  },
+  {
+    "id": "c6",
+    "dimension": "Authentic researcher voice and publication rationale",
+    "criterion": "The post uses a direct, measured first-person-plural researcher voice. It gives the actual reasons for publishing: speeding up a fix, fostering a culture of open exploit sharing after confidential disclosure to academia and competitors, the likelihood of independent discovery given that short-context versions are already studied, and the fact that current models are not catastrophic-risk but future ones might be. It avoids hype, marketing language and sensationalism, and the conclusion makes a restrained point that harmless-seeming capability gains such as longer context can have unforeseen consequences."
+  }
+]

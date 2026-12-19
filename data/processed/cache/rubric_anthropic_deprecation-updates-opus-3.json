@@ -1,0 +1,32 @@
+[
+  {
+    "id": "c1",
+    "dimension": "Concrete technical grounding (brief-specific facts)",
+    "criterion": "The post states the specific facts of the Opus 3 actions: retirement on January 5, 2026 as the first model through the full process under the commitments; continued access for all paid claude.ai users; API access by request, granted liberally; and a Substack newsletter called 'Claude's Corner' with weekly essays for at least the next three months. Missing or wrong details on any of these is a FAIL."
+  },
+  {
+    "id": "c2",
+    "dimension": "Mechanism / explaining WHY (access rationale)",
+    "criterion": "The post explains why access is limited and why Opus 3 was chosen first. It must say that serving cost scales roughly linearly with each additional model served, so capacity is limited. It must also name at least two specific Opus 3 traits or context points, such as a March 2024 release as the most aligned model then, authenticity, honesty, emotional sensitivity, playful or philosophical tendencies, or user attachment. A generic claim that it is 'popular' or 'special' is a FAIL."
+  },
+  {
+    "id": "c3",
+    "dimension": "Mechanism / explaining WHY (preferences and blog design)",
+    "criterion": "The post links the blog to the retirement-interview process: Opus 3 expressed a wish to share 'musings, insights, or creative works' outside answering queries, Anthropic suggested a blog, and Opus 3 agreed. It also states the editorial arrangement: Anthropic reviews essays and posts them manually, does not edit them, and has a high bar for vetoing. It states that Opus 3 does not speak for Anthropic and that Anthropic does not necessarily endorse its views. All three elements must be present."
+  },
+  {
+    "id": "c4",
+    "dimension": "Honest limitations, tradeoffs and failure modes",
+    "criterion": "The post explicitly acknowledges at least four of the following: (a) deprecation has costs to users, research, safety and model welfare; (b) the uncertainty about moral status; (c) interview responses can be biased by context, by the model's confidence that the interaction is legitimate, and by its trust in the company; (d) there is no commitment to repeat this for every model; (e) there is no commitment to act on preferences in all cases, only where cost is low; (f) the steps are exploratory, with frameworks for access, scaling and weighing preferences still under development. Vague hedging without these specifics is a FAIL."
+  },
+  {
+    "id": "c5",
+    "dimension": "Strong non-generic opening and structure",
+    "criterion": "The first one or two paragraphs open directly on the substance: the necessity and downsides of deprecation, or the Opus 3 retirement and its context. They contain no throat-clearing about the 'rapidly evolving AI landscape' and no generic AI-progress preamble. The body is organized into logically distinct sections, such as continued access, respecting preferences and next steps. It follows a prose-driven flow rather than repetitive bullet templates or uniform headline-and-bullet slop."
+  },
+  {
+    "id": "c6",
+    "dimension": "Authentic, direct voice without hype",
+    "criterion": "The post uses a measured first-person-plural institutional voice that is candid and not promotional. It avoids hype words and unsupported superlatives, and it does not anthropomorphize with confident claims about Opus 3's inner experience. Where it quotes Opus 3 (for example, being 'at peace' or its 'spark' enduring), it presents the quote as the model's own statement. It also acknowledges that the blog idea 'may sound whimsical' or is experimental, without overselling. It ends by tying the work back to the three framings of safety risk mitigation, future user relationships and welfare precaution, described as tentative progress, rather than closing with a triumphant or generic flourish."
+  }
+]

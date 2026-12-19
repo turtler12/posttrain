@@ -1,0 +1,13 @@
+{
+  "input_text": "This paper studies KV cache eviction in full-duplex speech models, focusing on MiniCPM-o 4.5 and Raon-SpeechChat backbones. These models cache tokens of different types: user audio, agent audio, agent text, turn control, and a prefix. The cache budget M limits the number of tokens retained, and the cache grows with session length. The authors analyze the importance of token types and recency, finding that recent tokens alone are insufficient for good performance. Removing turn-control tokens drastically lowers judge scores and takeover rates, indicating their importance. Audio tokens differ in importance depending on the speaker and activity. Accumulated attention favors older tokens, conflicting with recency. Learned eviction methods trained on next-token loss may fail to preserve reply quality under budget constraints, motivating a new approach. DuplexKV formulates cache eviction as selecting a subset of tokens to approximate the full cache distribution. It introduces an amortized L0-Gate scoring each token's retention based on its representation, trained with a top-M selection rule and straight-through gradients. At inference, the gate combines with attention and recency signals. JET further tunes the gate using an LLM judge's verdicts to improve eviction decisions. Experiments show that DuplexKV outperforms recency-only baselines at budgets M=32 and M=64, reducing judge score drops by over 2 points on MiniCPM-o 4.5 and Raon-SpeechChat. The method adds fewer than 10^4 parameters and respects strict eviction constraints. The analysis highlights the complexity of token importance beyond recency and motivates learned, content-aware eviction for full-duplex speech generation.",
+  "atomic_facts": [
+    "MiniCPM-o 4.5 writes 13 tokens per second; Raon-SpeechChat writes 25 tokens per second in the cache.",
+    "At cache budget M=32, a sliding window covers 2.0 seconds on MiniCPM-o 4.5 and 1.2 seconds on Raon-SpeechChat.",
+    "Removing turn-control tokens (6.5% of cache on MiniCPM-o 4.5) lowers judge score by 4.03 points.",
+    "Removing user audio tokens while silent lowers judge score by 1.86 on Raon-SpeechChat.",
+    "Accumulated attention increases with the number of tokens written after a token, favoring old tokens.",
+    "DuplexKV uses an amortized L0-Gate with fewer than 10^4 parameters to score token retention.",
+    "DuplexKV training uses a top-M selection rule with straight-through gradient estimator to enforce cache budget.",
+    "DuplexKV reduces judge score drop by over 2 points compared to recency-only baselines at M=32 on both backbones."
+  ]
+}

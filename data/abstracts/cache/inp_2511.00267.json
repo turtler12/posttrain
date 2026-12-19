@@ -1,0 +1,13 @@
+{
+  "input_text": "- Problem: Increasing interference in shared radio-frequency (RF) spectrum complicates signal separation due to overlapping signals in time, frequency, and space.\n- Method: Developed deep learning-based interference rejection methods tailored to RF signals, specifically UNet and WaveNet architectures capturing temporal dependencies.\n- Dataset: Released a new RF signal dataset with over-the-air and lab-generated recordings in the 2.4 GHz ISM band and 5G signals; includes unknown generative processes for interference signals.\n- Experiments: Compared deep learning methods against classical baselines (matched filter, LMMSE) on QPSK signals with CommSignal5G1 interference.\n- Results: Deep learning methods significantly outperform baselines at low SINR; WaveNet achieves BER near 10^-3 at -18 dB SINR while LMMSE remains above 10^-1.\n- Additional challenges: Tornado Network Challenge with 200,000+ radar samples for tornado detection; Satellite Pattern-of-Life Identification Challenge with 2,402 satellite trajectories for behavior classification.\n- Overall: Demonstrates potential of ML for complex RF interference rejection and other Air Force AI challenges, supported by publicly available datasets and benchmarks.",
+  "atomic_facts": [
+    "The RF Challenge dataset includes over-the-air and lab-generated recordings primarily in the 2.4 GHz ISM band and 5G signals via cable setup.",
+    "Interference signals EMISignal1, CommSignal2, CommSignal3, and CommSignal5G1 have unknown generative processes and are provided only as recordings.",
+    "Deep learning architectures used are UNet with multiscale convolutional kernels and WaveNet with dilated convolutions capturing long-term dependencies.",
+    "WaveNet achieves a bit error rate (BER) near 10^-3 at -18 dB signal-to-interference-and-noise ratio (SINR) on QPSK signals with CommSignal5G1 interference.",
+    "Classical baselines matched filter (MF) and linear minimum mean squared error (LMMSE) estimation perform significantly worse, with LMMSE BER not dropping below 10^-1 at -18 dB SINR.",
+    "The Tornado Network (TorNet) dataset contains over 200,000 radar samples from 9 years of WSR-88D radar data, including multiple radar variables and metadata.",
+    "The Satellite Pattern-of-Life Identification Dataset (SPLID) includes 2,402 satellite trajectories with six-month spans and expert-annotated behavioral mode transitions.",
+    "The 2024 AI Innovation in Space Challenge had 126 registered teams and 35 active submitters, using ML techniques like CNNs and LSTMs for satellite behavior classification."
+  ]
+}

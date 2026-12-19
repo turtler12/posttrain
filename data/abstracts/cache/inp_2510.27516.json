@@ -1,0 +1,13 @@
+{
+  "input_text": "This paper addresses the challenges of Transformer-based text summarization models in handling long sequences, computational inefficiency, and context preservation. The authors propose BiSparse-AAS, a novel framework combining bilinear attention, sparse attention, and adaptive attention spans to improve efficiency and scalability. Bilinear attention reduces parameter count from 124M (GPT-2 baseline) to ~102M by introducing a learnable weight matrix, lowering complexity from O(N^2*d) to O(N*d). Sparse attention applies a dynamic sparsity threshold (0.05 to 0.1) to mask less relevant tokens, focusing computation on critical parts of the input. Adaptive attention spans dynamically adjust attention ranges to preserve context in long documents. The model maintains a base context window of 1024 tokens, consistent with GPT-2, but mechanisms enable potential extension beyond this. BiSparse-AAS is evaluated on multiple datasets, including CNN/DailyMail, XSum, OpenWebText, and Gigaword, using metrics like perplexity, token-level F1, precision, recall, ROUGE, and BERTScore. The architecture retains standard Transformer residual connections and layer normalization for stable training. Results demonstrate improved computational efficiency and scalability while maintaining strong summarization performance. The framework supports both extractive and abstractive summarization and is suitable for deployment in resource-constrained environments. Overall, BiSparse-AAS offers a scalable, context-aware solution addressing long-sequence summarization limitations in existing Transformer models.",
+  "atomic_facts": [
+    "BiSparse-AAS reduces parameter count from 124 million (GPT-2) to approximately 102 million",
+    "Bilinear attention lowers computational complexity from O(N^2 * d) to O(N * d)",
+    "Sparse attention uses a dynamic sparsity threshold between 0.05 and 0.1",
+    "Base context window is 1024 tokens, consistent with GPT-2",
+    "Evaluated on CNN/DailyMail, XSum, OpenWebText, and Gigaword datasets",
+    "Performance metrics include perplexity, token-level F1, precision, recall, ROUGE, and BERTScore",
+    "Model architecture includes standard Transformer residual connections and layer normalization",
+    "BiSparse-AAS supports both extractive and abstractive summarization tasks"
+  ]
+}

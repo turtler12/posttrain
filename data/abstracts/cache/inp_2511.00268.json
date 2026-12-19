@@ -1,0 +1,13 @@
+{
+  "input_text": "This paper introduces IL-PCSR, a novel legal corpus for Indian law designed to support both Prior Case Retrieval (PCR) and Legal Statute Retrieval (LSR). The dataset includes 6,271 query case judgments, 936 statutes, and 3,183 precedent cases from Indian Supreme and High Courts, spanning 1950–2019. The queries are split 8:1:1 for training, validation, and testing, with anonymization of citations and entities to prevent bias. IL-PCSR uniquely enables parallel retrieval of statutes and precedents for the same query, unlike prior datasets that focus on one or the other. Retrieval tasks are modeled as ranking problems over candidate pools. Baseline methods include lexical BM25 variants, event-based filtering using SpaCy and LLM-extracted events, and semantic models such as SAILER, Event-GNN, and Para-GNN. Summarization with GPT-4o-mini is employed to reduce noise and highlight task-specific context, generating separate summaries for LSR and PCR. Experiments show lexical BM25 achieves moderate F1 scores (e.g., 17.8% for LSR 3-gram), while semantic Para-GNN with summaries fine-tuned separately achieves the best LSR F1 of 32.85% and MAP of 44.03%. Ensemble methods combining Event-GNN and BM25 further improve results, reaching up to 33.87% F1 for LSR and 36.93% F1 for PCR. The dataset and methods reflect real-world challenges including held-out candidates and zero-frequency statutes or precedents. This work provides a comprehensive benchmark for Indian legal retrieval and demonstrates the benefits of combining lexical, semantic, and summarization approaches.",
+  "atomic_facts": [
+    "IL-PCSR dataset contains 6,271 query case judgments, 936 statutes, and 3,183 precedent cases.",
+    "The dataset covers Indian Supreme Court and High Courts cases from 1950 to 2019.",
+    "Queries are split into train/validation/test in an 8:1:1 ratio.",
+    "Citations and named entities are anonymized with over 98% effectiveness.",
+    "Lexical BM25 3-gram achieves 17.80% F1 for LSR and 32.21% F1 for PCR.",
+    "Para-GNN with summaries fine-tuned separately achieves 32.85% F1 and 44.03% MAP for LSR.",
+    "Ensemble of Event-GNN and BM25 reaches 33.87% F1 and 45.17% MAP for LSR, and 36.93% F1 for PCR.",
+    "Summarization uses GPT-4o-mini to create separate LSR and PCR-focused summaries for queries."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "input_text": "- MOLEXA network predicts molecular structures from 3D ion momenta measured by Coulomb Explosion Imaging (CEI).\n- Input embedding includes atomic number, charge state, and molecular-frame momentum; processed through residual blocks and Transformer with Memory (TM) blocks.\n- Dynamics Extraction Module uses six TM blocks combining Transformer and memory gates (forget, update, output) improving atomic distance and angle error by up to 4%.\n- Structure Denoising Module reconstructs molecular structures via reverse diffusion with five iterative refinements, starting from noisy inputs.\n- Uncertainty Estimation Module predicts error probabilities across predefined bins (0 to 9.95 Å) using TM blocks.\n- Two-stage training: first on a large approximate dataset (6 million entries) generated with a modified error function and Runge-Kutta propagation; second on a smaller ab initio dataset (76,000 entries) from MC/MD and classical over-the-barrier simulations.\n- Ab initio simulations modeled XFEL pulses at 2 keV, 1 mJ, 15 fs duration, 1 μm spot, simulating 300 molecules with <10 atoms, averaging 10 structures and 10 charge-state combinations each.\n- MOLEXA achieves effective molecular structure reconstruction and provides uncertainty estimates; potential for time-resolved snapshots during chemical reactions.\n- Supplementary info includes inference time distributions and correlation between predicted uncertainty and standard deviation of predictions.",
+  "atomic_facts": [
+    "MOLEXA uses six Transformer with Memory (TM) blocks in the Dynamics Extraction Module.",
+    "Memory operations reduce mean atomic distance error by 3.6% and maximum error by 4%.",
+    "Structure Denoising Module performs five iterations of reverse diffusion for structure refinement.",
+    "Training dataset includes 76,000 entries from ab initio simulations of 300 molecules with fewer than 10 atoms.",
+    "Approximate forward model dataset contains 6 million entries used in first training stage.",
+    "XFEL pulse parameters: 2 keV photon energy, 1 mJ pulse energy, 15 fs pulse duration, 1 μm focal spot size.",
+    "Uncertainty estimation bins range from 0 to 9.95 Å with 0.05 Å increments.",
+    "Two-stage training improves model performance addressing data scarcity in physical sciences."
+  ]
+}

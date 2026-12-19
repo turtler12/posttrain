@@ -1,0 +1,13 @@
+{
+  "input_text": "This paper addresses the challenge of realistically modeling pedestrian-driver interactions by incorporating human perceptual and motor constraints into a multi-agent reinforcement learning (RL) framework. The method involves two policies: one for the pedestrian and one for the vehicle, trained in a simulated environment replicating real-world road geometry and initial conditions. Four model variants are evaluated: No-Constraint (NC), Visual-Constraint (VC), Motor-Constraint (MC), and Visual-and-Motor-Constraint (VMC). Human constraints include noisy visual input modeled as Gaussian angular noise at the retina level, gaze-dependent acuity, and biomechanically constrained motor control. The models were trained and tested on a real-world dataset of pedestrian-vehicle interactions, with simulations initialized from actual human starting conditions and repeated five times to capture variability. Performance was assessed using negative log-likelihood (NLL), average displacement error (ADE), and final displacement error (FDE). Results show the VMC model outperforms others with the lowest NLL (2.42), ADE (2.87 m), and FDE (5.41 m), indicating the best fit to real-world data. The BC (behavioral cloning) baseline performed worse, especially in pedestrian speed distribution. Distributional similarity was further supported by Kolmogorov-Smirnov statistics across key metrics. The study confirms that incorporating both visual and motor human constraints yields more realistic interaction modeling. Additional validation with three-fold cross-validation confirmed the robustness of these findings.",
+  "atomic_facts": [
+    "The study models pedestrian-vehicle interaction as a multi-agent RL problem with pedestrian and vehicle policies.",
+    "Four model variants were evaluated: No-Constraint (NC), Visual-Constraint (VC), Motor-Constraint (MC), and Visual-and-Motor-Constraint (VMC).",
+    "Human perceptual constraints include Gaussian angular noise at the retina with standard deviation ν, modeling noisy visual input.",
+    "The VMC model achieved the best performance with NLL = 2.42, ADE = 2.87 meters, and FDE = 5.41 meters.",
+    "The BC baseline model had higher NLL (3.92) and larger errors (ADE = 5.92 m, FDE = 11.54 m), especially poor in pedestrian speed distribution.",
+    "Kolmogorov-Smirnov statistics showed the VMC model had the closest distributional similarity to real-world data across pedestrian speed, vehicle speed, inter-agent distance, and projected PET.",
+    "Simulations were initialized from real-world starting conditions and repeated five times to account for variability.",
+    "Three-fold cross-validation confirmed the model ranking and robustness of results."
+  ]
+}

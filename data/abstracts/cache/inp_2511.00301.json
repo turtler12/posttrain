@@ -1,0 +1,13 @@
+{
+  "input_text": "- Problem: Evaluating uncertainty quantification (UQ) methods in deep learning for photoplethysmography signal analysis, focusing on reliability of uncertainty estimates.\n- Methods: Implemented scalable UQ techniques including Monte Carlo Dropout (MCD), Deep Ensembles (DE), Conformal Prediction (CP), post-hoc recalibration (Isotonic Regression (IR), Temperature Scaling (TS)), Quantile Regression (QR), and Maximum a posteriori estimation (MAP).\n- UQ methods categorized into intrinsic modelling and post-hoc techniques; evaluated on regression and classification tasks.\n- Evaluated uncertainty reliability via calibration metrics: ECE, ACE, smECE, UCE, VCE, NLL, and AUC.\n- Experiments on atrial fibrillation (AF) classification using AlexNet and ResNet models.\n- Key results: Post-hoc recalibration methods (IR, TS) and Venn-ABERS improved confidence calibration significantly; e.g., AlexNet MCD+IR achieved ECE=0.048 and smECE=0.044.\n- DE achieved best UCE (0.043) for AlexNet, indicating better entropy-based calibration.\n- MAP method yielded least reliable uncertainties across metrics.\n- Reliability diagrams showed DE, MAP, MCD tend to be overconfident; post-hoc methods tend to be underconfident.\n- Hyperparameter choices (e.g., dropout rate) impact uncertainty quality; tuning needed for best balance between predictive performance and uncertainty reliability.\n- Overall, post-hoc recalibration and Venn-ABERS offer practical improvements in uncertainty reliability for deep learning models in medical signal analysis.",
+  "atomic_facts": [
+    "Implemented UQ methods: Monte Carlo Dropout (MCD), Deep Ensembles (DE), Conformal Prediction (CP), post-hoc recalibration (Isotonic Regression and Temperature Scaling), Quantile Regression (QR), Maximum a posteriori estimation (MAP).",
+    "Evaluated classification uncertainty reliability using metrics: ECE, ACE, smECE, UCE, VCE, NLL, and AUC.",
+    "AlexNet MCD+Isotonic Regression achieved ECE of 0.048 and smECE of 0.044, indicating improved calibration.",
+    "Deep Ensembles (DE) achieved best UCE of 0.043 on AlexNet model.",
+    "MAP estimation produced the least reliable uncertainty estimates across multiple metrics.",
+    "Post-hoc recalibration methods and Venn-ABERS improved NLL metric performance, capturing calibration and sharpness.",
+    "Reliability diagrams revealed overconfidence in DE, MAP, MCD and underconfidence in post-hoc recalibration methods.",
+    "Hyperparameter tuning, such as dropout rate for MCD, significantly affects uncertainty reliability."
+  ]
+}

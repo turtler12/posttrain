@@ -1,0 +1,12 @@
+{
+  "input_text": "- Problem: Traditional cybersecurity tabletop exercises (TTXs) are often rigid, logistically heavy, and lack adaptability, reducing learner engagement and scalability.\n- Method: AgentBnB is a browser-based simulation platform inspired by the Backdoors & Breaches card game, integrating large language model (LLM) teammates and a retrieval-augmented instructional copilot (C2D2) aligned with Bloom’s taxonomy.\n- System: Features include a real-time chat interface, stateful simulation engine operationalizing B&B rules, dynamic role-based dialogue between humans and LLM agents, and telemetry capturing gameplay and copilot usage.\n- Pedagogical goal: Support learners across Bloom’s cognitive levels from Remember to Create, with C2D2 providing just-in-time, adaptive scaffolding based on a vector database of knowledge snippets.\n- Experiments: Builds on AutoBnB’s prior work where LLM agents autonomously played B&B with up to 36% success uncovering attack chains; AgentBnB adds human-in-the-loop interaction and instructional support.\n- Evaluation: Pilot study conducted to assess usability and learning outcomes, focusing on gains across at least three adjacent Bloom levels.\n- Results: AgentBnB offers a lightweight, repeatable, immersive alternative to traditional TTXs, reducing logistical overhead and improving engagement through hybrid human-AI collaboration.\n- Limitations and future work: Discussed in later sections, including potential improvements in realism and instructional design.",
+  "atomic_facts": [
+    "AgentBnB is a browser-based simulation platform operationalizing the Backdoors & Breaches tabletop game ruleset.",
+    "AgentBnB integrates LLM teammates and a retrieval-augmented instructional copilot named C2D2 aligned with Bloom's taxonomy.",
+    "AutoBnB prior work showed GPT-based agents achieved up to 36% success in uncovering complete attack chains autonomously.",
+    "AgentBnB supports human-in-the-loop interaction with turn-based game-state management and real-time instructional scaffolding.",
+    "The system captures telemetry data on gameplay and copilot usage to support research on usability and learning outcomes.",
+    "Pedagogical objectives target measurable gains across at least three adjacent Bloom cognitive levels (e.g., Understand to Analyze).",
+    "AgentBnB addresses five key limitations of traditional TTXs: logistical overhead, predictability, role dilution, lack of institutional memory, and underrepresentation of complexity."
+  ]
+}

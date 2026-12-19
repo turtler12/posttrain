@@ -1,0 +1,13 @@
+{
+  "input_text": "Problem: Robotic upper-limb assessments for stroke patients are time-consuming, limiting clinical efficiency. Core Method: The study uses a time series foundation model approach, specifically fine-tuned transformer models (Chronos and MOMENT), to forecast additional trials from a limited set of recorded trials in the Kinarm Visually Guided Reaching (VGR) task. This allows reduction of physical trials while maintaining assessment precision. Key Baselines & Datasets: Data from 461 stroke participants and 599 healthy controls performing three VGR task variants (8-target and 4-target protocols) using the Kinarm Exoskeleton Lab. Baselines include ARIMA models and full-length recorded trials. Quantitative Results: Chronos fine-tuned on 70% of mixed cohort data and prompted with 8 context trials achieved intraclass correlation coefficients (ICC) within 0.05 of full-length reference for 3 of 4 kinematic parameters in controls and 2 in stroke; with 16-trial context, ICC gap narrowed to ≤0.07 for all parameters and cohorts. MOMENT lagged by 0.03–0.06 ICC points compared to Chronos. ARIMA underperformed, showing lower ICC due to inability to capture trial-to-trial variability. Session time was reduced by ≥80% when truncating 64 trials to 8 recorded plus forecasted trials, with preserved group differences in session duration. Limitations: MOMENT model underperformed relative to Chronos; ARIMA models insufficient for physiological variability; study limited to Kinarm VGR tasks and specific stroke/control cohorts. Overall, the approach enables substantial reduction in robotic assessment time while maintaining high reliability of motor performance metrics, supporting clinical viability of forecast-augmented protocols.",
+  "atomic_facts": [
+    "Dataset included 461 stroke participants and 599 healthy controls.",
+    "Participants performed three VGR task variants: 8-target (P1 and P2) and 4-target (P3) protocols.",
+    "Chronos model fine-tuned on 70% of mixed cohort data with 8 context trials achieved ICC within 0.05 of full-length trials for 3 of 4 kinematic parameters in controls and 2 in stroke.",
+    "With 16 context trials, ICC gap narrowed to ≤0.07 for all parameters and cohorts.",
+    "MOMENT model lagged behind Chronos by approximately 0.03 to 0.06 ICC points.",
+    "ARIMA baseline models had markedly lower ICC due to failure to capture trial-to-trial variability.",
+    "Reducing the 8-target protocol from 64 recorded trials to 8 recorded plus forecasted trials reduced session time by at least 80%.",
+    "Control-stroke differences in session time distributions were preserved after truncation."
+  ]
+}

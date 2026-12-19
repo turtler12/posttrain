@@ -1,0 +1,13 @@
+{
+  "input_text": "This paper proposes HCG-MoE, a novel framework for multimodal sentiment analysis (MSA) based on a Harsanyi coalition game formulation. The model encodes language, acoustic, and visual modalities, constructs interaction-aware coalition representations (ICR) for all seven non-empty modality coalitions, and estimates coalition values using order-aware expert banks. Möbius inversion derives raw Harsanyi dividends, which are rescaled contextually while preserving signs. The coalition value estimator uses separate routers and expert banks for first-, second-, and third-order modality coalitions, supervised with weighted mean squared error losses. Experiments are conducted on CMU-MOSI, CMU-MOSEI, and CH-SIMS datasets using BERT, librosa, and OpenFace features. HCG-MoE outperforms baselines like TFN, LMF, MulT, MISA, Self-MM, ALMT, EUAR, DIB, DashFusion, DLF, SMCIR, and FUSE-Net across multiple metrics including MAE, Pearson correlation, and accuracy at various granularities. On CMU-MOSI and CMU-MOSEI, it achieves the lowest MAE (0.687 and 0.520 respectively) and highest Acc-5 and Acc-7 scores (e.g., 56.85% and 49.91% on MOSI). On CH-SIMS, it leads all six metrics, including Acc-2 (80.67%) and F1 (80.78%). Ablation studies confirm the importance of ICR and order-aware value estimation, with performance drops when these components are removed or simplified. Training uses AdamW on an NVIDIA RTX 3090 with batch size 64, learning rates 2e-5 for BERT and 1e-4 otherwise, and dropout 0.3. Overall, HCG-MoE effectively models multimodal interactions via a game-theoretic approach, achieving state-of-the-art sentiment prediction results.",
+  "atomic_facts": [
+    "HCG-MoE models multimodal sentiment analysis as a Harsanyi coalition game over language, acoustic, and visual modalities.",
+    "The model constructs interaction-aware coalition representations for all seven non-empty modality coalitions.",
+    "Coalition values are estimated using order-aware expert banks with separate routers for first-, second-, and third-order coalitions.",
+    "Training uses AdamW optimizer on an NVIDIA RTX 3090 with batch size 64, learning rates 2e-5 for BERT and 1e-4 for other modules, and dropout 0.3.",
+    "On CMU-MOSI, HCG-MoE achieves MAE of 0.687, Pearson correlation 0.805, and Acc-5 of 56.85%.",
+    "On CMU-MOSEI, it achieves MAE of 0.520, Pearson correlation 0.776, and Acc-5 of 55.91%.",
+    "On CH-SIMS, HCG-MoE outperforms baselines with MAE 0.406, correlation 0.614, Acc-2 80.67%, and F1 80.78%.",
+    "Ablation studies show performance decreases when removing interaction-aware coalition representation or using shared MoE instead of order-aware experts."
+  ]
+}

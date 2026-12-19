@@ -1,0 +1,13 @@
+{
+  "input_text": "Atlas-Alignment is a method to transfer interpretability from a Concept Atlas—a labeled, interpretable latent space derived from a foundation model—to other subject language models with unknown latent spaces. The method aligns the subject model's latent features to the Concept Atlas by passing the same dataset through both models and comparing activations using translation functions such as Orthogonal Procrustes. This alignment enables querying, comparing, and steering subject model features along semantically meaningful directions without retraining the Concept Atlas. Experiments use a subset of the Pile dataset with 1 million sequences and over 30 million tokens. Five translation methods are evaluated, including covariance, correlation, linear regression, Orthogonal Procrustes with L2 normalization, and Semantic Lens. Subject models include GPT-2 layer 8, Qwen 2.5 (0.5B, 1.5B, 3B) at layers 15, 17, 21, Ministral-8B-Instruct-2410 at layer 21, and Llama 3.1 8B variants at layers 3, 12, 19, 25, and 30. Concept Atlases are Gemma 2 2B models with Gemma Scope SAE encoder heads at layer 20 in 16k and 65k configurations. Qualitative results show successful identification of concept-related features in subject models and effective steering of generation toward target concepts using translated Concept Queries. Quantitative evaluations assess semantic translation quality and feature identification, with steering effectiveness evaluated separately. Overall, Atlas-Alignment provides a lightweight, flexible approach to interpret and control diverse language models by leveraging a shared Concept Atlas.",
+  "atomic_facts": [
+    "Atlas-Alignment aligns subject model latent spaces to a Concept Atlas derived from a foundation model using shared input data.",
+    "The Concept Atlas is constructed using Sparse Autoencoders (SAEs) producing interpretable, monosemantic features.",
+    "Translation functions include Orthogonal Procrustes, covariance, correlation, linear regression, and Semantic Lens.",
+    "Experiments use 1 million sequences from the Pile dataset with over 30 million tokens.",
+    "Subject models evaluated include GPT-2 (layer 8), Qwen 2.5 (0.5B, 1.5B, 3B at layers 15, 17, 21), Ministral-8B-Instruct-2410 (layer 21), and Llama 3.1 8B variants (layers 3, 12, 19, 25, 30).",
+    "Concept Atlases are Gemma 2 2B models with Gemma Scope SAE encoder heads at layer 20 in 16k and 65k feature configurations.",
+    "Qualitative results demonstrate that Atlas-Alignment identifies concept-relevant features and enables steering of language model outputs toward target concepts.",
+    "Translation methods are trained on 500k samples with 500k held out for evaluation."
+  ]
+}

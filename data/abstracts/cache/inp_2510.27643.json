@@ -1,0 +1,13 @@
+{
+  "input_text": "Problem: Optimize a black-box function defined on a compact metric graph, where edges represent physical 1D curves with positive lengths, and observations are noisy with sub-Gaussian noise. Core Method: Two Bayesian optimization algorithms, IGP-UCB and GP-TS, are adapted to metric graphs using Gaussian process surrogates with kernels derived from stochastic partial differential equations (SPDEs). The SPDE kernel is approximated numerically via finite element methods (FEM) on the graph, constructing FEM spaces with hat functions on edges and vertices, enabling efficient GP regression. Theoretical analysis addresses approximation and epistemic misspecification errors. Key Baselines & Datasets: Experiments compare the FEM-based SPDE kernel (with smoothness parameter α=1) against a standard Euclidean Matérn kernel (ν=1/2) on synthetic metric graphs and a real telecommunication network graph from New York. Quantitative Results: Kernel parameters (correlation lengthscale) are estimated via maximum likelihood, fixing amplitude parameters σ=τ=1. Initialization uses ℓ₀=0.25·diam(Γ) and κ₀=1/ℓ₀. Sensitivity tests show negligible impact from amplitude perturbations. The FEM kernel enables efficient GP regression on graphs with dimension N_h ≍ h^{-1}, where h is mesh size. Limitations: The true function may not lie exactly in the RKHS of the finite element kernel, requiring careful theoretical treatment. Also, smoothness mismatch between kernel and objective is considered. The FEM kernel construction and Bayesian optimization algorithms are implemented using the MetricGraph R package.",
+  "atomic_facts": [
+    "The problem involves optimizing a black-box function f† on a compact metric graph Γ with edges as 1D curves of positive length.",
+    "Observations are noisy: y = f†(x) + ε, with ε being centered R-sub-Gaussian noise.",
+    "Two Bayesian optimization algorithms studied are IGP-UCB and GP-TS using Gaussian process surrogates with kernels on metric graphs.",
+    "Finite element method (FEM) spaces are constructed on the graph by partitioning edges into intervals with hat basis functions, yielding dimension N_h ≍ h^{-1}.",
+    "The SPDE kernel with smoothness parameter α=1 is approximated via FEM for efficient GP regression.",
+    "Experiments compare the FEM SPDE kernel against a Euclidean Matérn kernel with smoothness ν=1/2 on synthetic and real telecommunication network graphs.",
+    "Kernel parameters κ and ℓ controlling correlation lengthscale are estimated by maximum likelihood; amplitude parameters σ=τ=1 are fixed.",
+    "Initialization uses ℓ₀=0.25 times the graph diameter and κ₀=1/ℓ₀, ensuring comparable early exploration for both kernels."
+  ]
+}

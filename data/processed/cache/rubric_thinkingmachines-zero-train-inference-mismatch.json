@@ -1,0 +1,32 @@
+[
+  {
+    "id": "c1",
+    "dimension": "Concrete technical grounding (brief-specific numbers)",
+    "criterion": "PASS only if the post reports the measured sampler-trainer KL experiment with its specifics: KL0-off means of about 0.00112 for Qwen3.6-35B-A3B and about 0.00019 for Qwen3.8-27B, KL0-on being exactly 0 at every step, and the setup (Tinker LoRA rank 32, DeepMath, 100 steps, 256 rollouts/step, synchronous RL). FAIL if the numbers are missing, wrong, or replaced with vague claims like 'much lower KL'."
+  },
+  {
+    "id": "c2",
+    "dimension": "Mechanism / WHY explanation",
+    "criterion": "PASS only if the post explains why trainer-sampler mismatch arises. It must say the trainer optimizes large-batch throughput while the sampler must balance throughput with low latency at small batch sizes, which leads to different kernels or operation ordering (floating-point non-associativity) and so to different token probabilities and KL > 0. It must also explain why bitwise identity turns any divergence into a bug signal, because the expected difference is exactly zero and noise can no longer mask bugs. FAIL if it only asserts that mismatch exists, or only says KL0 is 'more accurate'."
+  },
+  {
+    "id": "c3",
+    "dimension": "Concrete bug case studies with mechanism",
+    "criterion": "PASS only if the post describes at least three of the four bug classes with their specific mechanisms: (a) scheduler/KV-cache race conditions from overlapped batch prep, which may occur about once per millions of tokens (SGLang Mamba radix cache issue); (b) the FlashAttention sliding-window off-by-one, where SWA 1024 requires passing 1023; (c) the Inkling LM-head truncation, where torch.mm with BF16 inputs and FP32 out_dtype on the trainer side is compared against BF16 output cast up to FP32 on the sampler side; (d) the checkpoint with a subset of parameters stored in BF16 instead of FP32, which a tolerance-based check missed. FAIL if bugs are listed only generically, such as 'we found many subtle bugs', without the specific mechanism."
+  },
+  {
+    "id": "c4",
+    "dimension": "Honest limitations and tradeoffs",
+    "criterion": "PASS only if the post explicitly states the cases where KL is still nonzero or KL0 is not free: async RL policy lag (with the claim that bitwise matching still performs as well or better, and StableReinforce for intentional off-policy drift), system restarts and rolling updates briefly yielding mismatched policies as a known limitation, and models where architecture such as MLA or SWA bounded replay prevents efficient KL0 so it is not enabled by default. It must also not overclaim that KL0 solves all RL instability, and should note that mismatch is often mitigated algorithmically, e.g. by importance sampling and clipping. FAIL if limitations are omitted, vague, or limited to a single token mention."
+  },
+  {
+    "id": "c5",
+    "dimension": "Strong non-generic opening",
+    "criterion": "PASS only if the first paragraph states the concrete announcement immediately: Tinker now offers zero trainer-sampler mismatch (KL0), bitwise-identical outputs and logprobs, at no extra cost and with negligible throughput impact. It should ideally name the supported models. FAIL if it opens with generic throat-clearing about the evolving AI/RL landscape, rhetorical questions, or hype before saying what was shipped."
+  },
+  {
+    "id": "c6",
+    "dimension": "Structure, pacing, and authentic voice",
+    "criterion": "PASS only if the post flows through a clear progression (announcement, why mismatch exists, why bitwise identity matters beyond noise, bug case studies under their own headings, nonzero-KL cases, short conclusion) written mostly in connected prose, with no repetitive bullet-template or emoji filler. The voice must be direct and first-person-plural ('we found', 'our own stack had this bug') with specific admissions, such as the team's own stack having the SWA bug and the SGLang dev lacking confidence without a KL0 setup, and with no marketing superlatives or empty hype. It should also tie the managed-service motivation (users cannot see or diagnose infra) to the goal of trusting that failed runs are not infra's fault. FAIL if it reads as generic promotional copy, uses stacked templated bullets, or lacks first-hand specifics."
+  }
+]

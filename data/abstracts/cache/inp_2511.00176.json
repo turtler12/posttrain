@@ -1,0 +1,13 @@
+{
+  "input_text": "- Problem: Traditional recommender systems struggle to distinguish short-term vs long-term user preferences, affecting recommendation quality and interpretability.\n- Method: Use LLMs to generate separate natural language summaries for short-term and long-term user interaction histories.\n- These summaries are encoded with BERT and fused via an attention mechanism to create unified user embeddings.\n- Interaction prediction is done by concatenating user and item embeddings and passing through an MLP.\n- Experiments on Amazon Movies&TV and Video Games datasets (10k users, 14.4k items, 202k interactions for Movies&TV).\n- Baselines include Centric (averaging embeddings), Temp-Fusion (temporal fusion without LLM), Popularity, and Matrix Factorization.\n- Evaluation uses temporal holdout to prevent leakage, metrics are Recall@10 and NDCG@10.\n- Results: LLM approach improves Movies&TV domain by 17% Recall@10 and 14% NDCG@10; less gain in sparser Video Games domain.\n- Attention weights provide interpretability by showing reliance on short-term vs long-term preferences.\n- Training details: SBERT MiniLM-L6-v2 embeddings, GPT-40-mini for summaries, MLP with hidden size 128, dropout 0.2, batch size 2048, Adam optimizer, early stopping with patience 5, run on 4 NVIDIA A100 GPUs.\n- Code and data publicly available at https://github.com/milsab/UMRec.",
+  "atomic_facts": [
+    "The method generates distinct short-term and long-term textual user profiles using LLM prompts.",
+    "Textual profiles are encoded via BERT to produce semantic embeddings.",
+    "An attention mechanism adaptively fuses short-term and long-term embeddings into a unified user representation.",
+    "Experiments conducted on Amazon Movies&TV dataset with 10,000 users, 14,420 items, and 202,583 interactions.",
+    "LLM-driven approach improves Movies&TV domain recommendation by 17% in Recall@10 and 14% in NDCG@10 compared to baselines.",
+    "Baselines include Centric, Temp-Fusion, Popularity, and Matrix Factorization.",
+    "Evaluation uses a per-user temporal holdout protocol to prevent temporal data leakage.",
+    "Model training uses SBERT MiniLM-L6-v2 embeddings, GPT-40-mini for profile generation, MLP with hidden size 128, dropout 0.2, batch size 2048, Adam optimizer, and early stopping with patience 5 on four NVIDIA A100 GPUs."
+  ]
+}

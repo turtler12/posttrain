@@ -1,0 +1,13 @@
+{
+  "input_text": "- Problem: Existing Arabic benchmarks focus mainly on Modern Standard Arabic (MSA) and do not adequately evaluate large language models (LLMs) on Arabic dialects, which differ significantly in morphology, syntax, lexicon, and usage.\n- Method: Introduce DialectalArabicMMLU, a new benchmark with 3,135 multiple-choice QA pairs manually translated into five major Arabic dialects (Syrian, Egyptian, Emirati, Saudi, Moroccan), plus MSA and English, totaling 21,945 instances.\n- Dataset covers 32 academic and professional domains including Humanities, STEM, Social Sciences, and others.\n- Translation process involved native or near-native speakers with a three-role team (Translator, Reviewer, Adjudicator) and detailed guidelines emphasizing correctness, naturalness, and simplicity.\n- Quality assurance included Likert-scale evaluation by native speakers, showing about 5% inaccuracies and average ratings between 4 and 5 (good to very good), with UAE dialect slightly lower at 3.94.\n- Experiments evaluated 19 open-weight Arabic and multilingual LLMs (1B to 13B parameters) under three settings: default, oracle, and dialect identification.\n- Results revealed substantial performance disparities across dialects, highlighting the need for dialect-aware evaluation and training strategies.\n- The benchmark is fully human-curated, ensuring linguistic fidelity and cultural authenticity, unlike prior machine-translated or post-edited datasets.\n- The work establishes a reproducible framework for assessing dialectal understanding, reasoning, and general knowledge in Arabic LLMs.\n- Future work directions include expanding dialect coverage and improving dialect-specific model training.",
+  "atomic_facts": [
+    "DialectalArabicMMLU contains 3,135 multiple-choice QA pairs translated into five Arabic dialects plus MSA and English, totaling 21,945 instances.",
+    "The dataset spans 32 domains including Humanities, STEM, Social Sciences, and others.",
+    "Translation teams included Translators, Reviewers, and Adjudicators, all native or near-native speakers.",
+    "Quality assurance showed about 5% of translations had inaccuracies; average translation quality ratings were between 4 and 5 on a 5-point Likert scale.",
+    "19 open-weight Arabic and multilingual LLMs ranging from 1B to 13B parameters were evaluated.",
+    "Three experimental settings were used: default, oracle, and dialect identification.",
+    "Performance disparities were observed across dialects, indicating the need for dialect-aware evaluation.",
+    "The benchmark is fully human-curated, ensuring linguistic naturalness and cultural authenticity."
+  ]
+}

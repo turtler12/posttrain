@@ -1,0 +1,13 @@
+{
+  "input_text": "- Problem: Investigate if large language models (LLMs) like GPT-2 can generate realistic synthetic tabular data preserving causal parameters, especially average treatment effect (ATE).\n- Method: Used GReaT framework to serialize tabular data into natural language prompts; fine-tuned GPT-2 (355M parameters) for 50 epochs on 5,740 samples with 6 binary covariates, treatment, and outcome.\n- Sampling: Generated 50,000 synthetic samples with max token length 1024-2000; used distance to closest record (DCR) to filter and ensure privacy and data fidelity.\n- Findings: LLM synthetic data had highest predictive performance (train-on-synthetic-test-on-real, TSTR) but overestimated ATE (~0.5 vs true 0.418256).\n- Proposed hybrid approach: Generate synthetic covariates via generative model, then sample treatment and outcome using propensity score and outcome models trained on real data, improving ATE estimation accuracy.\n- Positivity issue: Synthetic data used to augment samples with extreme propensity scores, reducing bias in IPTW and AIPW estimators better than truncation.\n- Evaluation: Hybrid synthetic data benchmarks causal estimators realistically, matching bias, variance, and MSE observed on real data better than GAN-based methods.\n- Runtime: Fine-tuning and sampling took 15-20 minutes; pipeline supports reproducibility via checkpoints and deterministic sampling.",
+  "atomic_facts": [
+    "Fine-tuned GPT-2 (355M parameters) for 50 epochs with batch size 32 on 5,740 samples.",
+    "Generated 50,000 synthetic tabular samples with max token length 1024-2000 tokens.",
+    "True average treatment effect (ATE) is 0.418256; LLM synthetic data estimated ATE near 0.5.",
+    "Hybrid approach samples treatment and outcome from models trained on real data, improving ATE estimates over fully synthetic data.",
+    "Positivity violations addressed by pairing extreme propensity score samples with synthetic matches, reducing IPTW and AIPW bias.",
+    "LLM synthetic data achieved highest train-on-synthetic-test-on-real (TSTR) performance among methods tested.",
+    "Fine-tuning and sampling runtime averaged 15-20 minutes with reproducible checkpoints.",
+    "Hybrid synthetic data better replicates bias, variance, and MSE of causal estimators compared to GAN-based benchmarks."
+  ]
+}

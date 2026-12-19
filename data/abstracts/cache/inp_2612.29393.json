@@ -1,0 +1,13 @@
+{
+  "input_text": "Problem: The paper introduces Flint, a benchmark for embodied fluid intelligence, focusing on agents solving interactive 3D puzzle environments with unfamiliar mechanisms. Core Method: Flint environments are built using a multi-agent workflow with coding agents creating an engine, parts library, and environment variants. Tasks require agents to infer goals and mechanisms from egocentric visual input without privileged information. Automated curation involves verification tests, agent attacks to find shortcuts, and human playtesting to ensure task validity. Key Baselines & Datasets: Evaluation includes 11 multimodal LLM agents (proprietary and open-weight), such as Gemini 4 Neon, GPT-6 Astra, Claude Opus 5.5, and Kimi K3.1 Pro, tested on 283 Flint environments with variants. Quantitative Results: At a $500 cost limit, Gemini 4 Neon achieves 98.1% solve rate and 0.51 success-weighted cost efficiency (SCE), surpassing human solve rate of 92.9% but not cost efficiency. Open-weight models perform lower, e.g., Kimi K3.1 Pro at 38.6% solve rate. A recommended $20 cost limit correlates strongly with $500 results (Pearson's r=0.95), with Gemini 4 Neon solving 93.3% of tasks. Limitations: Despite high solve rates, agents lag behind humans in cost efficiency. Automated checks and attacks do not guarantee all shortcuts are eliminated. Some environments requiring precise timing or nonsensical constructions are excluded. Overall, Flint provides a rigorous, multi-agent curated benchmark for embodied fluid intelligence, revealing recent rapid progress in LLM agents but highlighting efficiency challenges.",
+  "atomic_facts": [
+    "Flint benchmark contains 283 interactive 3D puzzle environments with unfamiliar mechanisms.",
+    "Environments are built using a multi-agent workflow with coding agents and human playtesters.",
+    "Agents receive egocentric visual input without privileged info like maps or semantic labels.",
+    "Evaluation includes 11 multimodal LLM agents, both proprietary and open-weight models.",
+    "Gemini 4 Neon achieves 98.1% solve rate and 0.51 SCE at $500 cost limit, exceeding human solve rate of 92.9%.",
+    "Open-weight model Kimi K3.1 Pro achieves 38.6% solve rate at $500 cost limit.",
+    "Recommended routine evaluation cost limit is $20, correlating with $500 results at Pearson's r=0.95.",
+    "Automated curation includes 1000 random action sequence tests per variant; variants solved by 5 or more sequences are revised."
+  ]
+}

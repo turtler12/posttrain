@@ -1,0 +1,13 @@
+{
+  "input_text": "Problem: Two-sample testing to determine if two distributions μ and ν are equal, using the sliced Wasserstein (SW) distance. Core Method: A permutation-based SW test that computes the empirical sliced Wasserstein distance between two samples projected onto L random directions, with a permutation procedure to control Type I error. The test rejects the null if the observed SW distance exceeds the permutation-based critical value. Key Baselines & Datasets: Compared against Projected Wasserstein (PW) test and Maximum Mean Discrepancy (MMD) tests with linear, Gaussian, and Laplace kernels on synthetic Gaussian covariance shift datasets. Quantitative Results: The SW test controls Type I error at level α = 0.05 non-asymptotically. Power guarantees show the test achieves minimax-optimal separation rate of order n^{-1/2} when the number of projections L scales proportionally with sample size n. Empirically, the test uses B=200 permutations and L projections, with power estimated over 150 repetitions. Limitations: Exact critical value computation is infeasible for large samples, requiring Monte Carlo approximation. The SW distance lacks U- or V-statistic structure, complicating power analysis. The method assumes exchangeability under the null for validity. Algorithm 1 summarizes the SW-permutation test procedure, and theoretical results include Theorem 4 (Type I error control), Theorem 5 (power bound), and Proposition 6 (minimax lower bounds).",
+  "atomic_facts": [
+    "The SW test controls Type I error at level α=0.05 non-asymptotically under exchangeability assumptions.",
+    "The test statistic is the empirical sliced Wasserstein distance computed over L random projections.",
+    "The critical value is approximated via B=200 Monte Carlo permutations for practical computation.",
+    "The test achieves minimax-optimal separation rate of order n^{-1/2} when L scales proportionally with n.",
+    "Theoretical power guarantees require SW_p^p(μ,ν) ≥ C(D,p,α,β,B) / sqrt(L ∧ n) for power at least 1-β.",
+    "Empirical power is evaluated on synthetic Gaussian covariance shift datasets with balanced samples n=m.",
+    "Baselines include Projected Wasserstein test and MMD tests with linear, Gaussian, and Laplace kernels.",
+    "Permutation-based test validity relies on data exchangeability under the null hypothesis μ=ν."
+  ]
+}

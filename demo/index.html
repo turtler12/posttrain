@@ -1642,7 +1642,7 @@
               <span class="arrow" aria-hidden="true">→</span>
             </a>
             <ul class="overview-bullets">
-              <li>subjective</li>
+              <li>its hard to judge objectively</li>
               <li>non det</li>
               <li>lack of meaning in concepts</li>
             </ul>
@@ -1676,6 +1676,10 @@
               <input type="checkbox" id="benchShowFrontier" onchange="renderBenchmarkChart()" />
               <span>Show frontier</span>
             </label>
+            <label class="bench-ladder-check">
+              <input type="checkbox" id="benchShowAbstractGrpo" onchange="renderBenchmarkChart()" />
+              <span>Show Abstract GRPO</span>
+            </label>
             <span class="bench-ladder-dir">normalized score · ↑ better</span>
             <button type="button" class="bench-ladder-btn" id="benchDescribeBtn" aria-expanded="false" onclick="toggleBenchmarkDescriptions()">Describe benchmarks</button>
             <button type="button" class="bench-ladder-btn" id="benchRefreshBtn" onclick="fetchBenchmarks()">Refresh</button>
@@ -1698,8 +1702,6 @@
         <div class="bench-ladder-chart-wrap" id="benchChartWrap">
           <div class="val-muted" style="padding:40px 0; text-align:center;">Loading benchmark results…</div>
         </div>
-
-        <div id="benchTooltip" class="bench-ladder-tooltip" hidden></div>
 
         <div class="fig-caption-bar">
           <p class="fig-caption">
@@ -2238,11 +2240,20 @@
           </div>
           <span class="chip chip-gold" id="grpoEvalBadge">Pending final eval</span>
         </div>
-        <div id="grpoEvalTableWrap" style="margin-top: 12px; overflow-x: auto; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #44403c;">
+
+        <!-- Abstract GRPO Grouped Bar Chart (vs. Base, vs. GPT-4.1, Real Parity) -->
+        <div class="bench-ladder-legend" id="grpoBenchLegend" style="margin-top: 14px;" aria-label="Abstract GRPO model legend"></div>
+        <div class="bench-ladder-chart-wrap" id="grpoBenchChartWrap" style="max-width: 760px;">
+          <div class="val-muted" style="padding:24px 0; text-align:center;">Loading Abstract GRPO benchmark chart…</div>
+        </div>
+
+        <div id="grpoEvalTableWrap" style="margin-top: 14px; overflow-x: auto; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #44403c;">
           Pre-flight &amp; training in progress — table auto-populates when evals complete.
         </div>
       </div>
     </section>
+
+    <div id="benchTooltip" class="bench-ladder-tooltip" hidden></div>
 
     <div class="botanical-divider" aria-hidden="true">·· ❖ ⊰ ⊱ ❖ ··</div>
   </div>
@@ -3151,6 +3162,7 @@
       grpo_r2:                    { fill: '#0d9488', stroke: '#115e59' },
       abstract_opd_v1:            { fill: '#fdba74', stroke: '#c2410c' },
       grpo_r3:                    { fill: '#ea580c', stroke: '#9a3412' },
+      frontier_gpt41:             { fill: '#4f46e5', stroke: '#3730a3' },
       frontier_claude_sonnet_5_5: { fill: '#94a3b8', stroke: '#334155' },
     };
 
@@ -3220,7 +3232,7 @@
       if (!_benchDefaultsApplied && Array.isArray(data.models) && data.models.length) {
         _benchDefaultsApplied = true;
         for (const m of data.models) {
-          if (m.tag !== 'Frontier' && !DEFAULT_VISIBLE_BENCH_SERIES.has(m.id)) {
+          if (m.tag !== 'Frontier' && m.tag !== 'GRPO' && !DEFAULT_VISIBLE_BENCH_SERIES.has(m.id)) {
             _hiddenBenchSeries.add(m.id);
           }
         }
@@ -3252,6 +3264,190 @@
         .join('');
 
       renderBenchmarkChart();
+      renderGrpoAbstractBenchChart();
+    }
+
+    const _hiddenGrpoBenchSeries = new Set();
+
+    function toggleGrpoBenchSeries(modelId) {
+      if (_hiddenGrpoBenchSeries.has(modelId)) {
+        _hiddenGrpoBenchSeries.delete(modelId);
+      } else {
+        _hiddenGrpoBenchSeries.add(modelId);
+      }
+      renderGrpoAbstractBenchChart();
+    }
+
+    function renderGrpoAbstractBenchChart() {
+      const wrapEl = document.getElementById('grpoBenchChartWrap');
+      const legendEl = document.getElementById('grpoBenchLegend');
+      if (!wrapEl || !legendEl) return;
+      if (!_benchData || !Array.isArray(_benchData.models) || !_benchData.models.length) {
+        legendEl.innerHTML = '';
+        wrapEl.innerHTML = '';
+        return;
+      }
+
+      const grpoModels = _benchData.models.filter(
+        (m) => (m.id === 'base_inkling_2_mini' || m.tag === 'GRPO' || m.tag === 'Frontier') && m.abstract_grpo
+      );
+      if (!grpoModels.length) {
+        legendEl.innerHTML = '';
+        wrapEl.innerHTML = '';
+        return;
+      }
+      const baseModel = grpoModels.find((m) => m.id === 'base_inkling_2_mini');
+
+      const columns = [
+        {
+          key: 'abstract_vs_base',
+          title: 'Abstracts (vs. Base)',
+          sub: 'n=50 · AB/BA WR',
+          getVal: (m) => m.abstract_grpo?.wr_vs_base ?? null,
+          getSe: (m) => m.abstract_grpo?.se_vs_base ?? null,
+          fmtRaw: (m) => {
+            const a = m.abstract_grpo;
+            if (!a || a.wr_vs_base == null) return '—';
+            const se = a.se_vs_base != null ? ` ± ${(a.se_vs_base * 100).toFixed(1)}%` : '';
+            const wlt = a.wlt_vs_base ? ` (${a.wlt_vs_base})` : '';
+            return `${(a.wr_vs_base * 100).toFixed(1)}%${se} vs. Base${wlt}`;
+          },
+        },
+        {
+          key: 'abstract_vs_gpt41',
+          title: 'Abstracts (vs. GPT-4.1)',
+          sub: 'n=50 · same prompt WR',
+          getVal: (m) => m.abstract_grpo?.wr_vs_gpt41 ?? null,
+          getSe: (m) => m.abstract_grpo?.se_vs_gpt41 ?? null,
+          fmtRaw: (m) => {
+            const a = m.abstract_grpo;
+            if (!a || a.wr_vs_gpt41 == null) return '—';
+            const se = a.se_vs_gpt41 != null ? ` ± ${(a.se_vs_gpt41 * 100).toFixed(1)}%` : '';
+            const wlt = a.wlt_vs_gpt41 ? ` (${a.wlt_vs_gpt41})` : '';
+            return `${(a.wr_vs_gpt41 * 100).toFixed(1)}%${se} vs. GPT-4.1${wlt}`;
+          },
+        },
+        {
+          key: 'abstract_real_parity',
+          title: 'Abstracts (Real Parity)',
+          sub: 'n=50 · Win+Tie vs. Real',
+          getVal: (m) => m.abstract_grpo?.parity_vs_real ?? null,
+          getSe: (m) => m.abstract_grpo?.se_parity ?? null,
+          fmtRaw: (m) => {
+            const a = m.abstract_grpo;
+            if (!a || a.parity_vs_real == null) return '—';
+            const se = a.se_parity != null ? ` ± ${(a.se_parity * 100).toFixed(1)}%` : '';
+            const rec = a.fact_recall != null ? ` · recall ${(a.fact_recall * 100).toFixed(0)}%` : '';
+            return `${(a.parity_vs_real * 100).toFixed(1)}%${se} parity${rec}`;
+          },
+        },
+      ];
+
+      legendEl.innerHTML =
+        grpoModels
+          .map((m, idx) => {
+            const st = getBenchSeriesStyle(m.id, idx);
+            const hiddenCls = _hiddenGrpoBenchSeries.has(m.id) ? ' is-hidden' : '';
+            return `
+              <span class="bench-legend-item${hiddenCls}" role="button" tabindex="0"
+                    onclick="toggleGrpoBenchSeries('${escapeHtml(m.id)}')"
+                    onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleGrpoBenchSeries('${escapeHtml(m.id)}');}">
+                <span class="bench-legend-swatch" style="background:${st.fill}; border-color:${st.stroke};"></span>
+                <span>${escapeHtml(m.label)}</span>
+              </span>
+            `;
+          })
+          .join('') +
+        `<span class="bench-legend-item" style="cursor:default; pointer-events:none; color:#4b5563;">
+           <span class="bench-legend-line"></span>
+           <span>base reference</span>
+         </span>`;
+
+      const visibleModels = grpoModels.filter((m) => !_hiddenGrpoBenchSeries.has(m.id));
+      const margin = { top: 28, right: 20, bottom: 54, left: 42 };
+      const plotH = 270;
+      const totalH = margin.top + plotH + margin.bottom;
+      const totalW = 680;
+      const plotW = totalW - margin.left - margin.right;
+      const colW = plotW / columns.length;
+      const yOf = (v) => margin.top + plotH * (1 - Math.max(0, Math.min(1, v)));
+
+      let svg = `<svg class="bench-ladder-svg" style="min-width: 0; width: 100%;" viewBox="0 0 ${totalW} ${totalH}" role="img" aria-label="Abstract GRPO benchmark bar chart">`;
+
+      for (let i = 0; i <= 5; i++) {
+        const tick = i * 0.2;
+        const y = yOf(tick);
+        svg += `<line x1="${margin.left}" y1="${y}" x2="${totalW - margin.right}" y2="${y}" stroke="${i === 0 ? '#cbd5e1' : '#ebebea'}" stroke-width="${i === 0 ? 1.2 : 1}" />`;
+        svg += `<text x="${margin.left - 8}" y="${y + 4}" text-anchor="end" font-size="11.5" fill="#6b7280">${tick.toFixed(1)}</text>`;
+      }
+      svg += `<line x1="${margin.left}" y1="${margin.top}" x2="${margin.left}" y2="${margin.top + plotH}" stroke="#cbd5e1" stroke-width="1" />`;
+
+      const barGap = 4;
+      columns.forEach((col, ci) => {
+        const cx = margin.left + colW * (ci + 0.5);
+        const bars = visibleModels
+          .map((m) => ({
+            model: m,
+            val: col.getVal(m),
+            se: col.getSe(m),
+            style: getBenchSeriesStyle(m.id, grpoModels.indexOf(m)),
+          }))
+          .filter((b) => typeof b.val === 'number' && Number.isFinite(b.val));
+
+        const n = bars.length;
+        if (n > 0) {
+          const bw = Math.min(34, Math.max(16, (colW - 44 - barGap * (n - 1)) / n));
+          const usedW = n * bw + (n - 1) * barGap;
+          const startX = cx - usedW / 2;
+
+          bars.forEach((b, bi) => {
+            const bx = startX + bi * (bw + barGap);
+            const by = yOf(b.val);
+            const bh = Math.max(1.5, margin.top + plotH - by);
+            const valLabel = fmtDotVal(b.val);
+            const ttHtml = `
+              <div class="bench-tt-title">
+                <span class="bench-legend-swatch" style="background:${b.style.fill}; border-color:${b.style.stroke};"></span>
+                <span>${escapeHtml(b.model.label)}</span>
+              </div>
+              <div>${escapeHtml(col.title)}</div>
+              <div class="bench-tt-val">${escapeHtml(col.fmtRaw(b.model))}</div>
+            `;
+            svg += `<rect class="bench-bar-rect" x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="1.5" fill="${b.style.fill}" stroke="${b.style.stroke}" stroke-width="1" data-tt="${escapeHtml(ttHtml)}" />`;
+
+            let labelY = Math.max(margin.top + 10, by - 6);
+            if (typeof b.se === 'number' && b.se > 0) {
+              const yTop = yOf(Math.min(1, b.val + b.se));
+              const yBot = yOf(Math.max(0, b.val - b.se));
+              const mx = bx + bw / 2;
+              const cap = Math.min(4.5, bw * 0.25);
+              svg += `<line x1="${mx.toFixed(1)}" y1="${yTop.toFixed(1)}" x2="${mx.toFixed(1)}" y2="${yBot.toFixed(1)}" stroke="#374151" stroke-width="1.15" pointer-events="none" />`;
+              svg += `<line x1="${(mx - cap).toFixed(1)}" y1="${yTop.toFixed(1)}" x2="${(mx + cap).toFixed(1)}" y2="${yTop.toFixed(1)}" stroke="#374151" stroke-width="1.15" pointer-events="none" />`;
+              svg += `<line x1="${(mx - cap).toFixed(1)}" y1="${yBot.toFixed(1)}" x2="${(mx + cap).toFixed(1)}" y2="${yBot.toFixed(1)}" stroke="#374151" stroke-width="1.15" pointer-events="none" />`;
+              labelY = Math.max(margin.top + 10, yTop - 5);
+            }
+            svg += `<text x="${(bx + bw / 2).toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle" font-size="11" font-weight="500" fill="#1f2937" pointer-events="none">${valLabel}</text>`;
+          });
+
+          const baseVal = baseModel ? col.getVal(baseModel) : null;
+          if (typeof baseVal === 'number' && Number.isFinite(baseVal)) {
+            const refY = yOf(baseVal);
+            svg += `<line x1="${(startX - 4).toFixed(1)}" y1="${refY.toFixed(1)}" x2="${(startX + usedW + 4).toFixed(1)}" y2="${refY.toFixed(1)}" stroke="#9ca3af" stroke-width="1.75" pointer-events="none" />`;
+          }
+        }
+
+        svg += `<text x="${cx.toFixed(1)}" y="${margin.top + plotH + 22}" text-anchor="middle" font-size="12.5" font-weight="600" fill="#111827">${escapeHtml(col.title)}</text>`;
+        svg += `<text x="${cx.toFixed(1)}" y="${margin.top + plotH + 38}" text-anchor="middle" font-size="11" fill="#6b7280">${escapeHtml(col.sub)}</text>`;
+      });
+
+      svg += '</svg>';
+      wrapEl.innerHTML = svg;
+
+      wrapEl.querySelectorAll('.bench-bar-rect').forEach((rect) => {
+        rect.addEventListener('mouseenter', (e) => showBenchTooltip(e, rect.getAttribute('data-tt') || ''));
+        rect.addEventListener('mousemove', positionBenchTooltip);
+        rect.addEventListener('mouseleave', hideBenchTooltip);
+      });
     }
 
     function renderBenchmarkChart() {
@@ -3265,12 +3461,15 @@
 
       const showBaseRef = document.getElementById('benchShowBaseRef')?.checked ?? true;
       const showFrontier = document.getElementById('benchShowFrontier')?.checked ?? false;
+      const showAbstractGrpo = document.getElementById('benchShowAbstractGrpo')?.checked ?? false;
 
-      const allModels = _benchData.models.filter((m) => showFrontier || m.tag !== 'Frontier');
+      const allModels = _benchData.models.filter(
+        (m) => (showFrontier || m.tag !== 'Frontier') && (showAbstractGrpo || m.tag !== 'GRPO')
+      );
       const baseModel = _benchData.models.find((m) => m.id === 'base_inkling_2_mini');
 
       // 5 benchmark columns grouped into In-Domain vs Out-of-Distribution (dashed divider)
-      const columns = [
+      const allColumns = [
         {
           key: 'blog_vs_base',
           group: 'in-domain · technical blogs',
@@ -3409,6 +3608,10 @@
           },
         },
       ];
+
+      const columns = allColumns.filter(
+        (c) => showAbstractGrpo || c.group !== 'abstract grpo · nov–dec 2026'
+      );
 
       // Build interactive legend (rounded-square swatches + Base reference line key)
       legendEl.innerHTML =

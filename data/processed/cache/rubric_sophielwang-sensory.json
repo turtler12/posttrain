@@ -1,0 +1,32 @@
+[
+  {
+    "id": "c1",
+    "dimension": "Concrete technical grounding (brief-specific)",
+    "criterion": "The post defines a representation via its kernel (pairwise similarities among a network's vectors over a set of inputs) and names mutual k-nearest neighbors (mutual-kNN) as the alignment metric. It also states the experimental setup: WIT image-caption pairs, AudioCaps for audio, a prompt template such as 'Imagine what it would look like to see: {caption}', and a no-cue baseline. Missing any of these elements is a FAIL."
+  },
+  {
+    "id": "c2",
+    "dimension": "Mechanism: generative vs single-pass representation (brief-specific)",
+    "criterion": "The post explains that a generative representation is built by running one forward pass per output token and averaging activations across time steps. It contrasts this with a single-pass embedding of the input, and states that the alignment gain comes from the representation formed through generation. Merely asserting that the effect 'works' without this mechanism is a FAIL."
+  },
+  {
+    "id": "c3",
+    "dimension": "Accurate core result and its specificity (brief-specific)",
+    "criterion": "The post correctly states all of the following. (a) A SEE cue raises alignment to the vision encoder and a HEAR cue raises alignment to the audio encoder, relative to the no-cue baseline. (b) The LM receives no real visual or audio input. (c) Appending a sensory prompt to the caption does NOT raise, and in fact reduces, alignment for single-pass embeddings. It must not invent specific model names or numeric alignment values that the source does not provide."
+  },
+  {
+    "id": "c4",
+    "dimension": "Limitations, distinctions, and honest framing",
+    "criterion": "The post distinguishes its claim from the 'tikz unicorn' effect, in which the LM merely produces plausible sensory-sounding text. It acknowledges that output following the prompt is expected and that the finding concerns the internal representation. It also discloses at least one qualifier: the hand-highlighted sensory words in the samples, the error bars being ±1 bootstrap SE over kernel rows, or the effect being limited to generative representations. Pure cheerleading with no caveat or distinction is a FAIL."
+  },
+  {
+    "id": "c5",
+    "dimension": "Non-generic opening and pacing/structure",
+    "criterion": "The first 2-3 sentences open directly with the substantive tension (LMs are trained to predict the next word, not to see or hear) or the core finding, with no 'rapidly evolving AI landscape' style throat-clearing. The body then follows a logical progression: background/metric, then the generative-representation mechanism, then qualitative samples, then quantitative results, then the visualization. Sections are not padded with repetitive bullet templates or redundant restatements."
+  },
+  {
+    "id": "c6",
+    "dimension": "Contrast with prior work and steerability angle (brief-specific)",
+    "criterion": "The post positions the result against the Platonic Representation Hypothesis / cross-modal convergence with scale (Huh, Cheung, Wang, Isola). It states that prior work treats alignment as a fixed property that emerges passively, and that this work shows representations can be steered at inference time. The post should also use a single concrete example, such as the baseball 'batter, catcher, umpire' caption with visually-flavored reasoning, to illustrate the effect."
+  }
+]

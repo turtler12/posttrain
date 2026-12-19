@@ -11,9 +11,11 @@ EVAL_DIR = ROOT / "outputs" / "evals" / "test"
 MODEL_ORDER = [
     "base_inkling_2_mini",
     "prompted_inkling_2_mini",
+    "prompted_v2_inkling_2_mini",
     "sft_v1",
     "opd_v1_step12",
     "opd_v1",
+    "opd_v1_prompted",
     "dpo_v1",
     "frontier_claude_sonnet_5_5",
     "human_gold",

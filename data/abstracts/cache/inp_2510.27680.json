@@ -1,0 +1,13 @@
+{
+  "input_text": "This paper introduces PETAR, a novel approach for automated PET scan reporting that integrates PET, CT, and lesion mask inputs using a mask-aware vision-language model. The authors constructed a large-scale PETARSeg-11K dataset containing 11,356 lesion descriptions across 5,126 whole-body PET/CT exams, with 3D lesion masks and structured textual findings extracted via an ensemble of large language models and a region-growing algorithm. The dataset covers multiple radiotracers and is the first publicly available multimodal PET/CT dataset with lesion-level granularity. PETAR employs a shared 3D vision transformer to encode PET and CT volumes jointly, incorporating lesion masks via additive conditioning. To address the challenge of small lesion sizes (occupying less than 0.1% of the scan volume on average), the model uses a 3D focal prompt cropping strategy with random perturbations to provide localized high-resolution views. The visual tokens from global and focal crops are fused and fed into a Phi3-4B language model to generate detailed diagnostic findings. Experiments on the PETARSeg-11K test set show that PETAR-4B outperforms strong baselines, achieving BLEU 0.535, ROUGE-L 0.524, METEOR 0.560, and CIDEr 0.457, significantly surpassing finetuned MedGemma-4B and Qwen3-VL-8B models. Ablation studies confirm the importance of mask inputs, CT modality, focal crops, and TotalSegmentator pretraining for optimal performance. This work advances automated PET reporting by providing a comprehensive dataset and a mask-aware multimodal model that generates clinically grounded lesion-level findings.",
+  "atomic_facts": [
+    "PETARSeg-11K dataset contains 11,356 lesion descriptions across 5,126 unique whole-body PET/CT exams",
+    "Dataset includes multiple radiotracers such as 18F-FDG, 68Ga-DOTATATE, 18F-fluciclovine, and 18F-DCFPyL",
+    "Lesion masks generated using an iterative thresholding algorithm guided by SUV max and slice number extracted by an ensemble of Mistral-7B-Instruct and Mixtral-8x7B-Instruct LLMs",
+    "Average lesion mask occupies less than 0.1% of total scan volume, with sizes ranging from 0.01% to 2%",
+    "PETAR model uses a shared 3D vision transformer with additive conditioning of lesion mask embeddings on PET embeddings",
+    "Focal prompt crops are extracted with random perturbations up to ±20% of mask center and crop size to provide localized high-resolution views",
+    "On PETARSeg-11K test set, PETAR-4B achieves BLEU 0.535, ROUGE-L 0.524, METEOR 0.560, CIDEr 0.457, outperforming finetuned MedGemma-4B (BLEU 0.495) and Qwen3-VL-8B (BLEU 0.484)",
+    "Ablation study shows best results when using mask input, CT modality, focal crops, and TotalSegmentator pretraining"
+  ]
+}

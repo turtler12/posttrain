@@ -1,0 +1,32 @@
+[
+  {
+    "id": "c1",
+    "dimension": "Technical grounding: extraction mechanism",
+    "criterion": "The post states that a persona vector is computed as the difference in mean activations between trait-exhibiting and non-exhibiting responses. It also says the pipeline takes a trait name plus a natural-language description and auto-generates contrasting prompts. Both elements must be present. Saying only that vectors are 'found' or 'identified' fails."
+  },
+  {
+    "id": "c2",
+    "dimension": "Technical grounding: specifics from the brief",
+    "criterion": "The post names at least five of these specifics accurately: Qwen 2.5-7B-Instruct and Llama-3.1-8B-Instruct; the traits evil, sycophancy and hallucination; the extra traits politeness, apathy, humor and optimism; the 'Mistake GSM8K II' dataset; MMLU as the capability metric; LMSYS-Chat-1M; the Sydney and Grok/MechaHitler incidents; and arXiv 2507.21509. Wrong details, such as swapped models or the wrong benchmark, fail the criterion."
+  },
+  {
+    "id": "c3",
+    "dimension": "Mechanism / WHY: preventative steering",
+    "criterion": "The post explains that preventative steering ADDS the bad-trait vector during finetuning, and that it works because the model no longer has to shift its own persona to fit the data, which removes the training pressure. It contrasts this with post-hoc subtraction of the vector, which reverses the trait but degrades capability (MMLU drops). A vaccine analogy alone, with no causal explanation, fails."
+  },
+  {
+    "id": "c4",
+    "dimension": "Mechanism / evidence: monitoring and data flagging",
+    "criterion": "The post states two results. First, vector activation occurs before the response and so predicts the persona the model will adopt, tested across system prompts running from trait-discouraging to trait-encouraging. Second, on LMSYS-Chat-1M, high, random and low 'projection difference' subsets give more, baseline and less trait expression after finetuning, and this holds after LLM filtering. It also gives at least one example of samples that humans or an LLM judge would miss, such as romantic/sexual roleplay activating the sycophancy vector or underspecified queries promoting hallucination."
+  },
+  {
+    "id": "c5",
+    "dimension": "Honest limitations and tradeoffs",
+    "criterion": "The post openly discusses at least two real limitations, tradeoffs or caveats. Examples: subtracting the vector degrades intelligence; the work covers only two small open-source models (7-8B) and a few traits; the test datasets were deliberately constructed to induce traits; steering is a causal check, not proof of full understanding. Each caveat must be tied to this work. A generic 'more research is needed' line fails."
+  },
+  {
+    "id": "c6",
+    "dimension": "Opening, structure and voice",
+    "criterion": "The first paragraph opens with a concrete hook, such as unstable LLM personalities or the Sydney/Grok examples. It does not open with generic 'rapidly evolving AI landscape' throat-clearing. The body is organized around extraction, then the three uses (monitoring, mitigating, flagging), in flowing prose rather than repetitive bullet templates. The voice is direct, first-person researcher ('we'), with no hype words such as 'revolutionary' or 'game-changing' and no filler conclusion."
+  }
+]

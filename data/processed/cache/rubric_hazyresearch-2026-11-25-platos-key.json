@@ -1,0 +1,32 @@
+[
+  {
+    "id": "c1",
+    "dimension": "Concrete technical grounding (method and setup)",
+    "criterion": "PASS only if the post states the closed-form map precisely: orthogonal Procrustes via a thin SVD of the centered key matrices, one global scale s set as the ratio of Frobenius norms to match the recipient's spread, and the form z_B = mu_B + sR(z_A - mu_A). It must also give the setup numbers: fit on fewer than 5,000 training facts, 12 base LLMs from 8 families (1.5B–27B), 20 model pairs, 8,800 facts, 16 relations. FAIL if the map is described only vaguely (e.g. 'a linear transform') or if most of these numbers are missing or wrong."
+  },
+  {
+    "id": "c2",
+    "dimension": "Concrete technical grounding (results)",
+    "criterion": "PASS only if the post reports these headline results with correct figures: median transfer accuracy 41% (range 34–46%) against a 55% self-swap; rotation retaining a median 73% of self-swap; chaining A→B→C retaining a median 99% of direct A→C (47 chains, 40 at ≥95%, none below 92%); 256 PCs giving 74% and 16 PCs giving 4%; 56% (1,463) of 2,600 misses qualifying as dark memories, of which 267 (18%) are recovered, with controls ≤1.1%. FAIL if several are missing, vague, or inconsistent with these values."
+  },
+  {
+    "id": "c3",
+    "dimension": "Mechanism / WHY",
+    "criterion": "PASS only if the post explains why swapping a single hidden state should work: factual recall is treated as a key–value lookup, early/mid layers build a key at the last subject token, and later layers retrieve the value from weights. It must state that the key is swapped rather than the value, so the recipient's own later layers do the retrieval. It must also explain why self-swap is below 100% (information about 'Germany' remains in other tokens and layers). FAIL if the swap is presented as a black-box trick without this rationale."
+  },
+  {
+    "id": "c4",
+    "dimension": "Interpretation: geometry vs. function, and what the evidence supports",
+    "criterion": "PASS only if the post (a) contrasts geometric similarity with functional interchangeability, citing that selecting swap layers by mKNN gives a median ~4.5% transfer accuracy (about 1/10 of selecting by transfer accuracy) and that mKNN peaks within the first 5% of depth while transfer accuracy peaks at 22–38%, and (b) interprets the scale ablations, i.e. that keeping the recipient's usual scale matters and least-squares scale underestimates it. FAIL if either piece is missing or only asserted without the numbers or reasoning."
+  },
+  {
+    "id": "c5",
+    "dimension": "Honest limitations and hedging",
+    "criterion": "PASS only if the post is candid about limits and does not overclaim. It must state that the test covers only factual recall on base models, and that multi-hop reasoning, post-trained models, larger models and other modalities are unknown. It must present the shared-space/universal-rotation idea as a hypothesis or open direction, not a demonstrated result, and note that transfer is below the self-swap reference (41% vs 55%). It should also caution that 'dark memory' is defined by operational checks and that the donor key recovers only a minority (18%). FAIL if it claims proof of a universal representation or omits the scope limits."
+  },
+  {
+    "id": "c6",
+    "dimension": "Opening, structure, and voice",
+    "criterion": "PASS only if all hold: (1) the opening gets to the specific question (similar vs interchangeable; can one LLM use another's representations without gradient descent) within the first few sentences, with no generic 'rapidly evolving AI' throat-clearing; (2) a concrete example is used, such as Germany→France→'Paris' with extract/map/swap steps or Interstellar/'Christopher Nolan'; (3) the structure is clear, with findings first and then sections that each pair a claim with its evidence, without repetitive filler bullets; (4) the voice is direct and researcher-like, without hype words or marketing fluff. FAIL if the opening is generic, the post lacks a concrete walk-through example, or the prose is padded or hype-laden."
+  }
+]

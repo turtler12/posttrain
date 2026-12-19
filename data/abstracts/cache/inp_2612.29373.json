@@ -1,0 +1,15 @@
+{
+  "input_text": "- CARDIO is a self-supervised echocardiography foundation model pretrained on 536K videos from 15K patients without labels.\n- It uses a factorized video transformer architecture with separate spatial and temporal encoders.\n- Pretraining is done in two stages: spatial encoder learns cardiac anatomy via frame contrastive learning over 50 epochs; temporal encoder learns cardiac motion via next-clip prediction with frozen spatial encoder.\n- Evaluated on 7 downstream tasks probing cardiac structure (view classification, segmentation, LV dimension estimation) and motion (ED/ES frame detection, LVEF estimation, ASD detection, AMI vs TTS classification).\n- Datasets used for evaluation include EV9V (888 videos), CAMUS (100 videos), EchoNet-LVH (343 videos), EchoNet-Dynamic (1,277 videos), CardiacNet-ASD (226 videos), and AmSC (1,142 videos).\n- CARDIO outperformed five other foundation models (EchoCLIP, EchoPrime, EchoFM, Echo-Vision-FM, EchoJEPA) and a supervised baseline without echo pretraining.\n- CARDIO achieved a mean performance gain of 12.3% over the baseline and the best mean rank (1.7) across tasks.\n- Notably, EchoPrime pretrained on 12.1M videos (22.6x more) but CARDIO still outperformed it.\n- On AMI vs TTS classification, CARDIO reached AUROC 0.851 vs 0.817 for best existing model; on ASD detection AUROC 0.819 vs 0.809 for EchoPrime.\n- Staged training and next-clip prediction contributed significantly to gains, especially on motion-related tasks.\n- The approach emphasizes that training strategy can be as important as dataset size for echocardiography models.",
+  "atomic_facts": [
+    "CARDIO pretrained on 535,995 echocardiography videos from 15,088 patients without labels",
+    "CARDIO uses a factorized video transformer with separate spatial and temporal encoders",
+    "Pretraining stage 1: spatial encoder trained with frame contrastive learning for 50 epochs",
+    "Evaluated on 7 tasks including view classification, segmentation, LV dimension estimation, ED/ES detection, LVEF estimation, ASD detection, and AMI vs TTS classification",
+    "Datasets used: EV9V (888 videos), CAMUS (100 videos), EchoNet-LVH (343 videos), EchoNet-Dynamic (1,277 videos), CardiacNet-ASD (226 videos), AmSC (1,142 videos)",
+    "CARDIO achieved a mean gain of 12.3% over baseline without echo pretraining and best mean rank of 1.7 across tasks",
+    "EchoPrime pretrained on 12.1M videos (22.6x more) but had lower mean rank (3.4) than CARDIO",
+    "CARDIO AUROC for AMI vs TTS classification was 0.851 vs 0.817 for best existing model",
+    "CARDIO AUROC for ASD detection was 0.819 vs 0.809 for EchoPrime",
+    "Staged training and next-clip prediction objectives contributed to improved performance, especially on motion tasks"
+  ]
+}

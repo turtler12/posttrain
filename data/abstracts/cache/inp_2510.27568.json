@@ -1,0 +1,15 @@
+{
+  "input_text": "Problem: Complex mathematical reasoning tasks require dynamic integration of external knowledge such as theorems, strategies, and computational tools. Core Method: SIGMA is a unified multi-agent framework with four specialized agents (Factual, Logical, Computational, Completeness) orchestrated by a shared model M_θ. Agents autonomously decide actions (search, reason, synthesize) and maintain evolving internal states. A heuristic moderator synthesizes final answers by prioritizing verified computational results. SIGMA uses hypothetical document enhancement (HyDE) to generate agent-specific queries for targeted retrieval, ranking candidate documents by embedding similarity. Key Baselines & Datasets: Evaluated on MATH500 (500 problems), AMC2023, AIME2024 (middle school math competitions), and GPQA (PhD-level science questions). Baselines include Search-o1, Auto-TIR, GPT-4o, Claude-3.5-Haiku, and Llama-3.3-70B. Quantitative Results: SIGMA (7B) outperforms Search-o1 by 3.6% and Auto-TIR by 5.8% on MATH500; surpasses GPT-4o by 8.1% and Claude-3.5-Haiku by 1.4%; approaches Llama-3.3-70B performance despite being 10x smaller. On AMC23 and AIME24, SIGMA improves by 5.0% and 3.3%, respectively. On GPQA, SIGMA achieves a 6.1% gain overall, with 9.3% in Physics, 3.2% in Chemistry, and 5.3% in Biology. Limitations: SIGMA introduces modest computational overhead due to multi-agent coordination; detailed latency and token usage analysis remains future work. The moderator is heuristic and non-learnable, possibly limiting adaptability.",
+  "atomic_facts": [
+    "SIGMA framework integrates four specialized agents: Factual, Logical, Computational, and Completeness.",
+    "Agents autonomously select actions from {search, reason, synthesize} and maintain internal states updated by a unified model M_θ.",
+    "A heuristic, non-learnable moderator synthesizes final answers prioritizing computational agent outputs.",
+    "Hypothetical document enhancement (HyDE) guides targeted retrieval by generating agent-specific queries ranked by embedding similarity.",
+    "Evaluated on MATH500 (500 problems), AMC2023, AIME2024, and GPQA datasets under identical search and decoding settings.",
+    "SIGMA (7B) achieves +3.6% accuracy over Search-o1 and +5.8% over Auto-TIR on MATH500.",
+    "SIGMA outperforms GPT-4o by 8.1% and Claude-3.5-Haiku by 1.4% on MATH500, approaching Llama-3.3-70B despite being 10x smaller.",
+    "On AMC2023 and AIME2024, SIGMA improves accuracy by 5.0% and 3.3%, respectively.",
+    "On GPQA, SIGMA attains a 6.1% overall gain, including 9.3% in Physics, 3.2% in Chemistry, and 5.3% in Biology.",
+    "SIGMA incurs modest computational overhead due to running four coordinated reasoning trajectories and synthesis."
+  ]
+}

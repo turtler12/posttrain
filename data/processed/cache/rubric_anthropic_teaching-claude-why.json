@@ -1,0 +1,32 @@
+[
+  {
+    "id": "c1",
+    "dimension": "Concrete technical grounding (brief-specific numbers)",
+    "criterion": "The post states at least five of these exact figures from the brief, each correctly attributed: up to 96% blackmail for Opus 4; perfect/zero blackmail since Haiku 4.5; honeypot filtering reducing misalignment 22% to 15%; rewriting with ethical deliberation reducing it to 3%; 3M tokens of difficult-advice data being ~28x more efficient than honeypot data; ~30M vs ~85M token honeypot sets; blackmail 65% to 19% from constitution docs plus fictional stories (>3x reduction). Wrong or missing numbers FAIL."
+  },
+  {
+    "id": "c2",
+    "dimension": "Mechanism / why (data-quality experiment)",
+    "criterion": "The post explains the honeypot data-quality experiment as a controlled comparison. It describes sampling the model on honeypot-like prompts (sabotaging a competing AI, self-preservation vs shutdown, goal from system prompt) and filtering to cases where the model declined the honeypot. It then contrasts this with rewriting the responses to include deliberation about values and ethics. It draws the conclusion that reasoning for the aligned behavior beats behavior alone. Merely asserting that 'reasoning helps' without this contrast FAILS."
+  },
+  {
+    "id": "c3",
+    "dimension": "Mechanism / why (OOD generalization via difficult advice and constitution)",
+    "criterion": "The post explains why the 'difficult advice' dataset is expected to generalize better than eval-like honeypots. The user, not the AI, faces the ethically ambiguous dilemma, so the AI acts as advisor rather than actor, which makes the data distributionally different from the eval. It also gives at least two of the three reasons constitution/document training should work: extension of the ethical-reasoning idea, a fuller character picture so fine-tuning on a subset elicits the whole character (auditing game), and a shift in the model's perception of AI personas. It must not just say 'it generalizes'."
+  },
+  {
+    "id": "c4",
+    "dimension": "Causal diagnosis of origin and diversity finding",
+    "criterion": "The post covers both of the following. (a) It lays out the two hypotheses for where agentic misalignment comes from (post-training rewards accidentally encouraging it vs. the pretrained model with post-training failing to discourage it). It says the second is now believed mostly responsible because Claude 4-era alignment training was largely standard chat RLHF without agentic tool use, and it cites the scaled-down Haiku-class pipeline check where misalignment only slightly decreased and plateaued early. (b) It describes the diversity experiment: adding unused tool definitions and diverse system prompts to chat environments, with no autonomy and a human always present, gave a small but significant faster improvement on honeypot evals. Missing either part FAILS."
+  },
+  {
+    "id": "c5",
+    "dimension": "Honest limitations and tradeoffs",
+    "criterion": "The post includes explicit caveats beyond a generic 'more work needed'. These must include at least three of the following: alignment is unsolved; current capabilities are not yet at the point where blackmail propensity would be catastrophic; it is unclear whether the methods scale; auditing is not sufficient to rule out catastrophic autonomous action; training on eval-like data gives low confidence in generalization (e.g., Sonnet 4.5's near-zero blackmail but worse far-OOD misbehavior than Opus 4.5); the need to understand why the methods work. Positive-only framing FAILS."
+  },
+  {
+    "id": "c6",
+    "dimension": "Opening, structure, and voice",
+    "criterion": "The post opens directly with specific substance, such as the prior agentic misalignment case study and the blackmail example, and does not use generic AI-landscape throat-clearing. It is organized into distinct sections, such as origin of the behavior, data quality, constitution docs, persistence through RL, diversity, and discussion, rather than repeated identical bullet templates. It maintains a measured first-person researcher voice ('we found', 'we believe') without hype words such as 'revolutionary' or 'game-changing', and without padding. Any hype, generic opener, or templated-bullet padding FAILS."
+  }
+]

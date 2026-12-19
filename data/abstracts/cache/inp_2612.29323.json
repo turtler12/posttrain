@@ -1,0 +1,13 @@
+{
+  "input_text": "This paper investigates how frequently automatic speech recognition (ASR) systems should refresh their vocabulary to effectively recognize emerging product names and rare words. The study uses nine diverse evaluation collections, including Horizon 49, Breadth 84, PureCoinage-24, and others, totaling hundreds of clips with annotated positive and negative examples. Horizon 49, for instance, contains 119 clips from 84 public videos with 80 positives and 39 negatives, focusing on dated catalog names and calendar refresh cadence. The experiments compare unaided ASR recognition performance before and after vocabulary updates, using models like Qwen3-ASR-0.6B and 1.7B and Whisper-v3-turbo. Results show that title spans significantly improve recognition, recovering up to 33.75 percentage points more hits on the 1.7B model. Refresh intervals also impact recall: daily refresh yields a 10.83 percentage point gain over 30-day intervals on Horizon 49 with three candidate entries per clip. Cross-architecture generalization is tested on Breadth 84, covering 84 distinct strings across 52 product families, showing variability in exact and folded match rates across models. The study highlights the importance of timely vocabulary updates and external contextual cues like titles to improve ASR accuracy on emerging and rare terms.",
+  "atomic_facts": [
+    "Horizon 49 dataset contains 119 clips from 84 public videos with 80 positive and 39 negative examples.",
+    "Qwen3-ASR-1.7B model recognizes 47 out of 80 positives under permissive scoring without titles, and 74 with title spans.",
+    "Title spans improve recognition by 33.75 percentage points (95% CI: 21.84 to 45.59) on the 1.7B model.",
+    "Daily vocabulary refresh increases recall by 10.83 percentage points compared to a 30-day refresh interval on Horizon 49.",
+    "Breadth 84 dataset includes 159 clips covering 84 distinct product names across 52 families.",
+    "Exact hit rate on Breadth 84 varies by model: Qwen3-ASR-1.7B achieves 21 exact hits out of 84 names.",
+    "Nine evaluation collections span multiple languages, domains, and acoustic conditions including synthetic and real speech.",
+    "Catalog error rate (KER) on Horizon 49 is reduced significantly when using title spans with the 1.7B model."
+  ]
+}

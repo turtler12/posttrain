@@ -1,0 +1,13 @@
+{
+  "input_text": "This paper investigates the embedding geometry behind prompt learning in vision-language models, focusing on the modality gap between image and text embeddings in CLIP-derived models. It identifies two types of modality gaps: individual-level and class-level, both approximated by constant vectors. Single-prompt learners like CoOp reduce the gap magnitude but underperform compared to multi-prompt learners like ProDA, which use prompt augmentation to better close these gaps. The authors propose Energy-based Multi-Prompt Learning (EMPL), which models multiple prompts as samples from an energy-based model conditioned on images, aiming to improve both in-domain cross-modal transferability and out-of-domain open-vocabulary generalization. EMPL defines an energy function over image-prompt pairs and incorporates meta-learning objectives to handle open vocabulary tasks with observed and unseen classes. Experiments across 15 datasets and three tasks—base-to-new generalization, cross-domain generalization, and cross-dataset transfer learning—show that EMPL enhances performance. For example, in base-to-new generalization, ProDA with EMPL achieves a harmonic mean accuracy of 77.39%, improving over ProDA alone. The study uses benchmarks including ImageNet, Caltech101, SUN397, and others, and compares against baselines like CLIP, CoOp, CoCoOp, and ProDA. The results suggest that multi-prompt learning with EMPL effectively bridges modality gaps and improves generalization without overfitting, addressing limitations of previous prompt tuning methods.",
+  "atomic_facts": [
+    "Modality gaps in CLIP embeddings are approximated by constant vectors at both individual and class levels.",
+    "Single-prompt learner CoOp reduces modality gap magnitude but underperforms multi-prompt learner ProDA.",
+    "Multi-prompt learning with prompt augmentation (ProDA) better closes modality gaps than single-prompt methods.",
+    "Energy-based Multi-Prompt Learning (EMPL) models prompts as samples from an energy-based model conditioned on images.",
+    "EMPL incorporates meta-learning objectives to handle open vocabulary tasks with both observed and unseen classes.",
+    "Experiments conducted on 15 datasets including ImageNet, Caltech101, SUN397, UCF101, and others.",
+    "In base-to-new generalization, ProDA with EMPL achieves a harmonic mean accuracy of 77.39%, improving over ProDA alone.",
+    "EMPL improves both in-domain cross-modal transferability and out-of-domain generalization, mitigating overfitting risks."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "input_text": "- Cognitive science struggles with fragmentation, vague theories, redundant constructs, lack of integrative frameworks, and neglect of context/variation.\n- Language models (LMs) can help by synthesizing knowledge, formalizing theories, aligning measures, integrating frameworks, and capturing contextual variation.\n- Knowledge synthesis: LMs embed and index articles to create semantic maps revealing research silos and cross-field connections.\n- LMs outperform human experts in predicting study outcomes in neuroscience domains (Luo et al., 2024).\n- LMs assist in systematic reviews by document triage and evidence extraction, accelerating meta-analyses.\n- Formal models: LMs translate verbal theories into executable code, e.g., suggesting causal relations in psychopathology (Waaijers et al., 2024).\n- LMs generate novel computational models from task descriptions and data, sometimes surpassing established models in predictive performance (Rmus et al., 2025).\n- LMs support integrated prediction across tasks, capturing ecological and cultural variation to improve context-sensitive representations.\n- Risks include oversimplification, opacity, deskilling, and bias; LMs should complement human expertise, not replace it.\n- Overall, LMs offer promising tools for a more integrative, cumulative cognitive science by addressing longstanding challenges.",
+  "atomic_facts": [
+    "Language models can embed and index research articles to produce semantic maps that reveal research silos.",
+    "Language models have predicted study outcomes in neuroscience domains more accurately than human experts (Luo et al., 2024).",
+    "Language models assist in systematic reviews and meta-analyses by supporting document triage and structured evidence extraction.",
+    "Language models translate verbal theories into formal or executable models, e.g., suggesting causal relationships between symptoms in psychopathology (Waaijers et al., 2024).",
+    "A pipeline using language models generated novel computational models from task descriptions and participant data, sometimes surpassing established models in predictive performance (Rmus et al., 2025).",
+    "Language models help align measures with constructs and detect redundancy to support principled relabeling.",
+    "Language models capture ecological, cultural, situational, and individual variation to improve context-sensitive representations.",
+    "Risks of using language models include oversimplification, opacity, deskilling, and bias; they should complement human agency."
+  ]
+}

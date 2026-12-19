@@ -1,0 +1,13 @@
+{
+  "input_text": "- Problem: Need to sparsify graphs while preserving spectral and structural properties.\n- Method: Spectral Preservation Network (SpecNet) jointly learns graph structure and node features via recursive updates on graph Laplacian and feature space.\n- Core component: Joint Graph Evolution (JGE) layer updates adjacency matrix Q and feature matrix H using learnable parameters and nonlinearities.\n- Datasets: Evaluated on 5 real-world graphs: Cora (2708 nodes, 5429 edges), Citeseer (3312 nodes, 4591 edges), Actors (7600 nodes, 29926 edges), PubMed (19717 nodes, 88648 edges), Twitch-EN (7126 nodes, 70648 edges).\n- Metrics: Connection-based (largest connected component size, average degree, modularity) and spectral-based (Minimum Absolute Spectral Similarity (MASS), epidemic threshold).\n- Baselines: Random Uniform Sparsifier (RUS), Spielman Sparsifier (SS), KSJ and KSCT methods, and neural-based D-Spar.\n- Results: SpecNet preserves modularity and epidemic threshold across datasets; MASS remains high (e.g., above 0.65 for Cora, above 0.71 for Citeseer, above 0.91 for Actors).\n- Sparsification reduces average degree proportionally; largest connected component size varies non-monotonically with number of retained eigenvalues.\n- Code and data preprocessing scripts released for reproducibility at https://anonymous.4open.science/r/CA43.",
+  "atomic_facts": [
+    "SpecNet uses a Joint Graph Evolution layer updating adjacency and feature matrices recursively.",
+    "Evaluated on five datasets: Cora (2708 nodes, 5429 edges), Citeseer (3312 nodes, 4591 edges), Actors (7600 nodes, 29926 edges), PubMed (19717 nodes, 88648 edges), Twitch-EN (7126 nodes, 70648 edges).",
+    "Connection-based metrics include largest connected component size, average degree, and modularity.",
+    "Spectral-based metrics include Minimum Absolute Spectral Similarity (MASS) and epidemic threshold.",
+    "SpecNet maintains modularity and epidemic threshold after sparsification across datasets.",
+    "MASS values remain above 0.65 for Cora, above 0.71 for Citeseer, and above 0.91 for Actors after sparsification.",
+    "Baselines compared include Random Uniform Sparsifier, Spielman Sparsifier, KSJ, KSCT, and D-Spar.",
+    "Code and preprocessing pipeline are publicly available for reproducibility at https://anonymous.4open.science/r/CA43."
+  ]
+}

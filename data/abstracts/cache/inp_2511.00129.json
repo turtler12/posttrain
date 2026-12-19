@@ -1,0 +1,13 @@
+{
+  "input_text": "- Problem: Accurate downhole depth measurement is critical for positioning toolstrings in oil and gas wells, but surface wheel measurement (SWM) is error-prone and inapplicable for wireless operations.\n- Method: Use casing collar locator (CCL) signals, which detect magnetic anomalies at casing collars, to identify collar signatures (bipolar magnetic responses) for depth correction.\n- Challenge: CCL signals are noisy and ambiguous due to cable effects, tool motion, amplifier saturation, and environmental noise.\n- Approach: Transform collar signature recognition into a boundary membership estimation problem using sliding windows on CCL waveforms, replacing sparse one-hot labels with probability maps for stable neural network training.\n- Data acquisition: Developed a Signal Collection Vehicle (SCV) integrated into downhole toolstring to sample raw CCL signals at 1 kHz with 16-bit ADC, capturing 50-200 collar signatures per log over 500 m to 2 km depths.\n- Dataset: Expert-annotated collar marks, fragmented into fixed-length waveform segments centered on collars; applied data augmentation including normalization, regularization, transformation, and multiple sampling.\n- Models: Neural network classifiers TAN and MAN output probability distributions; evaluation metrics include F1 score, cross-entropy loss, and area under precision-recall curve (AUC-PR).\n- Post-processing: Sliding window with 50% overlap averages probability maps to detect collar positions; recognized collars compared to manual annotations to compute precision, recall, and F1.\n- Results: The method enables robust collar signature recognition despite signal interference and data scarcity, improving depth measurement accuracy in downhole environments.",
+  "atomic_facts": [
+    "CCL signals sampled at 1 kHz with 16-bit resolution using a Signal Collection Vehicle integrated into downhole toolstring",
+    "Each CCL log contains approximately 50 to 200 collar signatures corresponding to well depths from 500 m to 2 km",
+    "Collar signature recognition framed as boundary membership estimation using probability maps instead of one-hot encoding",
+    "Sliding window approach with 50% overlap (stride = floor(W/2)) used to analyze CCL waveform fragments",
+    "Data augmentation methods include normalization, regularization, transformation, and multiple sampling",
+    "Evaluation metrics include F1 score, cross-entropy loss, and area under the precision-recall curve (AUC-PR)",
+    "Post-processing averages overlapping window probability maps to identify collar marks",
+    "Manual expert annotation used as ground truth for collar mark positions"
+  ]
+}

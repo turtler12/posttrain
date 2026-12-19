@@ -1,0 +1,13 @@
+{
+  "input_text": "- Problem: Existing RAG evaluation frameworks lack standardized implementations of SOTA methods, flexible LLM-as-a-judge metrics with custom prompts, and modular architectures for local/cloud setups.\n- Method: EncouRAGe is an open-source Python library offering 10 SOTA RAG methods, a type manifest for dataset standardization, and over 20 metrics across generator, retrieval, and LLM-as-a-judge categories.\n- Architecture: Supports any dataset with queries, answers, and gold context triples; uses vector stores like Chroma and Qdrant; inference can be local or cloud-based via OpenAI SDK.\n- Metrics: Includes classic NLP metrics (ROUGE, BLEU), retrieval effectiveness, and LLM-based factuality and relevance evaluations.\n- Experiments: Benchmarked multiple RAG methods on four popular QA datasets totaling 25k QA pairs; code and datasets are open source.\n- Advantages: Enables reproducible, extensible evaluation with minimal manual effort, focusing on GPU time rather than reimplementation.\n- Related Work: Builds on and extends frameworks like RAGAS and RAGChecker by adding method implementations and flexible prompt design; contrasts with production-focused tools like TruLens.\n- Key results: Provides transparent, reliable performance analysis decomposing retriever and generator contributions; supports all Hugging Face and OpenAI SDK models.\n- Contributions: Novel evaluation framework with 10 SOTA RAG methods, object-oriented data handling, and comprehensive metrics for domain-specific RAG benchmarking.",
+  "atomic_facts": [
+    "EncouRAGe includes 10 state-of-the-art RAG methods integrated into a single evaluation framework.",
+    "The library supports over 20 evaluation metrics categorized into generator, retrieval, and LLM-as-a-judge metrics.",
+    "EncouRAGe standardizes datasets using a Type Manifest that organizes data into Document, Context, and Prompt objects.",
+    "It supports vector stores such as Chroma and Qdrant for retrieval and can perform inference locally or via OpenAI SDK.",
+    "Experiments were conducted on four popular QA datasets with a total of 25,000 question-answer pairs.",
+    "EncouRAGe enables flexible custom LLM prompts for evaluation, addressing limitations of existing frameworks.",
+    "The framework supports all LLMs and embedding models available on Hugging Face and those implementing the OpenAI SDK.",
+    "EncouRAGe's design allows quick benchmarking with minimal manual effort, focusing on GPU time rather than code reimplementation."
+  ]
+}

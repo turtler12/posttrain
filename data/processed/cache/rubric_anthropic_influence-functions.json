@@ -1,0 +1,32 @@
+[
+  {
+    "id": "c1",
+    "dimension": "Concrete technical grounding (brief-specific numbers)",
+    "criterion": "The post names all four model sizes studied (810M, 6.4B, 22B, 52B), states that prior influence-function work was limited to roughly hundreds of millions of parameters, and states that this work scales to 52B. All three details must appear and be accurate."
+  },
+  {
+    "id": "c2",
+    "dimension": "Concrete technical grounding (brief-specific examples)",
+    "criterion": "The post describes the shutdown example with the contrast between 810M and 52B. At 810M the top sequences share only surface token overlap (e.g. 'continue existing'). At 52B they are conceptually related (survival instinct, humanlike emotions in AIs). It also describes a second example, the chain-of-thought math problem with the word 'clip'. Both examples must be present with these specifics."
+  },
+  {
+    "id": "c3",
+    "dimension": "Mechanism / explaining WHY",
+    "criterion": "The post explains influence functions as a counterfactual (the effect of adding a copy of a training example on parameters and outputs). It also explains why scaling them is hard: the inverse-Hessian-vector product, which is the same cost as second-order optimization, plus gradients over all candidate training examples. It must state that exact retraining is prohibitively expensive and say how this paper addresses the two bottlenecks, without merely asserting that the method is 'efficient'."
+  },
+  {
+    "id": "c4",
+    "dimension": "Interpretive logic and non-memorization evidence",
+    "criterion": "The post spells out the inference rule: near-identical influential sequences indicate splicing or memorization, while thematically abstract ones indicate higher-level concepts. It supports the not-pure-memorization claim with both the power-law sparsity finding and the point that any single sequence's influence is much smaller than the information content of a typical sentence. It must not stop at saying 'the model isn't memorizing'."
+  },
+  {
+    "id": "c5",
+    "dimension": "Honest limitations and scope",
+    "criterion": "The post explicitly states at least two real limitations or open caveats from the brief. These can include: only pretrained models were studied (no SFT/RL fine-tuning); the evidence is correlational or approximate (influence is an approximation); the finding is hedged as 'seems' or 'in between' rather than claimed as proof; or the top-down method has not yet been tied to specific neurons or circuits. Limitations must be stated as such and not only implied as future-work hype."
+  },
+  {
+    "id": "c6",
+    "dimension": "Opening, structure, and voice",
+    "criterion": "The opening makes a specific point within its first two sentences, such as the motivation of memorization versus sophisticated processing or the top-down versus bottom-up framing. It avoids generic filler like 'In today's rapidly evolving AI landscape'. The body is organized into distinct sections covering the method, scaling, the findings (abstraction, cross-lingual, sparsity, localization) and future work. The voice is direct and researcher-like, with no hype adjectives or repeated templated bullet lists. The post also covers the cross-lingual result (Korean and Turkish, top-10 English sequences, influence growing with scale) and the layer localization result (bottom and top layers for wording, middle layers for abstraction)."
+  }
+]

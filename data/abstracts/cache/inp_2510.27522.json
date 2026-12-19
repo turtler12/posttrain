@@ -1,0 +1,13 @@
+{
+  "input_text": "Problem: EEG classification tasks require models that generalize well across diverse datasets and tasks, including motor imagery and sleep stage prediction. Core Method: This work evaluates two foundation models for EEG classification: CBraMod, a masked autoencoder pretrained on 1.1M EEG samples using a criss-cross transformer for multivariate signals, and Mantis, a generic time series classification model pretrained on 8M samples with contrastive learning, including synthetic EEG data. Both models are fine-tuned with a classification head on downstream EEG tasks. Key Baselines & Datasets: Compared against EEGNet, a classical CNN designed for EEG. Experiments conducted on two motor imagery datasets (PhysioNet-MI with 109 subjects and 64 channels; SHU-MI with 25 subjects and 32 channels) and eight sleep staging datasets with 1-7 EEG channels. Fine-tuning used AdamW optimizer with learning rates 1e-4 to 5e-4, early stopping, and gradient clipping. Quantitative Results: On PhysioNet-MI, Mantis achieves competitive performance to CBraMod, outperforming EEGNet by 6%. On SHU-MI, Mantis pretrained on synthetic data achieves 72.15% F1-score, surpassing CBraMod's 69.88%. Mantis processes channels univariately but still outperforms the multivariate CBraMod, indicating efficient spatial correlation modeling. Limitations: Freezing the encoder during fine-tuning leads to performance drops, necessitating full fine-tuning. Large models like MOMENT were excluded due to fine-tuning difficulty. Training time capped at 5 hours, with some runs hitting this limit.",
+  "atomic_facts": [
+    "CBraMod is a masked autoencoder pretrained on 1,109,545 EEG samples from the TUEG dataset using a criss-cross transformer.",
+    "Mantis is a generic time series classification foundation model pretrained on 8 million samples using contrastive learning, including synthetic EEG data.",
+    "EEGNet is a classical CNN architecture specifically designed for EEG signals used as a baseline.",
+    "PhysioNet-MI dataset includes 109 subjects with 64 EEG channels sampled at 160 Hz, resampled to 200 Hz, with four motor imagery classes.",
+    "SHU-MI dataset includes 25 subjects with 32 EEG channels sampled at 250 Hz, resampled to 200 Hz, with binary motor imagery classes.",
+    "On PhysioNet-MI, Mantis achieves performance competitive with CBraMod and outperforms EEGNet by 6%.",
+    "On SHU-MI, Mantis pretrained on synthetic data achieves 72.15% F1-score, surpassing CBraMod's 69.88%.",
+    "Fine-tuning uses AdamW optimizer with learning rates of 1e-4 to 5e-4, batch size 64, weight decay 0.01, gradient clipping at norm 1.0, and early stopping with patience of 3-5 epochs."
+  ]
+}

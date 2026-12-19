@@ -1,0 +1,15 @@
+{
+  "input_text": "Problem: Addressing cold-start recommendation by actively eliciting user preferences through rating elicitation (RE) methods. Core Method: Introduce a decision tree-based RE approach that uses ternary splits based on user ratings to cluster users into lovers, haters, and unknowns for items, selecting items minimizing prediction error for splits. Extend this with pairwise and attribute-aware elicitation by considering item pairs and multiple item types (artists, genres). Experimental Setup: Used Yahoo! music dataset with 1,701 users, 4,793 artists, and 218 genres, focusing on artist recommendation. Cold-start users defined as 90% of users with very few initial ratings. Rating elicitation simulated over 20 iterations using SVD as base collaborative filtering method. Ratings transformed into semi-binary format for pairwise elicitation. Key Baselines & Datasets: Compared decision tree-based RE on artists only, hybrid (artists + genres), and pairwise decision tree against non-personalized baseline helf0_hybrid. Quantitative Results: The hybrid tree approach outperforms non-personalized baseline early on; after iteration 13, artist-only tree surpasses hybrid. Pairwise decision tree outperforms single-item tree, indicating pairwise preference elicitation yields more informative feedback and requires fewer queries. RMSE used as evaluation metric. Limitations: Evaluation limited to a single dataset and offline simulation using historical logs; no online user study conducted due to lack of access to end users.",
+  "atomic_facts": [
+    "The RE method uses a ternary decision tree splitting users into lovers, haters, and unknowns based on item ratings.",
+    "Yahoo! music dataset contains 1,701 users, 4,793 artists, and 218 genres after filtering.",
+    "90% of users are treated as cold-start users in experiments.",
+    "Rating elicitation is simulated over 20 iterations using SVD as the base collaborative filtering method.",
+    "Ratings are transformed into a semi-binary format (1 if rating >= 50, 0.01 if below 50, else missing) for pairwise elicitation.",
+    "The hybrid decision tree approach (artists + genres) outperforms the non-personalized baseline helf0_hybrid starting from iteration 1.",
+    "After iteration 13, the artist-only decision tree approach outperforms the hybrid approach.",
+    "Pairwise decision tree-based RE outperforms single-item decision tree RE, indicating more informative feedback from pairwise comparisons.",
+    "Evaluation metric used is Root Mean Squared Error (RMSE).",
+    "Limitations include reliance on a single dataset and offline evaluation without online user studies."
+  ]
+}

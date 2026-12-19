@@ -1,0 +1,14 @@
+{
+  "input_text": "- Problem: Predict future cognitive impairment (MCI, AD, dementia) 1-6 years after a single-night polysomnogram (PSG) sleep study, controlling for age confounding.\n- Dataset: Human Sleep Project PSG data from multiple sites; training on 3 sites, testing on 2 unseen sites; includes EEG, EOG, EMG, ECG, respiratory sensors, annotations, demographics, and ICD diagnoses.\n- Evaluation metric: Age-conditioned AUROC (AC-AUROC) compares predictions only between patients within 2 years age difference, to isolate PSG signal beyond age effects.\n- Challenge: 138 teams, 600+ participants, 1234 submissions; 92 teams with working code; 41 teams selected for meta-analysis with AC-AUROC > 0.70 or standard AUROC > 0.75.\n- Key findings:\n  * Age alone achieves standard AUROC 0.806 but only AC-AUROC 0.532, showing age confounds standard AUROC.\n  * Median AC-AUROC for 41 teams was 0.633, outperforming age alone.\n  * Teams using fusion of classical ML and custom neural networks without pretrained foundation models (Branch C) had highest median AC-AUROC (~0.70), significantly better than others (q=0.018).\n  * Custom representation learning strongly positively associated with performance (q=0.002).\n  * Frozen foundation models showed no detectable performance benefit.\n  * Electrooculography (EOG) input negatively associated with performance.\n  * Fusion models combined with ECG or EMG input positively associated with better results.\n  * Library-call similarity correlated with performance similarity (Mantel r=0.20, p=0.002).\n- Best models reached AC-AUROC below 0.75, indicating PSG contains some predictive info but insufficient for reliable screening.\n- Implication: Single-night PSG recordings carry age-independent signals linked to future cognitive impairment, but more data or methods needed for clinical use.",
+  "atomic_facts": [
+    "Age alone achieves standard AUROC of 0.806 but only AC-AUROC of 0.532",
+    "41 teams analyzed had median AC-AUROC of 0.633, outperforming age alone",
+    "Branch C teams (classical ML + custom neural nets without foundation models) had mean AC-AUROC ~0.70",
+    "Custom representation learning positively associated with performance (FDR q=0.002)",
+    "Frozen foundation models showed no detectable association with performance",
+    "Electrooculography (EOG) input negatively associated with performance",
+    "Fusion modeling combined with ECG or EMG input positively associated with performance",
+    "Library-call similarity correlated with performance similarity (Mantel r=0.20, p=0.002)",
+    "Best submissions reached AC-AUROC below 0.75, indicating limited screening utility"
+  ]
+}

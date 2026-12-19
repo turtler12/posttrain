@@ -1,0 +1,15 @@
+{
+  "input_text": "- Problem: Investigate semantic representations of English compounds using embeddings and linguistic factors.\n- Method: Used pre-trained 300-dim GloVe and 768-dim bert-base-uncased embeddings to extract static and contextualized vectors for compounds and constituents. Computed lexeme meaning dominance (LMD) and semantic transparency (ST) via cosine similarities following Buijtelaar and Pezzelle (2023).\n- Data: Dataset of 628 compounds with 68% endocentric, 31% exocentric, <1% copulative types.\n- Metrics: Spearman correlations and MAE between human annotations and embedding-derived LMD/ST; regressors trained on association strength, frequency, and predictability factors.\n- Results: LMD negatively correlated with all factors; predictability and frequency significant for humans; association significant for GloVe LMD; no significant correlations for BERT LMD. ST positively correlated with association, predictability, and frequency for humans and GloVe; BERT ST correlated with frequency and predictability only.\n- Regression: Association strength poorly predicts LMD/ST; frequency predicts GloVe LMD; predictability predicts human ST.\n- Compound type transparency: Endocentric compounds have higher human ST (4.76) than exocentric (4.04); copulative highest (4.93).\n- Embedding differences: BERT ST values align better with human ratings than GloVe (e.g., endocentric ST: BERT ~4.7 vs GloVe ~2.0).\n- LMD patterns: Endocentric compounds show higher LMD (5.17), supporting dual-route compound processing theories.\n- Conclusion: Contextual embeddings (BERT) better capture compositional semantics; linguistic factors vary in predictive power depending on embedding and semantic measure.",
+  "atomic_facts": [
+    "Used 300-dimensional GloVe vectors trained on 840B tokens and bert-base-uncased (12 layers, 768 dimensions) embeddings.",
+    "Dataset contains 628 compounds: 68% endocentric, 31% exocentric, <1% copulative.",
+    "LMD computed as |cos(vc, vl) - cos(vc, vr)| * 4 + 5; ST computed as ((cos(vc, vl) + cos(vc, vr))/2) * 3.5.",
+    "Spearman correlation between human LMD and predictability rating is significant and negative (-0.1575).",
+    "GloVe LMD values correlate significantly only with association strength (-0.2415).",
+    "BERT LMD values show no significant correlation with any linguistic factor.",
+    "Human ST strongly positively correlates with association strength (0.2365) and predictability (0.7326).",
+    "BERT ST correlates significantly with frequency (0.2319) and predictability (0.1033), but weakly with association (0.0281).",
+    "Endocentric compounds have human ST mean of 4.76, exocentric 4.04, copulative 4.93; GloVe ST values are lower (endocentric 2.03).",
+    "Endocentric compounds exhibit higher LMD (5.17), supporting dual-route processing theories."
+  ]
+}

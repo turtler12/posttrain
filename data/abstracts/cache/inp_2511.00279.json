@@ -1,0 +1,13 @@
+{
+  "input_text": "LongCat-Flash-Omni is an end-to-end omni-modal large language model integrating text, image, video, and audio modalities. It uses a vision encoder (LongCat-ViT) and an audio encoder to extract features projected into a shared latent token space, processed by a LongCat-Flash LLM backbone. The LLM decoder generates multi-codebook speech tokens alongside text tokens, which are converted to audio waveforms by an audio decoder. The model employs a Shortcut-connected MoE (ScMoE) module for efficient multimodal fusion and supports streaming audio-visual input by chunk-wise interleaving of vision and audio features. The vision encoder, audio encoder, and audio decoder each have about 600M parameters. LongCat-ViT is a Vision Transformer variant supporting native resolution inputs with 14-patch size, 1280 hidden size, 32 layers, and 637M parameters, using 2D rotary position embeddings and pixel-unshuffle to reduce computation. The model is pre-trained on a large-scale multimodal corpus of over 2.5 trillion tokens, including tens of millions of hours of audio processed with VAD, ASR cross-validation, and multilingual forced alignment. Image-text data is carefully curated with multi-stage cleaning, re-captioning, and concept-based resampling to ensure diversity and quality. Post-training includes supervised fine-tuning with diverse instruction data and reinforcement learning via Direct Preference Optimization to improve instruction-following, reasoning, and interactive capabilities.",
+  "atomic_facts": [
+    "LongCat-Flash-Omni integrates text, image, video, and audio modalities in a single large language model framework.",
+    "The vision encoder (LongCat-ViT) has 637 million parameters with 32 Transformer layers and supports native resolution inputs.",
+    "The audio encoder, vision encoder, and audio decoder each have approximately 600 million parameters.",
+    "The model uses a Shortcut-connected Mixture of Experts (ScMoE) module for efficient multimodal fusion.",
+    "Pre-training corpus contains over 2.5 trillion tokens including tens of millions of hours of audio data.",
+    "Audio data is processed with voice activity detection, ASR cross-validation, and multilingual forced alignment for quality.",
+    "Image-text data is curated with multi-stage cleaning, re-captioning, and concept-based resampling to enhance diversity and quality.",
+    "Post-training involves supervised fine-tuning with multimodal instruction data and reinforcement learning using Direct Preference Optimization."
+  ]
+}

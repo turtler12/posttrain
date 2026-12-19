@@ -1,0 +1,13 @@
+{
+  "input_text": "- Goal: Compare LLM adaptation methods (SFT, LoRA, ICL) in data-scarce settings, focusing on learning new info while retaining general abilities.\n- Used Gemma 4B model; datasets split into skill-based (e.g., UPOS, ANLI, Blocksworld) and knowledge-based (e.g., BoolQ, GPQA, GSM8K, NQ).\n- Training varied number of examples logarithmically (1 to 256+), with batch size 8; LoRA rank 4, learning rates: 0.005 for LoRA, 10^-3 to 10^-4 for SFT.\n- ICL: UPOS accuracy rose from 83.5% (1 example) to 89.4% (128 examples); syntactic head prediction improved modestly to 9.6%; ANLI accuracy dropped with more examples.\n- Knowledge tasks (NQ, GPQA, GSM8K) showed slight or no significant improvement with more examples; GPQA accuracy decreased after 16 samples.\n- SFT rapidly improved skill task accuracy (e.g., UPOS) but caused catastrophic forgetting of general abilities (e.g., NQ performance dropped), even at low learning rates.\n- LoRA showed balanced learning but struggled with very few examples (1-16); required more data to learn effectively.\n- Weight update analysis for LoRA revealed large updates concentrated in upper layers (20-31), minimal changes in lower layers (0-8), indicating layer-specific adaptation.\n- Overall, SFT is fast but risks forgetting; LoRA safer but needs more data; ICL limited gains in knowledge tasks but can improve some skills with more examples.",
+  "atomic_facts": [
+    "Experiments used Gemma 4B model with batch size 8 and LoRA rank 4.",
+    "ICL accuracy on UPOS increased from 83.5% with 1 example to 89.4% with 128 examples.",
+    "Syntactic head prediction accuracy reached only 9.6% with ICL.",
+    "SFT learning rates tested ranged from 10^-3 to 10^-4; lower rates reduced forgetting but hindered task acquisition.",
+    "SFT caused catastrophic forgetting of general abilities within a few training steps using 16 to 256 samples.",
+    "LoRA learning rate was 0.005; it failed to learn effectively with fewer than 16 training samples.",
+    "LoRA weight updates were concentrated in upper layers (20-31) with minimal changes in lower layers (0-8).",
+    "GPQA accuracy decreased after adding more than 16 samples during ICL."
+  ]
+}

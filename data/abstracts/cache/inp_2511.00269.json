@@ -1,0 +1,13 @@
+{
+  "input_text": "Smart agriculture benefits from AI but faces challenges in privacy and data heterogeneity. Centralized training risks privacy violations, while federated learning (FL) offers privacy-preserving collaboration but suffers from high communication overhead and non-IID data issues. Our proposed FedReplay framework leverages a frozen CLIP vision transformer to extract features, training a lightweight transformer classifier on these features in a federated setting. This reduces communication costs by exchanging smaller model updates. To address non-IID data, FedReplay shares only 1% of feature embeddings among clients, aligning class representations without exposing raw data. Experiments on agricultural classification benchmarks show FedReplay achieves 86.6% accuracy, a four-fold improvement over standard FL baselines, while reducing communication overhead by about 98%. We also demonstrate the negative impact of non-IID data on FL convergence and accuracy, where global fine-tuning improves performance temporarily but federated aggregation causes accuracy drops due to conflicting client updates. Our approach effectively combines vision-language pretraining with FL to enable efficient, privacy-preserving smart agriculture applications.",
+  "atomic_facts": [
+    "FedReplay uses a frozen CLIP vision transformer to extract features for federated learning.",
+    "Only 1% of feature embeddings are shared across clients to mitigate non-IID data issues.",
+    "FedReplay achieves 86.6% accuracy on agricultural classification benchmarks.",
+    "This accuracy is more than four times higher than standard federated learning baselines.",
+    "Communication overhead is reduced by approximately 98% compared to conventional FL.",
+    "Non-IID data causes conflicting gradient updates that degrade federated learning performance.",
+    "Global fine-tuning on full data temporarily boosts accuracy but federated aggregation leads to drops.",
+    "FedReplay trains a lightweight transformer classifier on top of frozen features in the FL setting."
+  ]
+}

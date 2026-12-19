@@ -1,0 +1,13 @@
+{
+  "input_text": "- Problem: Auditing language model watermarks is challenging due to noisy token surprisal signals and overlapping sliding-window contexts affected by edits.\n- Method: Introduced Cascaded Window-Entropy Cover (CWEC) which weights coverage of uncertain positions by proxy-model estimated next-token entropy to better guide edits.\n- Theory: Proposition 1 proves zero marginal surprisal shift under watermark sampling, showing token surprisal alone does not reliably order positions by next-token entropy.\n- Proxy model Q used to estimate per-token entropy and surprisal for coverage calculation, mapping editable words to proxy tokens.\n- Evaluation metrics include evasion rate (ASR@0.01, ASR@0.001), negative log detector p-value, embedding similarity, normalized word edit distance, log perplexity change, eligible-context survival, and planned proxy entropy coverage.\n- Benchmarks: Three cross-family suites with 450 watermarked passages from three models (Mistral-7B, Meta-Llama-3.1-8B, Qwen2.5-7B) and 450 unwatermarked controls; also cross-watermark suite on Mistral-7B.\n- Results: CWEC improves black-box evasion at comparable edit rates; entropy weighting contributes significantly beyond unweighted coverage; greedy selection closely tracks exact DP.\n- Implications: Robustness depends on coverage window size (L+1 tokens) and entropy weighting; suggests design directions like shorter contexts, MinHash aggregation, semantic context hashing, and entropy-calibrated signal distribution.\n- Limitations: Proxy model approximations and lack of access to target tokenizer/model limit auditor accuracy.\n- Ethics: Improved watermark evasion techniques raise concerns about misuse but also inform watermark design improvements.",
+  "atomic_facts": [
+    "CWEC uses proxy model Q to estimate per-position entropy and surprisal for auditing watermark coverage.",
+    "Proposition 1 proves zero marginal surprisal shift under watermark sampling, ensuring expected token surprisal equals next-token entropy.",
+    "Evaluation metrics include ASR@0.01 and ASR@0.001 evasion rates, embedding cosine similarity, normalized word edit distance, and log perplexity change.",
+    "Benchmarks include 450 watermarked passages from three models: Mistral-7B, Meta-Llama-3.1-8B, and Qwen2.5-7B.",
+    "TextGrain watermark parameters used: L=3, B=32, C=64, beta=0.36.",
+    "CWEC achieves higher evasion rates at comparable edit budgets compared to unweighted window coverage.",
+    "Coverage window size is L+1 tokens, with L=3 in experiments, affecting how edits overlap sliding windows.",
+    "Shorter contexts or MinHash aggregation proposed to reduce affected positions from 4 to 2, potentially improving robustness."
+  ]
+}

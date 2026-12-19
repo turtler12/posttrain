@@ -1,0 +1,15 @@
+{
+  "input_text": "- Problem: Finding minimal front-door (GFD) adjustment sets in causal DAGs for causal effect identification.\n- Method: A three-step d-separation based algorithm to compute a GFD set Z: (i) compute Z(i) as variables in R \\ (X ∪ Y) d-separated from X in G with edges out of X removed; (ii) refine Z(ii) = Z(i) ∩ ancestors in D of Y ∪ I; (iii) verify if I ⊆ Z(ii) and X ⟂ Y | Z(ii) in D, else output no set.\n- The approach is simpler than prior Pearl criterion methods and exploits properties like upward closure of GFD sets within ancestral sets.\n- Theoretical results include Lemmas proving correctness and closure properties, and Theorem 7 characterizing GFD sets.\n- Algorithms: Table 1 summarizes multiple algorithms with runtimes for DAGs and CPDAGs, including:\n  * TestGFD: verify if Z is GFD set, O(n+m)\n  * TestMinimalGFD: verify minimality, O(n+m)\n  * FindGFD: construct GFD set with I ⊆ Z ⊆ R, O(n+m)\n  * MinimalGFD: find minimal GFD set, O(n+m)\n  * MinimumGFD: find minimum size GFD set, O(n(n+m))\n  * ListGFD: enumerate all GFD sets, O(n(n+m)) delay\n  * ListMinimalGFD: enumerate minimal GFD sets, O(n(n+m)) delay\n  * ListMinimalSeparator: for undirected graphs, list minimal S-T separators, O(n(n+m)) delay\n- The algorithms run efficiently with linear or near-linear time in number of vertices n and edges m.\n- Example: In a running example, Z(i) = {A,B} and Z(ii) = {A,B} as both are ancestors of Y, satisfying the GFD criterion.\n- The approach extends to MAGs and PAGs with additional graph constructions, maintaining runtime guarantees.\n- Overall, the paper provides fast, theoretically sound algorithms for generalized front-door adjustment set discovery in causal graphs.",
+  "atomic_facts": [
+    "A DAG 𝒢 = (V,E) has n=|V| vertices and m=|E| edges with no directed cycles",
+    "The GFD set computation involves three steps: computing Z(i), refining to Z(ii), and verifying conditions",
+    "Z(i) = {Z in R \\ (X ∪ Y) | Z d-separated from X in G with edges out of X removed}",
+    "Z(ii) = Z(i) ∩ ancestors in D of Y ∪ I",
+    "If I ⊆ Z(ii) and X is d-separated from Y given Z(ii) in D, output Z(ii), else output no set",
+    "Algorithms TestGFD and TestMinimalGFD run in O(n+m) time",
+    "FindGFD and MinimalGFD algorithms run in O(n+m) time; MinimumGFD runs in O(n(n+m)) time",
+    "Enumeration algorithms ListGFD and ListMinimalGFD run with O(n(n+m)) delay",
+    "The approach applies to DAGs, CPDAGs, MAGs, and PAGs with runtime guarantees",
+    "Example: In a sample graph, Z(i) and Z(ii) both equal {A,B} which satisfies the GFD criterion"
+  ]
+}

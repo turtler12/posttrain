@@ -1,0 +1,13 @@
+{
+  "input_text": "GD-FPS is a novel gradient-free parameter selection method for efficient fine-tuning that avoids the heavy memory and computational costs of gradient-based selection like GPS. It operates in two phases: Prior-Anchoring, where activation baselines are computed once on pre-training data, and Growth-Quantifying, where relative activation growth on downstream data is measured. Importance scores combine weight magnitude and activation growth, enabling fast, feedforward-only parameter selection. Experiments on ViT-B/16 pretrained on ImageNet-21K evaluate GD-FPS on 24 image classification tasks from FGVC and VTAB-1k benchmarks. GD-FPS achieves state-of-the-art mean accuracy of 92.07% on FGVC, outperforming GPS by +0.29%, and competitive 75.04% on VTAB-1k, close to GPS's 75.18%. The Prior-Anchoring phase takes only 27.38 seconds on a single GPU and is amortized across tasks, making GD-FPS highly efficient. Compared to full fine-tuning and other PEFT methods like Linear, Bias, Adapter, LoRA, VPT, SSF, and SPT variants, GD-FPS balances accuracy and parameter efficiency (0.77% tunable parameters). This gradient-free approach reduces memory usage and latency during parameter selection, addressing GPS's bottlenecks while maintaining or improving fine-tuning performance. Ablations confirm the benefits of combining weight magnitude with activation growth for task-specific adaptation.",
+  "atomic_facts": [
+    "GD-FPS uses a two-phase feedforward approach: Prior-Anchoring and Growth-Quantifying.",
+    "Prior-Anchoring phase samples 12,800 images from pre-training data and takes 27.38 seconds on a single GPU.",
+    "GD-FPS selects top-k parameters per neuron based on importance scores combining weight magnitude and activation growth.",
+    "Evaluated on ViT-B/16 pretrained on ImageNet-21K across 24 image classification tasks from FGVC and VTAB-1k benchmarks.",
+    "GD-FPS achieves 92.07% mean accuracy on FGVC, outperforming GPS by +0.29%.",
+    "On VTAB-1k, GD-FPS attains 75.04% mean accuracy, close to GPS's 75.18%.",
+    "GD-FPS tunes 0.77% of parameters, matching GPS's parameter budget.",
+    "GD-FPS reduces memory and computational overhead during parameter selection compared to GPS."
+  ]
+}

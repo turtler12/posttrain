@@ -1,0 +1,13 @@
+{
+  "input_text": "- Problem: Online bin packing is NP-hard; requires heuristics to assign items to bins minimizing bin count.\n- Traditional heuristics: FirstFit, BestFit, WorstFit prioritize bins by index or remaining space.\n- FunSearch (Romera-Paredes et al., 2024) uses LLMs (Codey from PaLM 2) in an evolutionary framework to generate heuristics by searching function space.\n- FunSearch requires millions of LLM queries and days of training; claims interpretable heuristics and new scientific discoveries.\n- This paper questions FunSearch's interpretability claim, showing heuristics are hard to interpret.\n- Authors propose a simpler two-parameter heuristic that generalizes better and is more efficient.\n- Related work includes hyper-heuristics, genetic programming, and LLM-based evolutionary methods (EoH, ReEvo, HSEvo, MEoH).\n- Benchmarks show many LLM-evolved heuristics overfit and generalize poorly beyond narrow instance clusters.\n- FunSearch cited 744 times by Oct 2025, but few works build on its heuristics; mostly cited for LLM + evolutionary framework concept.\n- This study provides code and analysis publicly at https://gitlab.inria.fr/ai-interpretability/llm-4-bin-packing\n- Concludes that for bin packing, evidence for LLM evolutionary frameworks producing scientifically interesting ideas is insufficient.\n\nKey numbers:\n- FunSearch needs millions of LLM calls and days of training.\n- Romera et al. (2024) cited 744 times by Oct 2025, 1498 by June 2026.\n- Only 91 papers mention bin packing specifically.\n- Common heuristics: FirstFit, BestFit, WorstFit.\n- Authors propose a two-parameter heuristic outperforming FunSearch heuristics in generalization and efficiency.",
+  "atomic_facts": [
+    "FunSearch uses Codey LLM from PaLM 2 and requires millions of LLM queries and days of training to evolve heuristics",
+    "Romera-Paredes et al. (2024) paper cited 744 times by October 1, 2025 and 1498 times by June 10, 2026",
+    "Only 91 of the citing papers specifically mention bin packing",
+    "Common online bin packing heuristics include FirstFit, BestFit, and WorstFit",
+    "FunSearch claims heuristics are interpretable and can produce new scientific discoveries",
+    "This paper finds FunSearch heuristics hard to interpret and proposes a simpler two-parameter heuristic",
+    "LLM-evolved heuristics often overfit and generalize poorly beyond narrow instance clusters",
+    "Code and analyses for this study are available at https://gitlab.inria.fr/ai-interpretability/llm-4-bin-packing"
+  ]
+}

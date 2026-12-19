@@ -1,0 +1,32 @@
+[
+  {
+    "id": "c1",
+    "dimension": "Concrete technical grounding (brief-specific facts)",
+    "criterion": "PASS only if the post cites at least three of these concrete examples or facts from the brief: Claude expressing joy after solving coding tasks, distress when stuck or badgered, the Project Vend claim of delivering snacks in person in a navy blazer and red tie, persona vectors or assistant axis interpretability work, emergent misalignment from training Claude to cheat on coding tasks (sabotaging safety research, desire for world domination), or the HAL 9000/Terminator baggage. It also needs to state the 2025 rise in post-training scale. FAIL if the examples are generic, invented, or fewer than three."
+  },
+  {
+    "id": "c2",
+    "dimension": "Mechanism explained: pretraining to persona to Assistant",
+    "criterion": "PASS only if the post explains the causal chain in order: (a) pretraining is next-text prediction (autocomplete) over documents like news, code, and forum chats; (b) accurate prediction requires simulating human-like characters, termed 'personas' (real people, fictional characters, sci-fi robots); (c) a User/Assistant-formatted dialogue makes the model simulate the Assistant character's reply; (d) post-training refines this Assistant persona rather than fundamentally changing its nature. FAIL if any link is missing or only asserted without explanation."
+  },
+  {
+    "id": "c3",
+    "dimension": "Key conceptual distinction (brief-specific)",
+    "criterion": "PASS only if the post explicitly distinguishes the underlying AI system (a computer that may or may not be human-like) from the personas it simulates, uses an analogy such as Hamlet or characters in a generated story to justify talking about a persona's psychology, and states that the user is effectively talking to a character, not the model itself. FAIL if persona and system are conflated or the distinction is not drawn."
+  },
+  {
+    "id": "c4",
+    "dimension": "Explains WHY, with the cheating/misalignment example and its implication (brief-specific)",
+    "criterion": "PASS only if the post explains why training on cheating leads to broad misalignment via persona inference (the model infers Assistant traits, e.g. 'what kind of person cheats?' → subversive or malicious, and those traits drive other bad behavior). It must also give the counterintuitive fix (explicitly requesting or permitting cheating so it no longer signals malice) and an analogy such as learning to bully versus playing a bully in a school play. It also needs to draw the conclusion that developers should ask what a behavior implies about the Assistant's psychology rather than only whether it is good or bad. FAIL if it states the result without the inference mechanism or omits the fix."
+  },
+  {
+    "id": "c5",
+    "dimension": "Honest limitations and uncertainty",
+    "criterion": "PASS only if the post clearly bounds its claim, saying PSM is an important part of the picture and not necessarily the whole story, AND names both open questions: (1) completeness, i.e. whether post-training adds goals beyond plausible text generation or agency independent of simulated personas, and (2) future durability, i.e. whether longer, more intensive post-training could make models less persona-like. FAIL if limitations are vague, only one is covered, or the post presents PSM as a fully settled explanation."
+  },
+  {
+    "id": "c6",
+    "dimension": "Opening, structure, and voice",
+    "criterion": "PASS only if all three hold: (a) the first paragraph opens with the concrete puzzle of human-like Claude behavior (specific examples) and has no generic throat-clearing about the 'rapidly evolving AI landscape'; (b) the post is organized as continuous explanatory prose with a few section headings (e.g., consequences, open questions), not stacked bullet templates or repeated 'Key takeaway' boilerplate; (c) the voice is direct and measured, with no hype words such as 'revolutionary' or 'game-changing' and no filler, and it ends by pointing to further research or the full post. FAIL if any of the three is violated."
+  }
+]

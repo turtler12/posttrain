@@ -1,0 +1,13 @@
+{
+  "input_text": "- Problem: Establish equivalence between Action Matching (AM) loss and Optimal Transport (OT) dual loss for sequences of distributions.\n- Method: Consider optimal vector fields u^Ψ and their potentials s^Ψ, show that AM loss with s^Ψ matches OT dual loss up to a constant.\n- Theorem 1 states that for p0, p1 in P2,ac(R^D) and any sequence {pt} connecting them, the OT dual loss L_OT(Ψ) and AM loss L_AM^{pt}(s^Ψ) coincide up to a constant.\n- Key derivation: Define s_t^Ψ(xt) = ||xt||^2/(2t) - φ̄_t(xt)/t where φ_t(z) = tΨ(z) + (1-t)||z||^2/2 and φ̄_t is its convex conjugate.\n- Show gradient relations: u_t^Ψ(xt) = ∇s_t^Ψ(xt) = (xt - z0)/t where z0 = ∇φ̄_t(xt).\n- Use Envelope Theorem to differentiate max functions w.r.t. t and derive ∂s_t^Ψ/∂t = -||xt - z0||^2/(2t^2).\n- Demonstrate that the sum 1/2||∇s_t^Ψ(xt)||^2 + ∂s_t^Ψ/∂t(xt) = 0 for all t in [0,1], xt in R^D.\n- Conclusion: AM loss with s^Ψ is independent of intermediate distributions pt and equals OT dual loss up to constants depending on second moments of p0, p1.\n- This equivalence provides a new perspective linking optimal transport theory with action matching via optimal vector fields and their potentials.",
+  "atomic_facts": [
+    "Theorem 1 proves equivalence of OT dual loss and AM loss for any sequence of distributions {pt} connecting p0 and p1.",
+    "Optimal vector fields u_t^Ψ satisfy u_t^Ψ(xt) = ∇s_t^Ψ(xt) = (xt - z0)/t where z0 = ∇φ̄_t(xt).",
+    "Potential s_t^Ψ(xt) is defined as s_t^Ψ(xt) = ||xt||^2/(2t) - φ̄_t(xt)/t.",
+    "At boundary cases, s_1^Ψ(x1) = ||x1||^2/2 - Ψ̄(x1) and s_0^Ψ(x0) = Ψ(x0) - ||x0||^2/2.",
+    "The derivative ∂s_t^Ψ/∂t equals -||xt - z0||^2/(2t^2), and gradient norm squared is ||∇s_t^Ψ(xt)||^2/2 = ||xt - z0||^2/(2t^2).",
+    "Sum of kinetic and time derivative terms in AM loss integrand is zero: (1/2)||∇s_t^Ψ(xt)||^2 + ∂s_t^Ψ/∂t(xt) = 0.",
+    "AM loss with s^Ψ depends only on p0, p1 and equals OT dual loss up to constants involving second moments of p0 and p1.",
+    "The proof uses the Envelope Theorem to differentiate max functions defining φ̄_t."
+  ]
+}

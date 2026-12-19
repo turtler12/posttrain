@@ -1,0 +1,13 @@
+{
+  "input_text": "- Problem: Cooperative multi-agent RL (MARL) struggles with costly simulation and noisy credit assignment as team size grows.\n- Standard model-free methods like MAPPO and IPPO require fresh simulation for each gradient step, which scales poorly with number of agents and contact-rich physics.\n- Credit assignment noise increases as 1/sqrt(N) with team size N, due to shared team reward and exploration noise from teammates.\n- MA-BPTT proposes learning a differentiable world model of a single agent's skills and composing it for the team.\n- Policies act at 10 Hz driving a pretrained low-level controller at 50 Hz; the model predicts agent motion, contact effects, and outcomes like catches or tackles.\n- The model is autoregressive and differentiable, allowing backpropagation through imagined rollouts to compute exact gradients for each agent's actions.\n- This reduces simulation cost and credit noise compared to model-free methods.\n- Experiments on three tasks: Formation (2000 humanoids moving to targets), Counterflow (two groups of 30 agents passing through a narrow opening with contact), and Football (13 defenders each with separate policies).\n- MA-BPTT outperforms MAPPO on all tasks with less training time and emergent cooperation like rotating queues and role division.\n- The learned model is shared across agents and scales to any team size, handling partial observations and contact geometry.\n- The backward pass computes gradients of the imagined return w.r.t. each agent's actions through the model, avoiding noisy likelihood-ratio estimates.\n- The approach integrates a critic only when rewards lie beyond the imagination horizon to stabilize training.\n- Contributions: introducing MA-BPTT for multi-agent teams using differentiable world models, enabling scalable and efficient credit assignment and training.",
+  "atomic_facts": [
+    "MA-BPTT trains multi-agent policies by backpropagation through time (BPTT) through a learned differentiable world model.",
+    "The model predicts agent motion, contact effects, and outcomes at 50 Hz, while policies act at 10 Hz.",
+    "MA-BPTT composes a single-agent learned model for any team size, enabling scalability.",
+    "Experiments include Formation with 2000 Unitree G1 humanoids, Counterflow with two groups of 30 agents, and Football with 13 defenders.",
+    "MA-BPTT outperforms MAPPO on all three tasks with less training time.",
+    "Credit assignment noise in model-free MARL scales as 1/sqrt(N) with team size N.",
+    "MA-BPTT avoids noisy likelihood-ratio gradient estimates by differentiating imagined dynamics and team reward.",
+    "The backward pass computes each agent's credit as the gradient of the imagined return w.r.t. its own actions."
+  ]
+}

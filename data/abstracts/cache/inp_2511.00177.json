@@ -1,0 +1,13 @@
+{
+  "input_text": "- Problem: Investigate if Sparse Autoencoders (SAEs) can reveal and mitigate racial biases in large language models (LLMs) applied to healthcare clinical notes.\n- Method: Identify race-predictive latents by running patient discharge summaries through gemma-2-2B-it and gemma-2-9B-it models, extracting activations at middle layers (layer 12 for 2B, 20 for 9B), then passing through 16K-width SAEs. Logistic regression with L1 regularization predicts race from these latents.\n- Latent reinterpretation: Used Llama-3.1-70B-Instruct to generate clinical-specific latent descriptions, correcting mismatches like latent 14880 originally labeled about vehicle repairs but actually activating on surgical replacements.\n- Steering experiment: Increased activation of the 'Black' latent in hidden states to test causal effect on model outputs predicting patient belligerence using 500 brief hospital courses (BHCs). Steering factor α tuned on 100 BHCs balancing positive rate and perplexity.\n- Results: Steering increased positive belligerence prediction rate by 0.51 (2B) and 0.80 (9B) for Black latent, with negligible change for White latent. Model outputs explicitly stated patient race after steering.\n- Bias mitigation: Zero-ablated Black latent during patient vignette generation for conditions associated with Black latent (cocaine abuse, gestational hypertension, uterine fibroids). SAE ablation reduced fraction of Black patient vignettes more effectively than prompting the LLM to avoid stereotypes.\n- Quantitative highlights: Race mentioned in only 4.3% of notes; SAE width 16K; 500 vignettes sampled per condition; Black latent ablation reduced Black vignette ratio from 0.88 to 0.46 (cocaine abuse, 2B model).\n- Conclusion: SAEs can reveal race-predictive latents that causally influence model behavior and can be used to mitigate bias in clinical LLM outputs.",
+  "atomic_facts": [
+    "Race is explicitly mentioned in only 4.3% of clinical notes in the dataset.",
+    "Models used: gemma-2-2B-it and gemma-2-9B-it with SAEs of width 16K.",
+    "Latents extracted from layer 12 for 2B model and layer 20 for 9B model.",
+    "Steering with the Black latent increased predicted belligerence positive rate by 0.51 for 2B and 0.80 for 9B models.",
+    "Steering with the White latent caused negligible change in predicted belligerence positive rate.",
+    "Patient vignette generation task sampled 500 vignettes per condition at temperature 0.7.",
+    "Zero-ablating the Black latent reduced the fraction of Black patient vignettes from 0.88 to 0.46 for cocaine abuse condition in the 2B model.",
+    "Prompting the LLM to avoid stereotypes was less effective at reducing racial bias than SAE-based latent ablation."
+  ]
+}

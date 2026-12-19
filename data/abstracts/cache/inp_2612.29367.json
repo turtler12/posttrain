@@ -1,0 +1,13 @@
+{
+  "input_text": "- Problem: Need to learn a safety-critical world model to generate unsafe driving scenarios for evaluating and improving autonomous driving policies.\n- Method: DangerWorld model generates future videos conditioned on history frames, ego meta-action, and safety condition (safe or dangerous).\n- Training pipeline: Three stages - (1) NominalWorld learns action control from nominal driving data (PAI dataset), (2) DemonWorld fine-tunes on unsafe clips (Nexar dataset) to simulate dangerous futures and uses DangerJudge (VLM-based filter) to remove hallucinated unsafe scenarios, (3) DangerWorld fine-tunes on both safe and filtered unsafe clips for controllable generation.\n- Experiments: DangerWorld built on Cosmos 3 model, trained on 8.4s videos at 5 FPS with 9 history and 33 future frames, batch size 96 on 48 NVIDIA H100 GPUs.\n- Evaluation metrics: General visual quality (FID, FVD, MUSIQ, Aesthetic, Subject consistency, Background consistency, Flickering, Dynamic degree) and safety-critical quality (Danger and Plausibility scored by GPT-6 Sol).\n- Baselines: Vista, Cosmos 3 (text and action control), Ctrl-Crash, AVD2 for video generation; multiple end-to-end driving policies fine-tuned on safety-critical training set.\n- Results: DangerWorld achieves best FID (4.97), FVD (51.4), MUSIQ (52.23), and dynamic degree (95.2) among all methods, with highest Danger (4.45) and Plausibility (6.66) scores.\n- Qualitative: DangerWorld generates realistic dangerous scenarios, while other methods avoid dangerous outcomes or produce distortions.\n- Significance: Learning to generate dangerous futures does not degrade general video quality and improves safety-critical evaluation and training for driving policies.",
+  "atomic_facts": [
+    "DangerWorld generates future videos conditioned on history frames, ego meta-action, and safety condition (safe or dangerous).",
+    "Training pipeline has three stages: NominalWorld (action control), DemonWorld (unsafe scenario generation), DangerWorld (safety-critical generation).",
+    "Nominal driving data from PAI dataset, unsafe data from Nexar dataset.",
+    "Videos are 8.4 seconds long at 5 FPS with 9 history frames and 33 future frames.",
+    "Training uses batch size 96 on 48 NVIDIA H100 GPUs.",
+    "DangerWorld achieves FID 4.97, FVD 51.4, MUSIQ 52.23, and dynamic degree 95.2, outperforming baselines.",
+    "Safety-critical quality scored by GPT-6 Sol shows DangerWorld has highest Danger 4.45 and Plausibility 6.66 scores.",
+    "Baselines include Vista, Cosmos 3 (text and action control), Ctrl-Crash, and AVD2 for video generation."
+  ]
+}

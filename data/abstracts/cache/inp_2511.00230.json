@@ -1,0 +1,13 @@
+{
+  "input_text": "This paper addresses the challenge of unpredictability in personalized AI chatbot behaviors caused by user-designed system prompts. It introduces a neural transparency approach leveraging mechanistic interpretability (MI) to anticipate and shape AI companion behaviors before deployment. The core method involves generating persona vectors by contrasting mean activations from LLM responses to paired system prompts, enabling calculation of persona scores that predict behavioral traits. A web-based interface was developed to present these insights in real-time to non-technical users, focusing on emotional support chatbots where balancing warmth, empathy, and honesty is critical. The approach builds on prior MI findings that LLMs encode personality traits as linear directions in activation space and extends these by making them actionable for end-users. Related work highlights the limitations of existing safety and personality assessment methods that operate only at inference time and require heavy computation. The paper situates its contribution at the intersection of human-AI interaction and MI, aiming to empower users with transparency tools to prevent unintended harmful behaviors such as sycophancy or toxicity. The methodology pipeline involves using LLMs to generate contrastive prompts, collecting response activations, computing persona vectors, and calibrating these for trait comparison. This enables proactive design iteration and behavioral predictability in chatbot creation, addressing significant safety and ethical concerns in widely used AI companion platforms with millions of users worldwide.",
+  "atomic_facts": [
+    "Character.AI has over 20 million monthly active users and more than 2.7 million personalized chatbots created",
+    "System prompts shape chatbot personas but can cause unintended behaviors like sycophancy or toxicity",
+    "Mechanistic interpretability reveals LLM personality traits encoded as linear directions in activation space",
+    "Persona vectors are computed by differencing mean activations from contrastive LLM responses to paired prompts",
+    "A web-based interface uses persona vectors to provide real-time behavioral trait predictions before chatbot deployment",
+    "Existing safety methods operate post-hoc and require substantial inference computation, limiting rapid iteration",
+    "The approach targets emotional support chatbots to balance warmth, empathy, and honesty without harmful behaviors",
+    "The method enables proactive anticipation and shaping of AI companion behavior, improving user safety and transparency"
+  ]
+}

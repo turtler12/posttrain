@@ -1,0 +1,13 @@
+{
+  "input_text": "- Problem: Maternal deaths in low-resource countries like Pakistan remain high (155 per 100,000 live births in 2023), with communication barriers in sexual and reproductive health (SRH) complicating care.\n- Method: Two-stage study in Lahore, Pakistan; Stage 1 involved qualitative data collection (patient interviews, clinician-patient observations, focus groups) to understand indirect communication and euphemisms in SRH; Stage 2 evaluated 5 LLMs (LLaMA 3.2, Gemma 3, GPT-OSS, Claude Sonnet 4, GPT-4o) on 71 prompts derived from Stage 1.\n- Setting: Charitable hospital serving low-to-middle-income women; all interviews conducted in Urdu by female researchers.\n- Key challenges: LLMs struggle with non-English languages, cultural nuances, euphemistic language, and indirect communication common in SRH discussions in conservative contexts.\n- Related work: Prior mHealth and chatbot interventions (e.g., Myna Bolo, askNivi) improved access but faced limitations in literacy, infrastructure, and stigma; LLMs show promise but biases and lack of contextual adaptation remain.\n- Results: LLM responses rated by researchers and a gynecologist for correctness; follow-up interviews validated findings.\n- Quantitative data: Pakistan recorded 11,000 maternal deaths in 2023 (4.1% of global total); 27 preventable maternal deaths per day.\n- Implication: Automating initial screening with culturally aware LLMs could reduce maternal deaths but requires addressing language and cultural barriers.\n- Limitations: English-centric LLMs inherit Western biases; lack of datasets for local languages; need for integration with health systems and frontline workers' perspectives.",
+  "atomic_facts": [
+    "Pakistan's maternal mortality ratio (MMR) was 155 per 100,000 live births in 2023",
+    "Pakistan recorded 11,000 maternal deaths in 2023, contributing 4.1% to the global total",
+    "Study conducted in a charitable hospital in Lahore with low-to-middle-income women participants",
+    "Stage 1 involved qualitative data collection: patient interviews, clinician-patient observations, focus groups",
+    "Stage 2 evaluated 5 LLMs: LLaMA 3.2, Gemma 3, GPT-OSS, Claude Sonnet 4, GPT-4o on 71 prompts",
+    "Interviews were conducted in Urdu by two female researchers",
+    "LLM responses were rated by researchers and a gynecologist for correctness and validated through follow-up interviews",
+    "27 preventable maternal deaths occur daily in Pakistan"
+  ]
+}

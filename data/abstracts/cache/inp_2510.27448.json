@@ -1,0 +1,13 @@
+{
+  "input_text": "Problem: Enhancing geometric reasoning capabilities of Multimodal Large Language Models (MLLMs) by generating diverse, accurate synthetic geometric problem data. Core Method: GeoFM framework formalizes seed geometry problems using FormalGeo's Conditional Declaration Language (CDL), synthesizes new problems by combining metric conditions, verifies solutions via symbolic reasoning, and generates corresponding diagrams. Synthetic training data for text parsers is created by back-translating formal language expressions into natural language using GPT-4o and Qwen2.5-72B-Instruct, resulting in 30k samples used to train Llama-3-8B-Instruct. Diagram parsing integrates PGDPNet, OCR, and rule-based processing. Experiments: 80k synthetic data points generated from FormalGeo7K and PGPS9K datasets. Models evaluated include LLaVA-NeXT-8B and InternVL2-8B-MPO, trained for two epochs with full-parameter tuning. Benchmarks: MathVista GPS and GeoQA datasets, evaluated via top-1 accuracy. Key Findings: Models perform worse on synthetic test sets (D_syn) than on original (D_origin), with accuracy drops up to 17.3%, indicating poor generalization to metric variations. GeoFM data synthesis outperforms other seed data utilization methods, achieving 27.9% accuracy on MathVista and 32.0% on GeoQA with 25k samples, surpassing GPT-4o CoT and MLLM augmentation baselines. Limitations: Parsing errors in text and diagram parsers can cause discrepancies in formalization, but final synthesized data remains consistent due to generation from formal representations. The study focuses on metric geometry and formal language-based synthesis, which may limit applicability to other geometry domains.",
+  "atomic_facts": [
+    "GeoFM uses FormalGeo's Conditional Declaration Language (CDL) for formalizing geometric problems.",
+    "Synthetic training data for text parsing consists of 30,000 samples generated via formal language back-translation using GPT-4o and Qwen2.5-72B-Instruct.",
+    "80,000 synthetic data points were generated from FormalGeo7K and PGPS9K datasets for experiments.",
+    "Models LLaVA-NeXT-8B and InternVL2-8B-MPO were trained for two epochs with full-parameter tuning.",
+    "Evaluation benchmarks include MathVista GPS and GeoQA datasets, using top-1 accuracy as metric.",
+    "Models show up to 17.3% accuracy drop on synthetic test data (D_syn) compared to original data (D_origin), indicating limited generalization.",
+    "GeoFM synthesized data achieves 27.9% accuracy on MathVista and 32.0% on GeoQA with 25k samples, outperforming GPT-4o CoT and MLLM augmentation methods.",
+    "Parsing errors exist but do not affect final synthesized data consistency due to generation from formalized seed problems."
+  ]
+}

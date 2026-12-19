@@ -1,0 +1,13 @@
+{
+  "input_text": "- Problem: Weather conditions like rain and snow disrupt LEO satellite Internet by attenuating RF signals at ground terminals, especially satellite antennas.\n- Goal: Develop an efficient, generalizable transfer learning (TL) method for weather condition detection on satellite antennas using limited labeled data.\n- Approach: Use feature-based TL with YOLACT for segmentation to isolate satellite dishes, then extract features via a fine-tuned ResNet50 with partial freezing and adjusted learning rates.\n- Data: Two scenarios—initial (snow vs normal) with 80 training images, extended (snow, wet, normal) with 180 training images; augmented with external weather datasets and DALL-E generated images for wet conditions.\n- Preprocessing: Background removal via YOLACT segmentation masks to reduce domain discrepancy and overfitting.\n- Training: Fine-tune only the last layer of ResNet50 with a reduced learning rate; YOLACT trained with classification, box regression, and mask losses weighted 1, 1.5, and 6.125 respectively.\n- Results: Initial scenario accuracy 88.33% in 50 epochs, outperforming R-YOLO (74.16%) and Faster R-CNN (80%) after 500 epochs; extended scenario accuracy also 88.33% vs R-YOLO (72.22%) and Faster R-CNN (81.11%) after 500 epochs.\n- Contribution: First generalizable vision-based TL method for weather condition detection on satellite ground terminals, effective with scarce data and faster training.\n- Limitations: Not explicitly discussed but implied challenges include limited data and complexity of weather conditions on ground components.",
+  "atomic_facts": [
+    "Rain and snow attenuate RF signals in Ka/Ku bands affecting LEO satellite ground terminals.",
+    "Two scenarios tested: initial with 80 training images, extended with 180 training images.",
+    "YOLACT segmentation uses classification, box regression, and mask losses weighted 1, 1.5, and 6.125 respectively.",
+    "Proposed model achieves 88.33% accuracy in 50 epochs on both scenarios.",
+    "R-YOLO achieves 74.16% and 72.22% accuracy after 500 epochs in initial and extended scenarios respectively.",
+    "Faster R-CNN achieves 80.00% and 81.11% accuracy after 500 epochs in initial and extended scenarios respectively.",
+    "Model architecture uses pre-trained ResNet50 with last layer removed and custom fully connected layers.",
+    "Partial freezing applied: only last layer fine-tuned with reduced learning rate during transfer learning."
+  ]
+}

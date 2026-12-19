@@ -1,0 +1,13 @@
+{
+  "input_text": "- Problem: Video retrieval is fragmented with limited generalization across query formats and data domains.\n- Proposed a Universal Video Retrieval Benchmark (UVRB) covering 16 datasets and multiple abilities (textual, composed, visual queries; coarse-grained, fine-grained spatial/temporal, partially relevant, long-context domains).\n- Developed V-SynFlow, a 3-stage synthetic data pipeline generating the Universal Video Retrieval Dataset (UVRD) with 1.55 million descriptive pairs from weakly annotated web videos.\n- Introduced a Modality Pyramid curriculum with adaptive task scheduling to train a General Video Embedder (GVE).\n- Evaluated 14 baselines including CLIP-based models (CLIP4Clip, ViCLIP, VideoCLIP-XL, LanguageBind, InternVideo2) and MLLM-based models (GME, Unite, VLM2Vec, BGE-VL, UniME, B3, GME-7B, Unite-7B).\n- Metrics: Recall@1 (R@1), Recall@10 (R@10) for fuzzy queries, Precision@1 (P@1) for multi-positive queries.\n- Experimental setup: uniform evaluation on UVRB, 8 frames per video, no audio or metadata, cosine similarity for retrieval, frame resolution and token limits adapted per model.\n- Results: GVE-7B achieves highest average R@1 of 0.573 across 16 datasets, outperforming all baselines (e.g., VideoCLIP-XL at 0.491, LanguageBind at 0.487).\n- GVE-7B leads on multiple datasets including MSRVTT (0.464), DiDeMo (0.433), CRB-G (0.865), CRB-S (0.847), CRB-T (0.794), LoVR-TH (0.539), and others.\n- The approach integrates diagnostic evaluation, targeted data synthesis, and curriculum training to advance universal video retrieval.\n- Appendix contains detailed dataset construction, synthesis prompts, model architecture, training, and extended results.",
+  "atomic_facts": [
+    "Universal Video Retrieval Benchmark (UVRB) covers 16 test datasets targeting distinct abilities.",
+    "Universal Video Retrieval Dataset (UVRD) contains over 1.55 million descriptive pairs.",
+    "14 baseline models evaluated, ranging from 87M to 8.3B parameters.",
+    "Evaluation metrics include Recall@1, Recall@10, and Precision@1 depending on dataset.",
+    "Each video uniformly sampled into 8 frames; no audio or metadata used.",
+    "GVE-7B model achieves highest average Recall@1 of 0.573 across UVRB datasets.",
+    "VideoCLIP-XL baseline achieves average Recall@1 of 0.491; LanguageBind 0.487.",
+    "Models evaluated with cosine similarity on normalized embeddings without re-ranking."
+  ]
+}

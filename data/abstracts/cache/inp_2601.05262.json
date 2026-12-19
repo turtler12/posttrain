@@ -1,0 +1,13 @@
+{
+  "input_text": "- Problem: Can an off-the-shelf decoder-only LLM be repurposed into a competitive dense retriever for long documents using only unsupervised contrastive learning and lightweight parameter adaptation?\n- Method: LLM2IR applies simple unsupervised contrastive learning without bidirectional attention re-wiring, leveraging long context windows (up to 128k tokens) and minimal data augmentations to approximate query-document pairs.\n- Experiments: Compared LLM2IR against LLM2Vec and supervised E5-Mistral on benchmarks including LoCo, LongEmbed, and BEIR.\n- Key findings: LLM2IR outperforms LLM2Vec and rivals E5-Mistral on both long- and short-context retrieval tasks.\n- Context length impact: Models with longer context windows (128k tokens) show 6-8 point average nDCG@10 improvement over shorter window variants (4k or 8k tokens), even when inputs are truncated.\n- Attention-edge cliff: Recall drops by ~40% in the last 10% of the input window, hypothesized due to under-training of high-index rotary positional embeddings.\n- Background: Sparse IR (e.g., BM25) uses term frequency and inverted indexes for fast retrieval but struggles with lexical mismatch; dense IR uses pretrained dual encoders (e.g., DPR, E5) for semantic matching but faces indexing and generalization challenges.\n- LLM2IR shows that minimal unsupervised finetuning unlocks retrieval potential of large decoder-only LLMs, bridging dense IR and LLM reasoning for unified, lightweight, long-context retrieval solutions.",
+  "atomic_facts": [
+    "LLM2IR uses unsupervised contrastive learning without bidirectional attention re-wiring",
+    "LLM2IR outperforms LLM2Vec and rivals supervised E5-Mistral on long- and short-context benchmarks",
+    "Longer context windows (128k tokens) yield 6-8 point average gain in nDCG@10 over shorter windows (4k or 8k tokens)",
+    "Recall drops about 40% within the last 10% of the input window due to attention-edge cliff",
+    "Sparse IR models like BM25 rely on term frequency and inverted indexes but have lexical mismatch issues",
+    "Dense IR models use pretrained dual encoders and contrastive learning for semantic matching",
+    "Dense IR indexing is more complex and sensitive to training data quality and domain generalization",
+    "LLM2IR demonstrates that minimal unsupervised finetuning can repurpose large decoder-only LLMs as effective dense retrievers"
+  ]
+}

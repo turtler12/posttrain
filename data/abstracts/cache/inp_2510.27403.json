@@ -1,0 +1,15 @@
+{
+  "input_text": "- Problem: Federated Learning (FL) optimizes model parameters across multiple clients with non-IID data, but existing optimizers like SGD and AdamW flatten matrix-valued parameters, ignoring their structure.\n- Method: Muon optimizer applies matrix orthogonalization via Newton-Schulz iterations to gradients, preserving matrix structure and preventing dominant direction bias.\n- Challenges in FL: (1) Client-specific preconditioners cause gradient misalignment and cancellation in non-IID settings, leading to local-global inconsistency where local loss decreases but global loss stagnates. (2) Reinitializing momentum each round erases temporal memory, slowing convergence and worsening client drift.\n- Proposed FedMuon algorithm introduces two mechanisms: (1) Local-global alignment blending local orthogonalized updates with global aggregated update weighted by α to reduce divergence; (2) Momentum aggregation where client momenta are aggregated and broadcasted to initialize local momentum, mitigating drift.\n- To reduce communication overhead, FedMuon_SVD compresses momentum matrices via truncated SVD retaining top 5% singular values, reducing communication by 95% with comparable performance.\n- Theoretical analysis shows FedMuon achieves convergence rate O(sqrt(LΔσ_l^2/(SKR)) + LΔ/R), faster than Local Muon and Local SGD which depend also on data heterogeneity σ_g^2.\n- Experiments on CIFAR-100 with ResNet18 and ViT-Tiny under Dirichlet-0.1 non-IID partition demonstrate FedMuon improves training loss and test accuracy compared to baselines.\n- FedMuon incurs ~5% higher computation cost than AdamW due to Newton-Schulz iterations but gains robustness and convergence speed in FL.\n- Ablation studies confirm effectiveness of local-global alignment and momentum aggregation components.",
+  "atomic_facts": [
+    "Federated Learning problem minimizes f(x) = (1/N) sum_i E_{ξ_i ~ D_i}[F_i(x; ξ_i)] over N clients.",
+    "Muon optimizer updates weights W_t using momentum M_t and Newton-Schulz iteration for matrix orthogonalization with 5 iterations.",
+    "Matrix orthogonalization adds about 5% computational overhead compared to AdamW.",
+    "Challenge 1: Client-specific preconditioners P_i cause gradient direction misalignment in non-IID FL, leading to local-global inconsistency.",
+    "Challenge 2: Reinitializing Muon momentum M_i^{r,0} = 0 each round slows convergence and increases client drift.",
+    "FedMuon local update: x_i^{r,k+1} = x_i^{r,k} - η[(1-α) U_i^{r,k} V_i^{r,k}^T + α Δ_G^r], blending local and global updates.",
+    "Momentum aggregation aggregates client momenta M_i^{r,K} into M̄^r and broadcasts to clients to initialize local momentum.",
+    "Momentum compression via truncated SVD retains top 5% singular values, reducing communication cost by 95% in FedMuon_SVD variant.",
+    "FedMuon convergence rate is O(sqrt(LΔσ_l^2/(SKR)) + LΔ/R), faster than Local Muon and Local SGD which have additional σ_g^2 term.",
+    "Experiments on CIFAR-100 with ResNet18 and ViT-Tiny under Dirichlet-0.1 show FedMuon improves training loss and test accuracy."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "input_text": "- Problem: Evaluating if models reason beyond simple counting and composition by detecting first errors in multi-step reasoning traces.\n- Method: Introduce restrictions to remove shortcuts in step AUROC evaluation by only considering steps up to the first error, comparing steps at the same index, and within the same source and solution length.\n- Data: 8 process-supervision sources with 25,039 training traces and 207,490 step examples; held-out test set of 5,389 traces and 40,475 steps from 7 sources.\n- Controls: Text-blind scorers using absolute index, relative position, and source prior error rate.\n- Models: Five families evaluated (Qwen3.6-27B, Gemma 4 31B, gpt-oss-20b, GLM-4.7-Flash, Muse Glimmer 30B) with LoRA adapters trained.\n- Scoring: Unadapted base models scored by likelihood ratio of VALID vs INVALID verdicts; trained models fine-tuned with LoRA and evaluated by mean-macro AUROC.\n- Key findings:\n  * Absorbing labels amplify positional leakage, e.g., relative position AUROC rises from 0.6644 to 0.9768 on Double Delta.\n  * Most AUROC pairs (93.84%) cross sources, where source prior control achieves AUROC 0.9412, rivaling top models.\n  * Within-source same-index pairs are rare (0.59%) but essential to remove positional shortcuts.\n  * Relative position control outperforms verifiers on pairs from the same source but different indices.\n  * The source prior control trained on validation generalizes well to held-out data (AUROC 0.9228).\n- Conclusion: Position and source identity leak significant information, challenging the interpretation of model reasoning beyond corpus biases.",
+  "atomic_facts": [
+    "Training data contains 25,039 traces and 207,490 supervised step examples from 8 sources.",
+    "Held-out test set includes 5,389 traces and 40,475 steps from 7 sources, max 1,000 traces per source.",
+    "Absorbing labels cause relative position AUROC to increase from 0.6644 to 0.9768 on Double Delta corpus.",
+    "93.84% of AUROC pairs cross sources, where source prior control scores 0.9412 AUROC.",
+    "Within-source same-index pairs constitute only 0.59% of pairs.",
+    "Five model families evaluated: Qwen3.6-27B, Gemma 4 31B, gpt-oss-20b, GLM-4.7-Flash, Muse Glimmer 30B.",
+    "LoRA adapters trained with rank 32, dropout 0.05, learning rate 2×10^-4.",
+    "Source prior control trained on validation set achieves 0.9228 AUROC on held-out test set."
+  ]
+}

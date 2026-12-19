@@ -1,0 +1,32 @@
+[
+  {
+    "id": "c1",
+    "dimension": "Concrete technical grounding (brief-specific numbers)",
+    "criterion": "The post states the headline result with exact figures: a single transformer layer with 512 neurons decomposed into more than 4000 features. It also names at least three of the specific feature examples from the brief (DNA sequences, legal language, HTTP requests, Hebrew text, nutrition statements). Paraphrases like 'many more features' without the 512 and 4000+ numbers FAIL."
+  },
+  {
+    "id": "c2",
+    "dimension": "Mechanism: why neurons fail and what a feature is",
+    "criterion": "The post explains polysemanticity with at least one concrete example, such as a single small-LM neuron firing on academic citations, English dialogue, HTTP requests, and Korean text, or a vision neuron responding to both cat faces and car fronts. It also defines a feature as a pattern or linear combination of neuron activations, and says this is why features are a better unit of analysis than neurons. Asserting 'neurons are messy' without an example and a definition FAILS."
+  },
+  {
+    "id": "c3",
+    "dimension": "Validation methodology explained",
+    "criterion": "The post describes both validation approaches and what each measures. The first is a blinded human evaluator scoring interpretability, with features scoring higher than neurons. The second is autointerpretability, where an LLM writes feature descriptions and another model's ability to predict activations from those descriptions is scored. It must also say that features beat neurons in both. Mentioning only one method, or saying 'we validated it' without the scoring mechanism, FAILS."
+  },
+  {
+    "id": "c4",
+    "dimension": "Honest limitations and tradeoffs",
+    "criterion": "The post states plainly that the result has only been demonstrated on a small model, and that scaling to frontier models that are many times larger and more complicated is the open challenge. It also conveys the claim that the main remaining obstacle is now engineering rather than science, with appropriately hedged language such as 'we feel' or 'potential'. It must not present the work as already solving interpretability of frontier models. It should also note the feature-count tradeoff (coarse and easier versus fine-grained and subtler). Omitting the small-model caveat FAILS."
+  },
+  {
+    "id": "c5",
+    "dimension": "Strong non-generic opening",
+    "criterion": "The first paragraph opens directly with the core problem: networks are trained rather than programmed, and we know the neuron-level math exactly but not why behaviors emerge. It ties this to consequences such as diagnosing failures, fixing them, and certifying safety. It contains no throat-clearing about the 'rapidly evolving AI landscape', no generic hype about AI progress, and no rhetorical filler before reaching the problem. Any such generic scene-setting opener FAILS."
+  },
+  {
+    "id": "c6",
+    "dimension": "Structure, pacing, and authentic voice",
+    "criterion": "The post is in the 700-900 word range and follows a logical progression: problem, neuroscience analogy and why ANNs are easier to experiment on, polysemantic neurons, features and the 512→4000+ result, validation, steering, whole-feature-set findings (universality across models, the resolution 'knob'), safety motivation, next steps. It is written in connected prose paragraphs, not repetitive bulleted templates. The voice is direct, first-person-plural researcher voice with no promotional superlatives ('revolutionary', 'game-changing') and no filler. It must cover steering (artificially activating a feature changes behavior predictably) and the universality finding. Missing either, or heavy hype or bullet-template padding, FAILS."
+  }
+]

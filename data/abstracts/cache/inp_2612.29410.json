@@ -1,0 +1,14 @@
+{
+  "input_text": "- Problem: Faithfulness evaluation of claim-reference pairs is challenging; existing cross-encoder models score differently when input order is swapped, revealing complementary faithfulness dimensions.\n- Method: Propose bidirectional scoring by combining forward and reverse cross-encoder scores with a single learned weight (α), a zero-parameter technique improving faithfulness evaluation.\n- Data: Use AttributionBench dataset with human-annotated binary attribution labels from 7 datasets, focusing on out-of-distribution (OOD) test sets combining dialogue grounding, web search, and knowledge-grounded QA data.\n- Base model: ms-marco-MiniLM-L6-v2 (22.7M params), fine-tuned on AttributionBench with sentence-level pairs, using max-over-sentences inference.\n- Baselines: TF-IDF cosine (76% macro-F1), ROUGE variants (ROUGE-2 at 73.9%), BERTScore F1 (68.2%), BLEU (55%), and NLI models (DeBERTa x-small 61.1%, large 59.6%) on OOD test.\n- Results: Forward-only cross-encoder achieves 81.9% macro-F1, outperforming baselines; bidirectional scoring further improves performance, especially for NLI models (up to +17.6% F1).\n- Experiments: Tested 19 cross-encoder models across 7 architectures and 6 training paradigms (NLI, STS-B, QNLI, MNLI, FactCheck, MS-MARCO) in zero-shot mode (4.4M to 355M params).\n- Key findings: Bidirectional scoring significantly improves 8 NLI/MNLI models (e.g., RoBERTa-large MNLI from 60.8% to 78.4% F1), with optimal α values varying by model; multi-signal NLI outputs do not outperform entailment-only bidirectional scoring.\n- Statistical significance: Improvements have p-values <0.001; effect sizes (Cohen’s d) show large effects; Pearson correlation with labels improves from 0.636 (forward) to 0.640 (optimal bidirectional).\n- Conclusion: Bidirectional cross-encoder scoring is a simple, parameter-efficient method that consistently enhances faithfulness evaluation across diverse models and domains.",
+  "atomic_facts": [
+    "Bidirectional scoring combines forward and reverse cross-encoder scores with a learned weight α.",
+    "AttributionBench dataset includes 7 datasets with human-annotated binary attribution labels.",
+    "Base model ms-marco-MiniLM-L6-v2 has 22.7 million parameters and achieves 81.9% macro-F1 forward-only.",
+    "TF-IDF cosine baseline achieves 76% macro-F1 on OOD test data.",
+    "NLI DeBERTa x-small zero-shot model achieves 61.1% macro-F1; DeBERTa-large achieves 59.6%.",
+    "Bidirectional scoring improves NLI models by up to 17.6 percentage points in macro-F1 (e.g., RoBERTa-large MNLI from 60.8% to 78.4%).",
+    "19 cross-encoder models from 7 architecture families and 6 training objectives were tested zero-shot.",
+    "Multi-signal NLI outputs do not outperform entailment-only bidirectional scoring.",
+    "Optimal α weighting for ms-marco-MiniLM-L6-v2 is 0.28 with p-value <0.001 indicating significance."
+  ]
+}

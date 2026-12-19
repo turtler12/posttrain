@@ -1,0 +1,13 @@
+{
+  "input_text": "- Problem: Adam optimizer's raw moments (M_t, V_t) have wide, unbounded numerical ranges, making low-bit quantization challenging.\n- Method: ReAdam reformulates Adam by explicitly separating scale (S_t) from normalized update (U_t), isolating absolute gradient magnitudes to improve quantization.\n- ReAdam defines scale S_{t-1} as sqrt of bias-corrected second moment V^{hat}_{t-1}, aligning with Adam's effective update U_t = M^{hat}_t / sqrt(V^{hat}_t).\n- Experiments cover diverse tasks: speech (E-Branchformer on LibriSpeech, 38M params), text (PEFT of LLaMA-3-8B on Commonsense Reasoning and Metamath, full fine-tuning of Llama-2-7B on Alpaca), pretraining GPT-2 Large (770M params), Llama-2 and Llama-3 variants on C4, image classification (ResNet-18/101 on ImageNet), and multimodal BLIP on MS-COCO.\n- Hardware: NVIDIA RTX A6000 and B200 GPUs; results averaged over 3 seeds.\n- Baselines: full-precision AdamW, 8-bit AdamW, LPMM (4- and 5-bit with Dynamic Tree Quantization), hybrid LPMM with Adafactor.\n- Results: ReAdam matches or slightly outperforms baselines across modalities and model sizes.\n- Memory: ReAdam uses only 7.2% of full-precision AdamW's optimizer memory and 28% of 8-bit Adam's.\n- Compared to best baseline (4-bit LPMM with Adafactor), ReAdam reduces memory by an additional 5.3% due to scale-normalized reformulation.\n- Training curves for GPT-2, Llama2/3, and ResNet show ReAdam closely tracks full-precision AdamW with a small early iteration lag due to quantization.\n- Downstream benchmarks (LM Evaluation Harness) confirm comparable performance across optimizers, with ReAdam having the lowest memory footprint.",
+  "atomic_facts": [
+    "Adam uses exponentially weighted moving averages of gradients and squared gradients with decay rates beta1, beta2 in [0,1).",
+    "ReAdam reformulates Adam by maintaining optimizer state as normalized update U_t and scale S_t, improving quantization.",
+    "Experiments include models from 12M to 8B parameters across speech, text, image, and multimodal tasks.",
+    "ReAdam requires only 7.2% of optimizer memory compared to full-precision AdamW and 28% compared to 8-bit Adam.",
+    "ReAdam achieves 5.3% relative optimizer memory reduction compared to 4-bit LPMM with Adafactor baseline.",
+    "All experiments are averaged over three seeds and run on NVIDIA RTX A6000 and B200 GPUs.",
+    "ReAdam matches or slightly outperforms AdamW and other baselines in validation loss and downstream task accuracy.",
+    "Early training iterations show a small lag in ReAdam due to quantizing U_t to [-1,1], which diminishes over time."
+  ]
+}

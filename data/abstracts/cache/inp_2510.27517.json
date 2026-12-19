@@ -1,0 +1,13 @@
+{
+  "input_text": "This paper addresses solving large sparse symmetric positive definite (SPD) linear systems Ax=b arising from PDE discretizations, focusing on accelerating Conjugate Gradient (CG) solvers via learned sparse approximate inverse (SPAI) preconditioners. The authors propose a graph neural network (GNN) that inputs the matrix's sparsity graph and features, and outputs a sparse factor G such that M^{-1} = GG^T + εI approximates A^{-1}, ensuring SPD and GPU-friendly sparse matrix-vector products. This contrasts with traditional Incomplete Cholesky (IC) preconditioners requiring triangular solves, which are less efficient on GPUs. Experiments use PDE-derived datasets (Heat, Poisson, Hyperelasticity) and synthetic SPD matrices, with mesh sizes ranging from hundreds to tens of thousands of nodes. The GNN has 24k parameters, trained for 500 epochs on an NVIDIA A100 GPU. Evaluation metrics include total CG solve time T_total = T_construct + k(T_apply + T_cg), balancing preconditioner construction and iteration costs. The learned SPAI preconditioner achieves lower condition numbers and iteration counts compared to traditional Diagonal, IC, and AINV preconditioners, demonstrating improved convergence and GPU efficiency. The approach generalizes well to unseen examples and maintains sparsity patterns aligned with A, enabling efficient parallel computation. This work highlights a trade-off between approximation quality and solver efficiency, with the learned SPAI offering a promising GPU-optimized alternative to classical methods.",
+  "atomic_facts": [
+    "The problem is solving sparse SPD linear systems Ax=b from PDE discretizations using FEM.",
+    "The preconditioner M^{-1} is approximated as GG^T + εI, where G is a sparse matrix output by a GNN and ε=10^{-4}.",
+    "The GNN uses 4 message passing steps, 1 hidden MLP layer with 24 neurons, totaling about 24k parameters.",
+    "Datasets include Heat and Poisson equations on TetWild meshes (9,147 meshes, 400 to 32,000 nodes), Hyperelasticity simulations (645 to 14,039 nodes), and synthetic SPD matrices (1,000 matrices, 10,000 to 20,000 size, 0.12% sparsity).",
+    "Training runs for 500 epochs with batch size 4 on an NVIDIA A100 GPU using AdamW optimizer with learning rate decay 0.99.",
+    "Preconditioner performance is evaluated by total CG solve time T_total = T_construct + k(T_apply + T_cg), where k is iteration count.",
+    "Learned SPAI preconditioners reduce condition numbers and iteration counts compared to traditional Diagonal, Incomplete Cholesky, and AINV preconditioners.",
+    "SPAI preconditioner application involves two sparse matrix-vector products and a vector addition, efficient on GPUs, unlike IC triangular solves."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "input_text": "This paper studies Deep One-Class Classification (DOCC) for anomaly detection, where training data consists only of normal samples. The DOCC score is defined as the squared distance of a learned representation from a fixed center, with the representation parameterized by a fully connected bias-free ReLU network. Training minimizes a regularized objective via gradient descent. The authors develop a training-dynamics perspective analyzing how updates from normal training samples affect representations of unseen inputs through a gradient coupling kernel defined at initialization. They provide a first-order approximation of representation changes during training with explicit finite-width error bounds. The analysis reveals that training displaces unseen representations in a predictable manner controlled by the initial Jacobian kernel and residuals. The paper also extends this view to Deep Semi-Supervised AD (Deep SAD), which incorporates a few labeled anomalies inducing repulsive updates that help correct missed anomalies. Experiments confirm the theoretical insights and show that small regularization and early training stages yield better first-order approximations. The work provides a principled understanding of how DOCC training shapes anomaly detection performance and how anomaly supervision improves it by altering representation displacements. Key technical contributions include the formalization of the gradient coupling kernel, the decomposition of representation updates into normal and anomaly-driven components, and finite-width NTK-style error bounds quantifying approximation accuracy.",
+  "atomic_facts": [
+    "DOCC anomaly score is the squared Euclidean distance from a learned representation to a fixed center c in Rs.",
+    "The representation ϕW is parameterized by a bias-free fully connected ReLU network with L hidden layers of width m.",
+    "Training minimizes Fn(W) = (1/2n) ∑i=1^n ||ϕW(xi) - c||^2 + (λ/2)||W||^2 via gradient descent with step size η for T iterations.",
+    "The first-order representation change of an unseen input x after T steps is approximated by ϕW(T)(x) ≈ ϕW(0)(x) + uT(x), where uT(x) = ∑i=1^n K0(x, xi) βi(T).",
+    "The gradient coupling kernel K0(x, xi) = J_W(0)(x) J_W(0)(xi)^T controls how updates from training samples transfer to unseen inputs.",
+    "Finite-width error bounds ET on the first-order approximation scale as Poly(s, L, ηT)(m^{-1/6}√log m + λ m), increasing with training time T.",
+    "Deep SAD extends DOCC by adding labeled anomalies, which induce repulsive updates away from the center c, improving detection.",
+    "The paper uses NTK-style linearization arguments adapted to vector-valued DOCC to derive theoretical guarantees."
+  ]
+}

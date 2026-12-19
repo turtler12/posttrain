@@ -1,0 +1,32 @@
+[
+  {
+    "id": "c1",
+    "dimension": "Concrete technical grounding (AI-led R&D numbers)",
+    "criterion": "PASS only if the post states the specific Automation Index results and construction details from the brief: Aug 2026 figures (Claude 'leads' 26% of R&D work, >90% at or above AL3 'collaborates', no measured subset at AL5) AND at least three construction figures (20% staff sampling per department, ~15,000 granular tasks, 542 nodes / 378 leaves, person-time weighting with 1 unit per person per week split across tasks). FAIL if the figures are missing, vague, or substantially wrong."
+  },
+  {
+    "id": "c2",
+    "dimension": "Concrete technical grounding (oversight and compute numbers)",
+    "criterion": "PASS only if the post gives the specific oversight numbers (~30,000 agents on one internal platform; >1B decisions with 0.002% / ~1 in 47,000 blocked; ~100,000 transcripts flagged/week with ~50 going to humans; 1-2 flags per 1,000 transcripts) AND the compute numbers (~6% of AI R&D compute and ~12% of AI-driven AI R&D compute to safety; one-week July 13-20 snapshot; ~10,000 runs with ~14% sampled, weighted toward high-compute runs). FAIL if any of these groups is largely absent or the numbers are invented or inconsistent."
+  },
+  {
+    "id": "c3",
+    "dimension": "Mechanism / why explained",
+    "criterion": "PASS only if the post explains mechanisms rather than just asserting them, covering at least three of these: (a) why online and offline monitors differ (fast irreversible harms such as weight exfiltration vs slow reversible signs of misalignment); (b) why persistent per-agent identity and open, identity-tied messaging aid oversight (verifying other agents' claims, avoiding 'telephone', reducing correlated actions); (c) why person-time is used as the weighting proxy; (d) why compute share is useful as a like-for-like comparison despite safety research being less compute-hungry; (e) why rising pace of automation makes rare agent misbehavior matter at scale. FAIL if explanations are only one-line assertions or fewer than three are covered."
+  },
+  {
+    "id": "c4",
+    "dimension": "Honest limitations and failure modes",
+    "criterion": "PASS only if the post discusses at least four distinct, specific limitations from the brief, with the reasoning behind each. Candidates: the judge model is the same family as the system being judged (correlated errors); model-vs-human agreement of 59% exact vs 35% human-human (97% within one level) and the AL3/AL4 ambiguity; the frozen basket cannot capture new human work, with the Jan-vs-Jul novel-task check; no common cross-lab methodology; unverified best-effort compute labels; only one week of compute data with no trend; spend not equal to effort (efficiency gains lower the safety share); generous line-drawing on safety vs capabilities; oversight coverage is monitored for only one platform and is only months old; unclear completeness of behavior coverage. FAIL if limitations are generic ('more research needed') or fewer than four are specific."
+  },
+  {
+    "id": "c5",
+    "dimension": "Opening and structure/pacing",
+    "criterion": "PASS only if the post opens directly with a concrete claim or framing (AI automating its own development, pacing the frontier, and the need for public information) with no generic throat-clearing such as 'In today's rapidly evolving AI landscape', AND it is organized into clearly separated sections for the three measurements, each following a consistent logic (why / what was measured / what was found / what any developer could report), with methodological detail kept out of the main narrative. FAIL if the opening is boilerplate, or the three measurements are blurred together, or the structure is repetitive filler bullets."
+  },
+  {
+    "id": "c6",
+    "dimension": "Authentic voice and actionable policy framing",
+    "criterion": "PASS only if the tone is direct, first-person-plural and sober (no hype, marketing superlatives, or filler), AND for each of the three metrics it states what any developer could publish and how it could be verified or used. This should include third-party verification or cross-lab judging, red-team detection rates / METR-style independent testing, and published category definitions with third-party-checked classification. It should also tie the measurements to possible policy levers such as a fixed testing window before a model is used for further AI R&D, safety-compute commitments, or caps on compute for research agents. FAIL if it reads as promotional, omits the 'what any developer could report' guidance for any metric, or gives no verification or policy hooks."
+  }
+]

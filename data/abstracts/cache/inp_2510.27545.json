@@ -1,0 +1,13 @@
+{
+  "input_text": "- Problem: Develop visuomotor control policies for robots that can handle complex, multimodal action distributions with stability and scalability.\n- Method: Introduce Energy-Based Transformers (EBTs) to model unnormalized action likelihoods via an energy landscape, using iterative gradient-based energy minimization (Langevin Dynamics) to generate action sequences.\n- Two EBT-Policy variants: EBT-Policy-S (~30M parameters) for simulation, and EBT-Policy-R (~100M parameters) for real-world, language-conditioned tasks.\n- Simulation tasks: robomimic benchmark with Lift, Can, Square, Tool Hang tasks; real-world tasks include FoldTowel, PlacePan, PickAndPlace on dual-arm robot.\n- Baseline: Diffusion Policy (DP) of comparable size and trained on same data.\n- Results: EBT-Policy achieves 100% success in simulation tasks by epoch 30 using 2 inference steps; DP requires 90 epochs and 50x more inference steps.\n- On robomimic tasks, EBT-Policy-S outperforms DP even when DP uses 100 inference steps (e.g., Tool Hang: 68% vs 44%).\n- Real-world tasks: EBT-Policy-R outperforms DP with success rates FoldTowel 86% vs 65%, PlacePan 75% vs 90%, PickAndPlace 92% vs 90%.\n- EBT-Policy is more computationally efficient, requiring ~50x fewer inference iterations and 55% fewer epochs than DP.\n- DP performance degrades sharply with fewer iterations (10 steps leads to 0% success), while EBT-Policy maintains high performance with only 2 steps.\n- EBT-Policy exhibits emergent retry behavior after failures, improving robustness to covariate shift compared to DP.",
+  "atomic_facts": [
+    "EBT-Policy-S has ~30 million parameters; EBT-Policy-R has ~100 million parameters.",
+    "EBT-Policy achieves 100% success rate in simulation tasks by epoch 30 using 2 inference steps.",
+    "Diffusion Policy requires 90 epochs and 50 times more inference steps than EBT-Policy to reach 100% success.",
+    "In robomimic tasks, EBT-Policy-S outperforms Diffusion Policy even with DP using 100 inference steps (e.g., Tool Hang: 68% vs 44% success).",
+    "Real-world task success rates for EBT-Policy-R vs Diffusion Policy: FoldTowel 86% vs 65%, PlacePan 75% vs 90%, PickAndPlace 92% vs 90%.",
+    "EBT-Policy requires approximately 50 times fewer inference iterations and 55% fewer training epochs than Diffusion Policy.",
+    "Diffusion Policy's success rate drops to 0% when inference steps are reduced to 10, whereas EBT-Policy maintains high performance at 2 steps.",
+    "EBT-Policy uses energy-based learning with Langevin Dynamics for iterative action refinement, enabling stable and scalable visuomotor control."
+  ]
+}

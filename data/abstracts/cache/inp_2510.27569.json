@@ -1,0 +1,14 @@
+{
+  "input_text": "- MARAG-R1 uses multiple retrieval tools (semantic retriever, keyword retriever, document filter, aggregation tool) to gather more external info than single retrievers.\n- Training has 3 stages: expert trajectory collection (via GPT-4 teacher), supervised fine-tuning (MARAG-CS), and reinforcement learning (MARAG-R1) to optimize multi-tool coordination.\n- Rewards combine answer accuracy (token-level F1), document coverage (F1 over retrieved vs gold docs), and tool exploration.\n- Evaluated on GlobalQA (TopK, Count, Sort, MinMax tasks) plus 2WikiMultiHopQA and HotpotQA for multi-hop reasoning.\n- Baselines include StandardRAG, IRCoT, HyperGraphRAG, Search-R1, ReCall.\n- Uses BGE retriever and Qwen3-4B filtering model; retrieval TopK=20; chunk-free retrieval for consistent granularity.\n- Metrics: answer F1 and document F1@20.\n- MARAG-R1 outperforms all baselines across Qwen2.5-3B, 7B, 14B models, achieving highest final answer F1 (e.g., 26.4 → 28.6 → 31.22) and document F1@20 (37.05 → 38.44 → 42.11).\n- MARAG-R1 beats graph-based HyperGraphRAG which loses fine details; dynamic multi-tool retrieval yields better global reasoning.\n- Reinforcement learning improves over supervised fine-tuning (MARAG-CS) by better coordinating tools and evidence gathering.\n- Experiments show MARAG-R1 excels in both corpus-level aggregation and traditional multi-hop QA.\n- RL uses RLOO with 5 rollouts per query.\n- Overall, MARAG-R1’s multi-tool agentic retrieval and RL coordination lead to superior reasoning and retrieval performance.",
+  "atomic_facts": [
+    "MARAG-R1 uses four retrieval tools: semantic retriever, keyword retriever, document filter, and aggregation tool.",
+    "Training involves three stages: expert trajectory collection, supervised fine-tuning (MARAG-CS), and reinforcement learning (MARAG-R1).",
+    "Reward function combines answer accuracy (token-level F1), document coverage (F1 over retrieved vs gold documents), and tool exploration rewards.",
+    "Evaluations conducted on GlobalQA benchmark with four task types: TopK, Count, Sort, MinMax.",
+    "Baseline methods include StandardRAG, IRCoT, HyperGraphRAG, Search-R1, and ReCall.",
+    "Retrieval uses BGE retriever and Qwen3-4B filtering model with TopK=20 and chunk-free retrieval strategy.",
+    "MARAG-R1 achieves final answer F1 scores of 26.4, 28.6, and 31.22 on Qwen2.5-3B, 7B, and 14B models respectively.",
+    "MARAG-R1 achieves document F1@20 scores of 37.05, 38.44, and 42.11 on Qwen2.5-3B, 7B, and 14B models respectively.",
+    "Reinforcement learning uses RLOO optimization with 5 sampled rollouts per query."
+  ]
+}
