@@ -1,0 +1,11 @@
+{
+  "chosen_effort": 0.15,
+  "e0_wr": 0.1,
+  "e15_wr": 0.433,
+  "e0_avg_tokens": 360.0,
+  "e15_avg_tokens": 529.9,
+  "disc_v1_auroc": 0.9744,
+  "disc_v1_path": "/Users/conceptguest/.gemini/antigravity/scratch/tinker_posttrain/outputs/grpo/disc_v1.joblib",
+  "judge_real_vs_frontier_wr": 0.05,
+  "judge_pos_consistency": 1.0
+}

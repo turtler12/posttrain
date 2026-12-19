@@ -224,10 +224,10 @@
        Publication-Figure Paper UI (exact grammar of http://127.0.0.1:8765)
        ===================================================================== */
     .cues-paper {
-      background: var(--surface);
+      background: transparent;
       color: var(--ink);
-      border: 1px solid var(--rule);
-      padding: 16px 18px;
+      border: none;
+      padding: 4px 0;
       min-width: 0;
     }
 
@@ -793,8 +793,8 @@
 
     /* Benchmark Page — Publication Grouped Bar Chart (Qwen Ladder style) */
     .bench-ladder-card {
-      background: #ffffff;
-      padding: 6px 0 4px;
+      background: transparent;
+      padding: 4px 0;
     }
 
     .bench-ladder-header {
@@ -1103,6 +1103,8 @@
         <a href="/benchmark" class="nav-link" data-route="/benchmark">Benchmark</a>
         <span class="nav-sep" aria-hidden="true">&amp;&amp;</span>
         <a href="/training-recipe" class="nav-link" data-route="/training-recipe">Training Recipe</a>
+        <span class="nav-sep" aria-hidden="true">&amp;&amp;</span>
+        <a href="/grpo" class="nav-link" data-route="/grpo">GRPO</a>
       </nav>
     </header>
 
@@ -1248,6 +1250,37 @@
           <span class="fig-sync" id="benchSyncStatus">Loading…</span>
         </div>
       </div>
+
+      <div class="botanical-divider" aria-hidden="true">·· ❖ ⊰ ⊱ ❖ ··</div>
+
+      <!-- SFT & DPO Ablation Bar Chart -->
+      <div class="cues-paper bench-ladder-card">
+        <div class="bench-ladder-header">
+          <h2 class="bench-ladder-title" style="font-size: 18px;">SFT &amp; DPO Ablation Breakdown — Held-Out Blog Test (n=15)</h2>
+          <div class="bench-ladder-controls">
+            <span class="bench-ladder-dir">gpt-5.4 judge · ↑ higher better (except slop)</span>
+          </div>
+        </div>
+        <div class="bench-ladder-legend" style="margin-top: 10px; gap: 16px;">
+          <span style="display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11.5px;">
+            <span style="width:11px;height:11px;background:#0d9488;border:1px solid #1a1a1a;display:inline-block;"></span>Editorial (1–5)
+          </span>
+          <span style="display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11.5px;">
+            <span style="width:11px;height:11px;background:#7c3aed;border:1px solid #1a1a1a;display:inline-block;"></span>Voice Authenticity (1–5)
+          </span>
+          <span style="display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11.5px;">
+            <span style="width:11px;height:11px;background:#d97706;border:1px solid #1a1a1a;display:inline-block;"></span>LC Win Rate vs. Base (%)
+          </span>
+        </div>
+        <div class="plot-frame cues-dots" style="margin-top: 10px;">
+          <svg id="svg-sft-ablation-bars" class="plot-svg" viewBox="0 0 880 250" role="img" aria-label="SFT and DPO Ablation Bar Graph"></svg>
+        </div>
+        <div class="fig-caption-bar" style="margin-top: 10px;">
+          <p class="fig-caption" id="tip-sft-bars">
+            <strong>Caption:</strong> Every SFT/DPO variant reduced AI-slop, but none beat <code>Base Instruct</code> overall (<code>effort=0.0</code> broke planning; <code>ep1 e=0.25</code> only tied at <code>49.6%</code>). <code>OPD v3</code> is shown on the right for contrast. Hover any bar for full metrics.
+          </p>
+        </div>
+      </div>
     </section>
 
     <!-- ==================== PAGE 3: TRAINING RECIPE (CONNECTED TO :8765) ==================== -->
@@ -1325,25 +1358,95 @@
 
       <div class="botanical-divider" aria-hidden="true">·· ❖ ⊰ ⊱ ❖ ··</div>
 
-      <!-- Figure 2: Live LoRA Rank Ablation -->
-      <div class="cues-paper">
+      <!-- Figure 2: Live LoRA Rank Ablation (compact half-width) -->
+      <div class="cues-paper" style="max-width: 50%; min-width: 340px;">
         <div class="fig-header">
           <div>
-            <h2 class="fig-title" style="font-size: 18px;">Figure 2. LoRA Rank Ablation</h2>
-            <div class="fig-subtitle" id="loraAbSubtitle">r ∈ {4, 8, 16, 32, 64} · 2 epochs SFT (same seed &amp; LR) · auto-updating every 5s</div>
+            <h2 class="fig-title" style="font-size: 16px;">Figure 2. LoRA Rank Ablation</h2>
+            <div class="fig-subtitle" id="loraAbSubtitle">r ∈ {4, 8, 16, 32, 64} · 2 ep SFT · live 5s</div>
           </div>
           <div class="panel-chips">
             <span class="chip chip-green" id="chip-lora-status">Loading…</span>
             <span class="chip chip-gold" id="chip-lora-best">Best —</span>
           </div>
         </div>
-        <div class="plot-frame cues-dots" style="margin-top: 12px;">
-          <svg id="svg-lora-ablation" class="plot-svg" viewBox="0 0 880 210" role="img" aria-label="LoRA Rank Ablation Val NLL Chart"></svg>
+        <div class="plot-frame cues-dots" style="margin-top: 10px;">
+          <svg id="svg-lora-ablation" class="plot-svg" viewBox="0 0 440 185" role="img" aria-label="LoRA Rank Ablation Val NLL Chart"></svg>
         </div>
-        <div class="fig-caption-bar" style="margin-top: 10px;">
+        <div class="fig-caption-bar" style="margin-top: 8px;">
           <p class="fig-caption" id="tip-lora-ablation">
-            <strong>Caption:</strong> Held-out validation NLL across LoRA ranks (attn + MLP + unembed). Hover any rank for exact Ep 1 / Ep 2 NLL.
+            <strong>Caption:</strong> Val NLL across LoRA ranks (teal = Ep 2, amber = Ep 1, dashed = Base Ep 0).
           </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: GRPO ABSTRACT RL DASHBOARD ==================== -->
+    <section id="page-grpo" class="page" aria-label="GRPO Abstract Post-Training">
+      <div class="cues-paper">
+        <div class="fig-header">
+          <div>
+            <h1 class="fig-title">Figure 2. Abstract GRPO + Co-Evolving Anti-Slop Loop</h1>
+            <div class="fig-subtitle" id="grpoSubtitle">Privileged-info RL · Run 1 (R_disc_v1) → Co-evolve → Run 2 (R_disc_v2 + Hard-Mined + Self-Play)</div>
+          </div>
+          <div class="fig-controls">
+            <span class="chip chip-green" id="grpoPhaseChip">Starting…</span>
+            <span class="chip chip-violet" id="grpoStepChip">0 steps</span>
+          </div>
+        </div>
+
+        <div class="panel-grid" style="margin-top: 14px;">
+          <article class="panel-card">
+            <div class="panel-head">
+              <h2 class="panel-title">GRPO Reward &amp; Head-to-Head vs. Frontier (↑)</h2>
+              <div class="panel-chips">
+                <span class="chip chip-green" id="chip-grpo-rew">Rew —</span>
+                <span class="chip chip-violet" id="chip-grpo-h2h">H2H —</span>
+              </div>
+            </div>
+            <div class="plot-frame cues-dots">
+              <svg id="svg-grpo-reward" class="plot-svg" viewBox="0 0 440 220" role="img" aria-label="GRPO Reward Curve"></svg>
+            </div>
+            <div class="panel-foot">
+              <span id="tip-grpo-rew">Hover any step · Green = Total Reward, Violet = H2H Win Rate vs Frontier, Amber = Real-Likeness (R_disc)</span>
+            </div>
+          </article>
+
+          <article class="panel-card">
+            <div class="panel-head">
+              <h2 class="panel-title">Faithfulness Gate &amp; Anti-Slop Discriminator (↑)</h2>
+              <div class="panel-chips">
+                <span class="chip chip-green" id="chip-grpo-faith">Faith —</span>
+                <span class="chip chip-gold" id="chip-grpo-disc">Real-P —</span>
+              </div>
+            </div>
+            <div class="plot-frame cues-dots">
+              <svg id="svg-grpo-guard" class="plot-svg" viewBox="0 0 440 220" role="img" aria-label="GRPO Faithfulness and Discriminator Curve"></svg>
+            </div>
+            <div class="panel-foot">
+              <span id="tip-grpo-guard">Hover any step · Green = Faithfulness Gate Pass Rate, Amber = R_disc P(Real), Dotted = Avg Words / 250</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="fig-caption-bar">
+          <p class="fig-caption" id="grpoCaption">
+            <strong>Live Status:</strong> Connecting to <code>/api/grpo-metrics</code>…
+          </p>
+          <span class="fig-sync" id="grpoSync">Polling 5s…</span>
+        </div>
+      </div>
+
+      <div class="cues-paper" style="margin-top: 18px;" id="grpoEvalCard">
+        <div class="fig-header">
+          <div>
+            <h2 class="fig-title" style="font-size: 18px;">Temporally Held-Out Test Benchmark (Nov–Dec 2026 arXiv, n=50)</h2>
+            <div class="fig-subtitle">Unseen gpt-5.4 AB/BA judge · Unseen held-out LLM detector · Atomic faithfulness &amp; key-result recall</div>
+          </div>
+          <span class="chip chip-gold" id="grpoEvalBadge">Pending final eval</span>
+        </div>
+        <div id="grpoEvalTableWrap" style="margin-top: 12px; overflow-x: auto; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #44403c;">
+          Pre-flight &amp; training in progress — table auto-populates when evals complete.
         </div>
       </div>
     </section>
@@ -1405,6 +1508,7 @@
       '/': { id: 'page-demo', title: 'Inkling-2-Mini — Live Demo' },
       '/benchmark': { id: 'page-benchmark', title: 'Inkling-2-Mini — Benchmark' },
       '/training-recipe': { id: 'page-training-recipe', title: 'Inkling-2-Mini — Training Recipe' },
+      '/grpo': { id: 'page-grpo', title: 'Inkling-2-Mini — Abstract GRPO' },
     };
 
     function navigate(path, push = true) {
@@ -1423,9 +1527,13 @@
 
       if (normalized === '/benchmark') {
         fetchBenchmarks();
+        renderSftAblationBars();
       }
       if (normalized === '/training-recipe') {
         fetchTrainingMetrics();
+      }
+      if (normalized === '/grpo') {
+        fetchGrpoMetrics();
       }
     }
 
@@ -2063,7 +2171,7 @@
       const byRank = {};
       (ab.results || []).forEach(r => { byRank[r.rank] = r; });
 
-      const W = 880, H = 210, pad = { l: 64, r: 30, t: 20, b: 36 };
+      const W = 440, H = 185, pad = { l: 48, r: 18, t: 18, b: 30 };
       const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
       const yMin = 1.36, yMax = 1.60;
       const xAt = (idx) => pad.l + (idx / Math.max(ranks.length - 1, 1)) * pw;
@@ -2610,7 +2718,209 @@
     navigate(window.location.pathname, false);
     loadDemoStatus();
     fetchBenchmarks();
+    function renderSftAblationBars() {
+      const svg = document.getElementById('svg-sft-ablation-bars');
+      if (!svg) return;
+      const rows = [
+        { label: 'Base Instruct', sub: 'e=0.25', edit: 3.88, voice: 3.27, wr: 50.0, slop: 3.39, recall: 1.00 },
+        { label: 'SFT v1', sub: 'ep3 · e=0.0', edit: 3.33, voice: 2.60, wr: 23.6, slop: 2.47, recall: 0.85 },
+        { label: 'SFT v1 ep1', sub: 'e=0.25', edit: 3.67, voice: 3.13, wr: 49.6, slop: 2.31, recall: 1.00 },
+        { label: 'Base SFT v1', sub: 'raw base', edit: 2.65, voice: 2.33, wr: 16.2, slop: 1.09, recall: 0.79 },
+        { label: 'Base SFT+DPO', sub: 'raw base', edit: 2.95, voice: 2.60, wr: 10.0, slop: 0.78, recall: 0.74 },
+        { label: 'OPD v3', sub: 'Small→Mini', edit: 4.19, voice: 4.00, wr: 86.7, slop: 1.43, recall: 0.79 },
+      ];
+      const W = 880, H = 250, pad = { l: 54, r: 22, t: 22, b: 50 };
+      const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+      const yAt = (pct) => pad.t + (1 - pct / 100) * ph;
+      const parts = [];
+
+      [0, 25, 50, 75, 100].forEach(p => {
+        const yy = yAt(p).toFixed(1);
+        parts.push(`<line x1="${pad.l}" y1="${yy}" x2="${W - pad.r}" y2="${yy}" stroke="#1a1a1a" stroke-opacity="${p === 50 ? '0.28' : '0.11'}" stroke-dasharray="${p === 50 ? '4,3' : '2,2'}"/>`);
+        parts.push(`<text x="${pad.l - 8}" y="${(yAt(p) + 4).toFixed(1)}" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" fill="#525252">${p}%</text>`);
+      });
+      parts.push(`<line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${H - pad.b}" stroke="#1a1a1a" stroke-width="1.2"/>`);
+      parts.push(`<line x1="${pad.l}" y1="${H - pad.b}" x2="${W - pad.r}" y2="${H - pad.b}" stroke="#1a1a1a" stroke-width="1.2"/>`);
+
+      const grpW = pw / rows.length;
+      const barW = 24, gap = 5;
+      rows.forEach((r, i) => {
+        const cx = pad.l + grpW * (i + 0.5);
+        const startX = cx - (3 * barW + 2 * gap) / 2;
+        const bars = [
+          { pct: (r.edit / 5) * 100, raw: r.edit.toFixed(2), color: '#0d9488', name: 'Editorial (/5)' },
+          { pct: (r.voice / 5) * 100, raw: r.voice.toFixed(2), color: '#7c3aed', name: 'Voice (/5)' },
+          { pct: r.wr, raw: `${r.wr.toFixed(0)}%`, color: '#d97706', name: 'LC Win Rate vs Base' },
+        ];
+        // Subtle separator before OPD v3
+        if (i === rows.length - 1) {
+          const sx = (pad.l + grpW * i).toFixed(1);
+          parts.push(`<line x1="${sx}" y1="${pad.t}" x2="${sx}" y2="${H - pad.b}" stroke="#0d9488" stroke-dasharray="3,3" stroke-width="1.2"/>`);
+        }
+        bars.forEach((b, j) => {
+          const x = startX + j * (barW + gap);
+          const y = yAt(b.pct);
+          const h = Math.max(2, H - pad.b - y);
+          const tip = `${r.label} (${r.sub}) · ${b.name}: ${b.raw} · AI-Slop/1k: ${r.slop.toFixed(2)} · Metric Recall: ${(r.recall * 100).toFixed(0)}%`;
+          parts.push(`<rect class="sft-bar" data-tip="${tip}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW}" height="${h.toFixed(1)}" fill="${b.color}" stroke="#1a1a1a" stroke-width="1" style="cursor:pointer"/>`);
+          parts.push(`<text x="${(x + barW / 2).toFixed(1)}" y="${(y - 5).toFixed(1)}" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="600" fill="#1a1a1a">${b.raw}</text>`);
+        });
+        parts.push(`<text x="${cx.toFixed(1)}" y="${H - 27}" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#1a1a1a">${r.label}</text>`);
+        parts.push(`<text x="${cx.toFixed(1)}" y="${H - 12}" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" fill="#525252">${r.sub} · slop ${r.slop.toFixed(1)}</text>`);
+      });
+
+      svg.innerHTML = parts.join('');
+      const tipEl = document.getElementById('tip-sft-bars');
+      const defHtml = tipEl.innerHTML;
+      svg.querySelectorAll('.sft-bar').forEach(node => {
+        node.addEventListener('mouseenter', () => { tipEl.textContent = node.getAttribute('data-tip'); });
+        node.addEventListener('mouseleave', () => { tipEl.innerHTML = defHtml; });
+      });
+    }
+
+    /* =====================================================================
+       Page 4: Live GRPO Abstract RL Dashboard (/grpo)
+       ===================================================================== */
+    function renderGrpoCharts(data) {
+      const r1 = (data.run1 && Array.isArray(data.run1.history)) ? data.run1.history : [];
+      const r2 = (data.run2 && Array.isArray(data.run2.history)) ? data.run2.history : [];
+      const r1Total = (data.run1 && Number(data.run1.total_steps)) || (r1.length || 16);
+      const r2Total = r2.length > 0 ? ((data.run2 && Number(data.run2.total_steps)) || r2.length) : 0;
+      const total = Math.max(r1Total + r2Total, r1.length + r2.length, 1);
+
+      const all = [
+        ...r1.map((h) => ({ ...h, gs: h.step, run: 'R1' })),
+        ...r2.map((h) => ({ ...h, gs: r1Total + h.step, run: 'R2' })),
+      ];
+
+      const st = data.status || {};
+      document.getElementById('grpoPhaseChip').textContent = st.phase || 'running';
+      document.getElementById('grpoStepChip').textContent = `${all.length}/${total} steps`;
+      document.getElementById('grpoCaption').innerHTML =
+        `<strong>Live Status (${escapeHtml(st.phase || 'init')}):</strong> ${escapeHtml(st.detail || '')}`;
+
+      const drawPlot = (svgId, tipId, seriesDefs, yMin, yMax) => {
+        const svg = document.getElementById(svgId);
+        const W = 440, H = 220, pad = { l: 48, r: 16, t: 16, b: 42 };
+        const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+        const xOf = (s) => pad.l + ((s - 1) / Math.max(1, total - 1)) * pw;
+        const yOf = (v) => pad.t + ((yMax - Math.max(yMin, Math.min(yMax, v))) / Math.max(0.001, yMax - yMin)) * ph;
+        const parts = [];
+
+        if (r2.length > 0) {
+          const sx = xOf(r1Total);
+          const rw = Math.max(0, (W - pad.r) - sx);
+          parts.push(`<rect x="${sx.toFixed(1)}" y="${pad.t}" width="${rw.toFixed(1)}" height="${ph}" fill="#185733" fill-opacity="0.08"/>`);
+          parts.push(`<text x="${(sx + rw / 2).toFixed(1)}" y="${pad.t + 12}" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" font-weight="600" fill="#185733">Run 2 · R_disc_v2 + Hard-Mined</text>`);
+          parts.push(`<line x1="${sx.toFixed(1)}" y1="${pad.t}" x2="${sx.toFixed(1)}" y2="${H - pad.b}" stroke="#185733" stroke-dasharray="3,3" stroke-width="1.2"/>`);
+        }
+
+        for (let i = 0; i < 4; i++) {
+          const v = yMax - (i / 3) * (yMax - yMin);
+          const y = yOf(v);
+          parts.push(`<line x1="${pad.l}" y1="${y.toFixed(1)}" x2="${W - pad.r}" y2="${y.toFixed(1)}" stroke="#d9d5cc" stroke-dasharray="2.5,2.5" stroke-width="1"/>`);
+          parts.push(`<text x="${pad.l - 6}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" fill="#44403c">${v.toFixed(2)}</text>`);
+        }
+        parts.push(`<line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${H - pad.b}" stroke="#1a1a1a" stroke-width="1.3"/>`);
+        parts.push(`<line x1="${pad.l}" y1="${H - pad.b}" x2="${W - pad.r}" y2="${H - pad.b}" stroke="#1a1a1a" stroke-width="1.3"/>`);
+
+        const xTicks = [...new Set([1, Math.round(total * 0.33), r1Total, total])].filter((s) => s >= 1 && s <= total);
+        for (const s of xTicks) {
+          const x = xOf(s);
+          parts.push(`<line x1="${x.toFixed(1)}" y1="${H - pad.b}" x2="${x.toFixed(1)}" y2="${H - pad.b + 4}" stroke="#1a1a1a" stroke-width="1.1"/>`);
+          parts.push(`<text x="${x.toFixed(1)}" y="${H - pad.b + 15}" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" fill="#44403c">s${s}</text>`);
+        }
+        parts.push(`<text x="${(pad.l + pw / 2).toFixed(1)}" y="${H - 7}" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" fill="#1a1a1a">GRPO Optimization Step</text>`);
+
+        if (all.length === 0) {
+          parts.push(`<text x="${(pad.l + pw / 2).toFixed(1)}" y="${(pad.t + ph / 2).toFixed(1)}" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="#78716c">Waiting for GRPO Step 1…</text>`);
+        } else {
+          for (const sd of seriesDefs) {
+            const pts = all.filter((p) => typeof sd.val(p) === 'number');
+            if (!pts.length) continue;
+            const poly = pts.map((p) => `${xOf(p.gs).toFixed(1)},${yOf(sd.val(p)).toFixed(1)}`).join(' ');
+            const dash = sd.dash ? ` stroke-dasharray="${sd.dash}"` : '';
+            parts.push(`<polyline fill="none" stroke="${sd.color}" stroke-width="${sd.w || 2.0}"${dash} points="${poly}"/>`);
+            for (const p of pts) {
+              const cx = xOf(p.gs).toFixed(1), cy = yOf(sd.val(p)).toFixed(1);
+              const tip = `${p.run} s${p.step} · rew=${(p.mean_reward ?? 0).toFixed(3)} · h2h=${((p.h2h_win_rate ?? 0)*100).toFixed(1)}% · disc=${(p.mean_disc ?? 0).toFixed(3)} · faith=${((p.faith_pass_rate ?? 0)*100).toFixed(0)}% · ${Math.round(p.avg_words ?? 0)}w`;
+              parts.push(`<circle class="plot-hit" cx="${cx}" cy="${cy}" r="3.2" fill="#ffffff" stroke="${sd.color}" stroke-width="1.5" data-tip="${escapeHtml(tip)}"/>`);
+            }
+          }
+        }
+        svg.innerHTML = parts.join('');
+        const defTip = document.getElementById(tipId).textContent;
+        bindPlotHover(svg, tipId, () => defTip);
+      };
+
+      drawPlot('svg-grpo-reward', 'tip-grpo-rew', [
+        { color: '#185733', w: 2.3, val: (p) => p.mean_reward },
+        { color: '#6d4c9f', w: 1.8, val: (p) => p.h2h_win_rate },
+        { color: '#9a6b16', w: 1.5, dash: '3,2', val: (p) => p.mean_disc },
+      ], -0.2, 1.0);
+
+      drawPlot('svg-grpo-guard', 'tip-grpo-guard', [
+        { color: '#185733', w: 2.2, val: (p) => p.faith_pass_rate },
+        { color: '#9a6b16', w: 1.9, val: (p) => p.mean_disc },
+        { color: '#6d4c9f', w: 1.5, dash: '3,2', val: (p) => p.avg_words ? p.avg_words / 250.0 : null },
+      ], 0.0, 1.05);
+
+      if (all.length > 0) {
+        const last = all[all.length - 1];
+        document.getElementById('chip-grpo-rew').textContent = `Rew ${(last.mean_reward ?? 0).toFixed(2)}`;
+        document.getElementById('chip-grpo-h2h').textContent = `H2H ${((last.h2h_win_rate ?? 0) * 100).toFixed(0)}%`;
+        document.getElementById('chip-grpo-faith').textContent = `Faith ${((last.faith_pass_rate ?? 0) * 100).toFixed(0)}%`;
+        document.getElementById('chip-grpo-disc').textContent = `Real-P ${(last.mean_disc ?? 0).toFixed(2)}`;
+      }
+
+      // Render held-out temporal benchmark summary table when ready
+      const ev = data.eval_summary;
+      const tblWrap = document.getElementById('grpoEvalTableWrap');
+      if (ev && Array.isArray(ev.models) && ev.models.length > 0) {
+        document.getElementById('grpoEvalBadge').textContent = `Complete (n=${ev.n || 50})`;
+        let html = `<table style="width:100%; border-collapse:collapse;"><thead><tr style="border-bottom:1.5px solid #1a1a1a; text-align:left;">
+          <th style="padding:6px;">Model</th><th style="padding:6px;">vs Frontier (AB/BA)</th><th style="padding:6px;">Real Parity (Win+Tie)</th>
+          <th style="padding:6px;">Unseen Detector P(Real)</th><th style="padding:6px;">Halluc. Rate ↓</th><th style="padding:6px;">Fact Recall ↑</th><th style="padding:6px;">Avg Words</th>
+        </tr></thead><tbody>`;
+        for (const m of ev.models) {
+          html += `<tr style="border-bottom:1px solid #e5e2d9;">
+            <td style="padding:6px; font-weight:600;">${escapeHtml(m.label || m.name)}</td>
+            <td style="padding:6px;">${m.wr_vs_frontier != null ? (m.wr_vs_frontier * 100).toFixed(1) + '%' : '—'}</td>
+            <td style="padding:6px;">${m.parity_vs_real != null ? (m.parity_vs_real * 100).toFixed(1) + '%' : '—'}</td>
+            <td style="padding:6px;">${m.unseen_p_real != null ? m.unseen_p_real.toFixed(3) : '—'}</td>
+            <td style="padding:6px;">${m.hallucination_rate != null ? (m.hallucination_rate * 100).toFixed(1) + '%' : '—'}</td>
+            <td style="padding:6px;">${m.fact_recall != null ? (m.fact_recall * 100).toFixed(1) + '%' : '—'}</td>
+            <td style="padding:6px;">${m.avg_words != null ? Math.round(m.avg_words) : '—'}</td>
+          </tr>`;
+        }
+        html += `</tbody></table>`;
+        tblWrap.innerHTML = html;
+      } else if (data.preflight) {
+        const pf = data.preflight;
+        tblWrap.innerHTML = `Pre-flight calibration: <strong>R_h2h Real vs Frontier = ${((pf.judge_real_vs_frontier_wr ?? 0)*100).toFixed(1)}%</strong> (pos cons ${((pf.judge_pos_consistency ?? 0)*100).toFixed(0)}%) · <strong>R_disc_v1 dev AUROC = ${(pf.disc_v1_auroc ?? 0).toFixed(3)}</strong> · <strong>Chosen effort = ${pf.chosen_effort}</strong>`;
+      }
+    }
+
+    async function fetchGrpoMetrics() {
+      try {
+        const res = await fetch('/api/grpo-metrics', { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        renderGrpoCharts(data);
+        const now = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' });
+        document.getElementById('grpoSync').textContent = `Live · updated ${now}`;
+      } catch {
+        document.getElementById('grpoSync').textContent = 'Retrying…';
+      }
+    }
+
+    setInterval(() => {
+      if (window.location.pathname === '/grpo') fetchGrpoMetrics();
+    }, 5000);
+
     fetchTrainingMetrics();
+    fetchGrpoMetrics();
+    renderSftAblationBars();
     schedulePolling();
   </script>
 </body>

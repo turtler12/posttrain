@@ -1,0 +1,122 @@
+{
+  "run_name": "grpo_r2",
+  "total_steps": 8,
+  "group_size": 6,
+  "batch_size": 4,
+  "effort": 0.15,
+  "disc_path": "/Users/conceptguest/.gemini/antigravity/scratch/tinker_posttrain/outputs/grpo/disc_v2.joblib",
+  "sampler_path": "tinker://3b18d441-26fe-50f1-9754-c7383b066834:train:0/sampler_weights/grpo_r2_step8",
+  "state_path": "tinker://3b18d441-26fe-50f1-9754-c7383b066834:train:0/weights/grpo_r2_step8_state",
+  "checkpoints": [
+    {
+      "step": 4,
+      "sampler_path": "tinker://3b18d441-26fe-50f1-9754-c7383b066834:train:0/sampler_weights/grpo_r2_step4",
+      "state_path": "tinker://3b18d441-26fe-50f1-9754-c7383b066834:train:0/weights/grpo_r2_step4_state",
+      "mean_reward": 0.0071
+    },
+    {
+      "step": 8,
+      "sampler_path": "tinker://3b18d441-26fe-50f1-9754-c7383b066834:train:0/sampler_weights/grpo_r2_step8",
+      "state_path": "tinker://3b18d441-26fe-50f1-9754-c7383b066834:train:0/weights/grpo_r2_step8_state",
+      "mean_reward": -0.0057
+    }
+  ],
+  "history": [
+    {
+      "step": 1,
+      "num_rollouts": 24,
+      "mean_reward": -0.142,
+      "h2h_win_rate": 0.2083,
+      "mean_disc": 0.0702,
+      "faith_pass_rate": 0.4583,
+      "avg_words": 271.5,
+      "kl_to_ref": 0.0087,
+      "lr": 3e-05,
+      "elapsed_s": 45.5
+    },
+    {
+      "step": 2,
+      "num_rollouts": 24,
+      "mean_reward": -0.0538,
+      "h2h_win_rate": 0.1667,
+      "mean_disc": 0.1147,
+      "faith_pass_rate": 0.625,
+      "avg_words": 268.5,
+      "kl_to_ref": 0.0113,
+      "lr": 2.63e-05,
+      "elapsed_s": 106.1
+    },
+    {
+      "step": 3,
+      "num_rollouts": 24,
+      "mean_reward": 0.0417,
+      "h2h_win_rate": 0.25,
+      "mean_disc": 0.1312,
+      "faith_pass_rate": 0.5417,
+      "avg_words": 250.5,
+      "kl_to_ref": 0.015,
+      "lr": 2.25e-05,
+      "elapsed_s": 170.9
+    },
+    {
+      "step": 4,
+      "num_rollouts": 24,
+      "mean_reward": 0.0071,
+      "h2h_win_rate": 0.2083,
+      "mean_disc": 0.0831,
+      "faith_pass_rate": 0.5417,
+      "avg_words": 236.0,
+      "kl_to_ref": 0.011,
+      "lr": 1.88e-05,
+      "elapsed_s": 211.0
+    },
+    {
+      "step": 5,
+      "num_rollouts": 24,
+      "mean_reward": -0.1089,
+      "h2h_win_rate": 0.125,
+      "mean_disc": 0.0656,
+      "faith_pass_rate": 0.4583,
+      "avg_words": 261.3,
+      "kl_to_ref": 0.0096,
+      "lr": 1.5e-05,
+      "elapsed_s": 280.1
+    },
+    {
+      "step": 6,
+      "num_rollouts": 24,
+      "mean_reward": -0.1583,
+      "h2h_win_rate": 0.1667,
+      "mean_disc": 0.078,
+      "faith_pass_rate": 0.4583,
+      "avg_words": 260.2,
+      "kl_to_ref": 0.0089,
+      "lr": 1.13e-05,
+      "elapsed_s": 322.0
+    },
+    {
+      "step": 7,
+      "num_rollouts": 24,
+      "mean_reward": -0.2148,
+      "h2h_win_rate": 0.25,
+      "mean_disc": 0.0698,
+      "faith_pass_rate": 0.25,
+      "avg_words": 271.4,
+      "kl_to_ref": 0.0108,
+      "lr": 7.5e-06,
+      "elapsed_s": 364.6
+    },
+    {
+      "step": 8,
+      "num_rollouts": 24,
+      "mean_reward": -0.0057,
+      "h2h_win_rate": 0.375,
+      "mean_disc": 0.0882,
+      "faith_pass_rate": 0.5417,
+      "avg_words": 273.7,
+      "kl_to_ref": 0.0088,
+      "lr": 6e-06,
+      "elapsed_s": 395.5
+    }
+  ]
+}

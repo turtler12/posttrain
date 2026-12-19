@@ -1,0 +1,71 @@
+{
+  "n": 50,
+  "judge_model": "gpt-5.4",
+  "models": [
+    {
+      "name": "base_inkling_2_mini",
+      "label": "Base Inkling-2-Mini",
+      "wr_vs_frontier": 0.1,
+      "wlt_vs_frontier": "2-42-6",
+      "parity_vs_real": 0.52,
+      "wr_vs_real": 0.41,
+      "unseen_p_real": 0.15,
+      "hallucination_rate": 0.84,
+      "fact_recall": 0.902,
+      "avg_slop_per_1k": 0.88,
+      "avg_words": 274.8
+    },
+    {
+      "name": "grpo_r1",
+      "label": "GRPO Run 1 (R_disc_v1)",
+      "wr_vs_frontier": 0.11,
+      "wlt_vs_frontier": "4-43-3",
+      "parity_vs_real": 0.58,
+      "wr_vs_real": 0.46,
+      "unseen_p_real": 0.127,
+      "hallucination_rate": 0.84,
+      "fact_recall": 0.891,
+      "avg_slop_per_1k": 1.14,
+      "avg_words": 279.5
+    },
+    {
+      "name": "grpo_r2",
+      "label": "GRPO Run 2 (R_disc_v2)",
+      "wr_vs_frontier": 0.11,
+      "wlt_vs_frontier": "4-43-3",
+      "parity_vs_real": 0.52,
+      "wr_vs_real": 0.42,
+      "unseen_p_real": 0.155,
+      "hallucination_rate": 0.82,
+      "fact_recall": 0.886,
+      "avg_slop_per_1k": 1.02,
+      "avg_words": 276.1
+    },
+    {
+      "name": "frontier_claude_sonnet_5_5",
+      "label": "Claude Sonnet 5.5 (Best Prompt)",
+      "wr_vs_frontier": 0.5,
+      "wlt_vs_frontier": "anchor",
+      "parity_vs_real": 0.96,
+      "wr_vs_real": 0.91,
+      "unseen_p_real": 0.366,
+      "hallucination_rate": 0.4,
+      "fact_recall": 0.812,
+      "avg_slop_per_1k": 0.0,
+      "avg_words": 188.6
+    },
+    {
+      "name": "real_published",
+      "label": "Real Published Abstract (Nov\u2013Dec 2026)",
+      "wr_vs_frontier": 0.1,
+      "wlt_vs_frontier": "2-42-6",
+      "parity_vs_real": 1.0,
+      "wr_vs_real": 0.5,
+      "unseen_p_real": 0.484,
+      "hallucination_rate": 0.86,
+      "fact_recall": 0.379,
+      "avg_slop_per_1k": 0.72,
+      "avg_words": 211.6
+    }
+  ]
+}

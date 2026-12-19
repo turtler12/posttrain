@@ -231,7 +231,10 @@ def _load_lora_rank_ablation(ckpt_dir: Path) -> dict[str, Any]:
     if ab_path.exists():
         try:
             raw = json.loads(ab_path.read_text(encoding="utf-8"))
-            return {"ranks": raw.get("ranks", ranks), "results": raw.get("results", []), "done": True}
+            res = raw.get("results", [])
+            rs = raw.get("ranks", ranks)
+            done = raw.get("done", sum(1 for r in res if "val_nll_ep2" in r) >= len(rs))
+            return {"ranks": rs, "results": res, "done": bool(done)}
         except Exception:
             pass
 
@@ -674,6 +677,25 @@ def page_benchmark():
     return _render_index()
 
 
+@app.get("/api/grpo-metrics")
+def get_grpo_metrics():
+    grpo_dir = ROOT / "outputs" / "grpo"
+    payload: dict[str, Any] = {
+        "status": _read_json_safe(grpo_dir / "pipeline_status.json") or {"phase": "initializing", "detail": "Waiting for pipeline..."},
+        "preflight": _read_json_safe(grpo_dir / "preflight.json"),
+        "sft_warm": _read_json_safe(grpo_dir / "sft_warm_manifest.json"),
+        "run1": _read_json_safe(grpo_dir / "grpo_r1_manifest.json"),
+        "run2": _read_json_safe(grpo_dir / "grpo_r2_manifest.json"),
+        "eval_summary": _read_json_safe(grpo_dir / "temporal_eval_summary.json"),
+    }
+    return JSONResponse(content=payload, headers={"Cache-Control": "no-store"})
+
+
 @app.get("/training-recipe", response_class=HTMLResponse)
 def page_training_recipe():
+    return _render_index()
+
+
+@app.get("/grpo", response_class=HTMLResponse)
+def page_grpo():
     return _render_index()
