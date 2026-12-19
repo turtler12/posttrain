@@ -1,0 +1,33 @@
+{
+  "cand_name": "opd_comm_v3",
+  "ref_name": "base_inkling_2_mini",
+  "n": 2,
+  "wins": 1,
+  "losses": 0,
+  "ties": 1,
+  "raw_win_rate": 0.75,
+  "length_controlled_win_rate": null,
+  "position_consistency": 0.5,
+  "details": [
+    {
+      "id": "repo_kv_personal",
+      "outcome": "TIE",
+      "ab_winner": "A",
+      "ba_winner": "A",
+      "cand_words": 2182,
+      "ref_words": 1039,
+      "ab_reason": "Draft A reads much more like a real research blog post: it has a coherent argumentative arc, uses the experiments to build intuition about why coarse cache metrics fail, and sounds like a human researcher thinking through evidence rather than formatting a memo. Draft B is accurate and organized, but its TL;DR/list-heavy scaffolding, repetitive bolded bullets, and compressed “engineering lessons” section make it feel more like an LLM-generated summary of the brief than a publishable narrative. On voice authenticity and intellectual substance, A is clearly stronger despite being rougher at the end.",
+      "ba_reason": "Draft A is much closer to a publishable research blog post: it has a coherent throughline, cleanly separates verified wins from failure modes, and uses the experimental details to support an actual argument about behavior vs. geometry. Draft B reads like leaked chain-of-thought and then an unfinished article; even beyond the obvious artifact, its prose is less polished and less intentionally structured for a reader. On technical depth, both include the key numbers, but A does a better job turning them into engineering lessons and limitations a senior ML systems reader would care about."
+    },
+    {
+      "id": "repo_modded_nanogpt",
+      "outcome": "WIN",
+      "ab_winner": "A",
+      "ba_winner": "B",
+      "cand_words": 1209,
+      "ref_words": 1108,
+      "ab_reason": "Draft A reads more like a real research blog post: it has a stronger through-line, better prose rhythm, and more genuine technical intuition about why the decomposition matters, rather than just enumerating repo contents. Draft B is competent but feels more templated and memo-like, with sectioning and takeaway bullets that echo the brief mechanically. Both cover the same technical ground, but A does a better job turning the experiment harness into an intellectually coherent story a senior ML systems reader would actually want to follow.",
+      "ba_reason": "Draft B reads more like a real research blog post: it has a stronger through-line, better technical intuition about what each mapping is probing, and a more natural narrative that connects oracle experiments to deployable approximations. Draft A is competent and accurate, but it feels more like a structured memo derived from the brief, with more list-like scaffolding and less synthesis. On voice, depth, and publishability for an ML systems audience, B is the clearer winner."
+    }
+  ]
+}

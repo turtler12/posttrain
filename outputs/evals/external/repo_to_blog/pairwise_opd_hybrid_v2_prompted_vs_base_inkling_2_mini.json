@@ -1,0 +1,33 @@
+{
+  "cand_name": "opd_hybrid_v2_prompted",
+  "ref_name": "base_inkling_2_mini",
+  "n": 2,
+  "wins": 2,
+  "losses": 0,
+  "ties": 0,
+  "raw_win_rate": 1.0,
+  "length_controlled_win_rate": null,
+  "position_consistency": 1.0,
+  "details": [
+    {
+      "id": "repo_kv_personal",
+      "outcome": "WIN",
+      "ab_winner": "A",
+      "ba_winner": "B",
+      "cand_words": 1106,
+      "ref_words": 1039,
+      "ab_reason": "Draft A reads much more like a publishable research blog post: it has a coherent narrative arc, uses the experimental results to build an argument, and explains the mechanism-level lesson in prose rather than reverting to memo structure. Draft B is competent but feels templated and assistant-like, with TL;DRs, bolded bullets, and list-heavy scaffolding that mostly restates the brief instead of synthesizing it. Both contain the same core facts, but A has the stronger human research voice and better translates the numbers into insight and editorial judgment.",
+      "ba_reason": "Draft B reads more like a publishable research blog post: it has a coherent narrative arc, uses the experiments to build an argument about objectives and mechanism, and explains why the failures are structural rather than just listing metrics. Draft A is competent but feels more like an internal memo, with formulaic scaffolding, bullet-heavy sections, and less synthesis beyond the brief. Both contain the same core results, but B has the more authentic human research voice and stronger technical interpretation."
+    },
+    {
+      "id": "repo_modded_nanogpt",
+      "outcome": "WIN",
+      "ab_winner": "A",
+      "ba_winner": "B",
+      "cand_words": 1605,
+      "ref_words": 1108,
+      "ab_reason": "Draft A reads more like a real research deep dive: it has a stronger narrative arc, better technical intuition about why each mapping family matters, and more honest discussion of what the experiments can and cannot establish. Draft B is competent but feels more templated and memo-like, with cleaner scaffolding but less original prose energy and less substantive interpretation beyond restating the brief. On publishability for a senior ML research audience, A feels closer to something a human researcher would actually write and read.",
+      "ba_reason": "Draft B reads much more like a real research blog post: it has a coherent narrative arc, explains the mechanism behind Muon and Newton–Schulz before introducing the repo, and uses the experiments to motivate concrete scientific questions rather than just enumerating files and settings. Draft A is competent but feels more like a structured project memo, with flatter prose and more brief-echoing list scaffolding; B shows stronger technical intuition around why affine lifts, overshoot, and normalization matter, and is therefore more publishable to an ML systems/research audience."
+    }
+  ]
+}

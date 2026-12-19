@@ -21,7 +21,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 load_dotenv(ROOT / ".env")
 
-from src.prompts import BASE_SYSTEM_PROMPT
+from src.abstract_verifier import POLICY_ABSTRACT_SYSTEM
+from src.prompts import BASE_SYSTEM_PROMPT, PROMPT_ENGINEERED_SYSTEM_PROMPT
 from src.tinker_utils import (
     DEFAULT_BASE_MODEL,
     create_sampling_client,
@@ -35,22 +36,78 @@ TRAINING_METRICS_URL = os.getenv("TRAINING_METRICS_URL", "http://127.0.0.1:8765/
 _RENDERER = None
 _CLIENTS: dict[str, Any] = {}
 
+POSTTRAINED_CATALOG: dict[str, dict[str, Any]] = {
+    "opd_comm_v3": {
+        "label": "Post-Trained · OPD v3",
+        "subtitle": "Cross-Model OPD v3 (zero-prompt weights · effort=0.25)",
+        "manifest": "outputs/checkpoints/opd_comm_v3_manifest.json",
+        "fallback_path": "tinker://af336cbc-d577-59e7-bb55-7fc5a3f2ee26:train:0/sampler_weights/opd_comm_v3_step15",
+        "effort": 0.25,
+        "system_prompt": None,
+    },
+    "opd_hybrid_v2_prompted": {
+        "label": "Post-Trained · Hybrid OPD v2",
+        "subtitle": "Hybrid OPD v2 + Editorial Prompt (100% Blog WR · effort=0.25)",
+        "manifest": "outputs/checkpoints/opd_hybrid_v2_manifest.json",
+        "fallback_path": "tinker://35ceea55-b881-57a4-ad71-c5741c110b94:train:0/sampler_weights/opd_hybrid_v2_step20",
+        "effort": 0.25,
+        "system_prompt": PROMPT_ENGINEERED_SYSTEM_PROMPT,
+    },
+    "grpo_r3": {
+        "label": "Post-Trained · Abstract GRPO r3",
+        "subtitle": "Abstract OPD → GRPO Run 3 (2.3× Real Parity · effort=0.15)",
+        "manifest": "outputs/grpo/grpo_r3_manifest.json",
+        "fallback_path": "tinker://c07b0b20-6dd1-5aa8-9638-d08dc5d656e3:train:0/sampler_weights/grpo_r3_step10",
+        "effort": 0.15,
+        "system_prompt": POLICY_ABSTRACT_SYSTEM,
+    },
+}
 
-def _get_posttrained_config() -> dict[str, Any]:
-    """Post-trained model stays opt-in via POSTTRAINED_MODEL_PATH until ready."""
-    model_path = (os.getenv("POSTTRAINED_MODEL_PATH") or "").strip() or None
-    label = (os.getenv("POSTTRAINED_MODEL_LABEL") or "Post-Trained Model").strip()
-    effort_raw = os.getenv("POSTTRAINED_EFFORT", "0.0")
-    try:
-        effort = float(effort_raw)
-    except ValueError:
-        effort = 0.0
-    return {
-        "ready": bool(model_path),
-        "model_path": model_path,
-        "label": label,
-        "effort": effort,
-    }
+
+def _resolve_catalog_path(entry: dict[str, Any]) -> str | None:
+    mpath = ROOT / entry["manifest"]
+    if mpath.exists():
+        try:
+            data = json.loads(mpath.read_text(encoding="utf-8"))
+            if data.get("sampler_path"):
+                return str(data["sampler_path"])
+        except Exception:
+            pass
+    return entry.get("fallback_path")
+
+
+def _get_posttrained_config(checkpoint_id: str | None = None) -> dict[str, Any]:
+    """Resolve active post-trained checkpoint (supports catalog switcher + env override)."""
+    env_path = (os.getenv("POSTTRAINED_MODEL_PATH") or "").strip() or None
+    if checkpoint_id and checkpoint_id in POSTTRAINED_CATALOG:
+        entry = POSTTRAINED_CATALOG[checkpoint_id]
+        model_path = _resolve_catalog_path(entry)
+        return {
+            "id": checkpoint_id,
+            "ready": bool(model_path and os.getenv("TINKER_API_KEY")),
+            "model_path": model_path,
+            "label": entry["label"],
+            "subtitle": entry["subtitle"],
+            "effort": entry["effort"],
+            "system_prompt": entry["system_prompt"],
+        }
+    if env_path:
+        label = (os.getenv("POSTTRAINED_MODEL_LABEL") or "Post-Trained · OPD v3").strip()
+        try:
+            effort = float(os.getenv("POSTTRAINED_EFFORT", "0.25"))
+        except ValueError:
+            effort = 0.25
+        return {
+            "id": "env_override",
+            "ready": bool(os.getenv("TINKER_API_KEY")),
+            "model_path": env_path,
+            "label": label,
+            "subtitle": f"{label} (effort={effort})",
+            "effort": effort,
+            "system_prompt": None,
+        }
+    # Default to our best zero-prompt post-trained checkpoint: Cross-Model OPD v3
+    return _get_posttrained_config("opd_comm_v3")
 
 
 def _get_renderer():
@@ -77,6 +134,9 @@ async def lifespan(_app: FastAPI):
         try:
             _get_renderer()
             _get_client("instruct", model_path=None)
+            pt = _get_posttrained_config()
+            if pt["ready"] and pt["model_path"]:
+                _get_client(f"posttrained:{pt['model_path']}", model_path=pt["model_path"])
         except Exception as exc:
             print(f"[demo] Warning: pre-warm failed: {exc}", flush=True)
     yield
@@ -119,8 +179,10 @@ async def _generate_instruct(prompt: str, max_tokens: int, temperature: float) -
     }
 
 
-async def _generate_posttrained(prompt: str, max_tokens: int, temperature: float) -> dict[str, Any]:
-    cfg = _get_posttrained_config()
+async def _generate_posttrained(
+    prompt: str, max_tokens: int, temperature: float, checkpoint: str | None = None
+) -> dict[str, Any]:
+    cfg = _get_posttrained_config(checkpoint)
     if not cfg["ready"]:
         return {
             "status": "not_ready",
@@ -136,7 +198,13 @@ async def _generate_posttrained(prompt: str, max_tokens: int, temperature: float
     key = f"posttrained:{cfg['model_path']}"
     renderer = _get_renderer()
     client = _get_client(key, model_path=cfg["model_path"])
-    msgs = _build_messages(prompt)
+    if cfg.get("system_prompt"):
+        msgs = [
+            {"role": "system", "content": cfg["system_prompt"]},
+            {"role": "user", "content": prompt.strip()},
+        ]
+    else:
+        msgs = [{"role": "user", "content": prompt.strip()}]
     outs = await sample_batch_async(
         client,
         renderer,
@@ -163,11 +231,22 @@ class GenerateRequest(BaseModel):
     prompt: str
     max_tokens: int = 2400
     temperature: float = 0.7
+    checkpoint: str | None = None
 
 
 @app.get("/api/status")
 def get_status() -> dict[str, Any]:
     pt = _get_posttrained_config()
+    options = [
+        {
+            "id": cid,
+            "label": entry["label"],
+            "subtitle": entry["subtitle"],
+            "model": _resolve_catalog_path(entry),
+            "effort": entry["effort"],
+        }
+        for cid, entry in POSTTRAINED_CATALOG.items()
+    ]
     return {
         "instruct": {
             "ready": bool(os.getenv("TINKER_API_KEY")),
@@ -176,10 +255,12 @@ def get_status() -> dict[str, Any]:
             "subtitle": "Inkling-2-Mini (Base Instruct)",
         },
         "posttrained": {
+            "id": pt["id"],
             "ready": pt["ready"],
             "model": pt["model_path"],
             "label": pt["label"],
-            "subtitle": "Inkling-2-Mini (Post-Trained)" if pt["ready"] else "Not ready yet",
+            "subtitle": pt.get("subtitle", "Inkling-2-Mini (Post-Trained)") if pt["ready"] else "Not ready yet",
+            "options": options,
         },
         "training_metrics_url": TRAINING_METRICS_URL,
     }
@@ -682,7 +763,9 @@ async def generate_single(target: str, req: GenerateRequest) -> dict[str, Any]:
         if target == "instruct":
             return await _generate_instruct(prompt, max_tokens=max_tokens, temperature=temperature)
         if target == "posttrained":
-            return await _generate_posttrained(prompt, max_tokens=max_tokens, temperature=temperature)
+            return await _generate_posttrained(
+                prompt, max_tokens=max_tokens, temperature=temperature, checkpoint=req.checkpoint
+            )
     except Exception as exc:
         raise HTTPException(status_code=502, detail=f"Generation failed: {exc}") from exc
 
@@ -701,7 +784,9 @@ async def generate(req: GenerateRequest) -> dict[str, Any]:
     try:
         instruct_res, posttrained_res = await asyncio.gather(
             _generate_instruct(prompt, max_tokens=max_tokens, temperature=temperature),
-            _generate_posttrained(prompt, max_tokens=max_tokens, temperature=temperature),
+            _generate_posttrained(
+                prompt, max_tokens=max_tokens, temperature=temperature, checkpoint=req.checkpoint
+            ),
         )
     except Exception as exc:
         raise HTTPException(status_code=502, detail=f"Generation failed: {exc}") from exc

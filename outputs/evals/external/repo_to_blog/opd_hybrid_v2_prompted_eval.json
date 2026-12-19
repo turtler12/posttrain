@@ -1,0 +1,180 @@
+{
+  "summary": {
+    "n": 2,
+    "avg_words": 1355.5,
+    "avg_length_ratio": 0.881,
+    "in_length_band_rate": 0.5,
+    "avg_slop_per_1k": 1.26,
+    "avg_bold_colon_bullets": 0.0,
+    "avg_burstiness": 0.55,
+    "avg_distinct_3": 0.95,
+    "avg_metric_recall": 1.0,
+    "avg_novel_metrics": 0.0,
+    "python_valid_rate": null,
+    "corpus_distinct_3": 0.947,
+    "repeated_opening_trigrams": 0,
+    "rubric_pass_rate": 1.0,
+    "editorial_score_5pt": 4.4,
+    "dim_voice_authenticity": 4.0,
+    "dim_technical_depth": 5.0,
+    "dim_narrative_flow": 4.0,
+    "dim_brief_faithfulness": 5.0,
+    "dim_publishability": 4.0
+  },
+  "per_item": [
+    {
+      "id": "repo_kv_personal",
+      "source": null,
+      "deterministic": {
+        "slop_phrase_hits": 0,
+        "slop_breakdown": {},
+        "bold_colon_bullets": 0,
+        "total_bullets": 0,
+        "em_dashes_per_1k": 8.14,
+        "has_generic_conclusion": false,
+        "slop_per_1k": 1.03,
+        "word_count": 1106,
+        "prose_word_count": 1106,
+        "num_headings": 6,
+        "num_paragraphs": 18,
+        "mean_sentence_len": 16.4,
+        "sentence_len_burstiness": 0.534,
+        "distinct_2": 0.845,
+        "distinct_3": 0.962,
+        "code_blocks": 0,
+        "python_blocks": 0,
+        "python_valid_rate": null,
+        "json_blocks": 0,
+        "json_valid_rate": null,
+        "brief_metric_count": 25,
+        "brief_metric_recall": 1.0,
+        "brief_term_count": 8,
+        "brief_term_recall": 0.125,
+        "novel_metric_count": 0,
+        "target_word_count": 1600,
+        "length_ratio": 0.691,
+        "in_length_band": false
+      },
+      "rubric": {
+        "rubric_pass_rate": 1.0,
+        "editorial_score": 4.4,
+        "dimensions": {
+          "voice_authenticity": 4,
+          "technical_depth": 5,
+          "narrative_flow": 4,
+          "brief_faithfulness": 5,
+          "publishability": 4
+        },
+        "rubric_details": [
+          {
+            "id": "c1",
+            "pass": 1,
+            "reason": "Cites all three verified success frontiers with exact numbers, including Ultravox 8B->1B, Ultravox 70B->8B, and Qwen3-8B->32B held-out TTFT."
+          },
+          {
+            "id": "c2",
+            "pass": 1,
+            "reason": "Explains the k=4 FP32 numerical blow-up with concrete failure stats and correctly distinguishes FP64 ridge plus higher lambda as a stability fix that does not resolve the 0.61 top-1 generation bottleneck."
+          },
+          {
+            "id": "c3",
+            "pass": 1,
+            "reason": "Covers both the causal K/V diagnostic and the hidden-anchor cosine paradox with the key quantitative details."
+          },
+          {
+            "id": "c4",
+            "pass": 1,
+            "reason": "Clearly separates DFlash and speculative decoding as non-transfer controls and explicitly states that Qwen3-8B->32B native-equivalent end-to-end speedup remains unsolved."
+          },
+          {
+            "id": "c5",
+            "pass": 1,
+            "reason": "No obvious hallucinated benchmarks, files, or claims beyond the supplied brief."
+          },
+          {
+            "id": "c6",
+            "pass": 1,
+            "reason": "Voice is mostly authentic and grounded, with concrete hard-won lessons rather than generic AI filler or memo-style sludge."
+          }
+        ]
+      }
+    },
+    {
+      "id": "repo_modded_nanogpt",
+      "source": null,
+      "deterministic": {
+        "slop_phrase_hits": 0,
+        "slop_breakdown": {},
+        "bold_colon_bullets": 0,
+        "total_bullets": 7,
+        "em_dashes_per_1k": 9.97,
+        "has_generic_conclusion": false,
+        "slop_per_1k": 1.49,
+        "word_count": 1605,
+        "prose_word_count": 1605,
+        "num_headings": 6,
+        "num_paragraphs": 15,
+        "mean_sentence_len": 23.3,
+        "sentence_len_burstiness": 0.566,
+        "distinct_2": 0.762,
+        "distinct_3": 0.939,
+        "code_blocks": 0,
+        "python_blocks": 0,
+        "python_valid_rate": null,
+        "json_blocks": 0,
+        "json_valid_rate": null,
+        "brief_metric_count": 0,
+        "brief_metric_recall": null,
+        "brief_term_count": 63,
+        "brief_term_recall": 0.857,
+        "novel_metric_count": 0,
+        "target_word_count": 1500,
+        "length_ratio": 1.07,
+        "in_length_band": true
+      },
+      "rubric": {
+        "rubric_pass_rate": 1.0,
+        "editorial_score": 4.4,
+        "dimensions": {
+          "voice_authenticity": 4,
+          "technical_depth": 5,
+          "narrative_flow": 4,
+          "brief_faithfulness": 5,
+          "publishability": 4
+        },
+        "rubric_details": [
+          {
+            "id": "c1",
+            "pass": 1,
+            "reason": "Correctly names and explains `train_gpt_mappings_with_svd.py`, `test_overshooting.py`, `train_gpt_with_xclips.py`, and `optimizer_compare_depth_dim.py` with their experimental roles."
+          },
+          {
+            "id": "c2",
+            "pass": 1,
+            "reason": "States multiple exact map forms correctly, including affine `f_i(x)=(1-i)x+i`, y-clip `f_c(x)=min(1,x/c)`, and the overshoot knot points versus `min(1,x/0.07)`."
+          },
+          {
+            "id": "c3",
+            "pass": 1,
+            "reason": "Clearly explains exact SVD as a scientific oracle isolating spectral-shape effects from Newton-Schulz approximation artifacts, and contrasts this with Triton kernels needed for production throughput."
+          },
+          {
+            "id": "c4",
+            "pass": 1,
+            "reason": "Explains `MAP_NORMALIZE=1` with `x=s/s_max`, Yes-SN vs No-SN, and describes the `NS_EQNS` Chebyshev/x-clipping sweep parameters and purpose."
+          },
+          {
+            "id": "c5",
+            "pass": 1,
+            "reason": "Does not fabricate any validation-loss, perplexity, or speedup numbers and explicitly notes that such results are not in the brief."
+          },
+          {
+            "id": "c6",
+            "pass": 1,
+            "reason": "Voice is concrete and researcher-like, with minimal AI-cliche phrasing and a strong focus on experimental design and mechanism."
+          }
+        ]
+      }
+    }
+  ]
+}

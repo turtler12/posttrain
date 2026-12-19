@@ -994,6 +994,30 @@
       margin-right: 6px;
     }
 
+    .grpo-chart-block {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .grpo-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 14px;
+      margin: 4px 0 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--fg);
+    }
+
+    .grpo-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
     /* Live Demo — Architecture + LoRA Diagram & Right-Side Section Index */
     .demo-overview-grid {
       display: grid;
@@ -1491,9 +1515,10 @@
           <!-- Right: Post-Trained Model -->
           <article class="panel-card" id="posttrainedCard">
             <div class="panel-head">
-              <h2 class="panel-title" id="posttrainedTitle">Post-Trained Model</h2>
+              <h2 class="panel-title" id="posttrainedTitle">Post-Trained · OPD v3</h2>
               <div class="panel-chips">
-                <span class="chip chip-gold" id="posttrainedStatusChip">Not ready yet</span>
+                <select id="posttrainedModelSelect" aria-label="Select post-trained checkpoint" style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;padding:2px 6px;border:1px solid #d9d5cc;background:#faf9f5;color:#1a1a1a;border-radius:3px;cursor:pointer;"></select>
+                <span class="chip chip-green" id="posttrainedStatusChip">API ready</span>
                 <span class="chip" id="posttrainedMetricChip" hidden></span>
               </div>
             </div>
@@ -1527,13 +1552,10 @@
           </div>
 
           <div>
-            <svg class="plot-svg" viewBox="0 0 640 344" role="img" aria-label="Thinking Machines Inkling-2-Mini Looped MoE Architecture with per-layer LoRA">
+            <svg class="plot-svg" style="max-width: 480px;" viewBox="0 0 390 344" role="img" aria-label="Thinking Machines Inkling-2-Mini Looped MoE Architecture with per-layer LoRA">
               <defs>
                 <marker id="archArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                   <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1a1a1a" />
-                </marker>
-                <marker id="archArrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#185733" />
                 </marker>
                 <marker id="archArrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                   <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a66c16" />
@@ -1541,14 +1563,14 @@
               </defs>
 
               <!-- Compact Legend -->
-              <rect x="46" y="8" width="10" height="10" fill="#f4f2ec" stroke="#1a1a1a" stroke-width="1" />
-              <text x="61" y="16.5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" fill="#44403c">Frozen base (W₀)</text>
+              <rect x="16" y="8" width="10" height="10" fill="#f4f2ec" stroke="#1a1a1a" stroke-width="1" />
+              <text x="30" y="16.5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" fill="#44403c">Frozen W₀</text>
 
-              <rect x="182" y="8" width="10" height="10" fill="#e8f0ea" stroke="#185733" stroke-width="1.1" />
-              <text x="197" y="16.5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" fill="#114025">Trainable LoRA (per layer)</text>
+              <rect x="108" y="8" width="10" height="10" fill="#e8f0ea" stroke="#185733" stroke-width="1.1" />
+              <text x="122" y="16.5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" fill="#114025">Trainable LoRA (r=32)</text>
 
-              <rect x="378" y="8" width="10" height="10" fill="#f5f0e0" stroke="#c19233" stroke-width="1.1" />
-              <text x="393" y="16.5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" fill="#6b450b">Shared-weight 3× loop</text>
+              <rect x="272" y="8" width="10" height="10" fill="#f5f0e0" stroke="#c19233" stroke-width="1.1" />
+              <text x="286" y="16.5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" fill="#6b450b">3× shared loop</text>
 
               <!-- ==================== CORE MODEL: INKLING-2-MINI ==================== -->
               <!-- Output -->
@@ -1608,42 +1630,6 @@
               <line x1="205" y1="308" x2="205" y2="295" stroke="#1a1a1a" stroke-width="1.2" marker-end="url(#archArrow)" />
               <rect x="108" y="308" width="194" height="24" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.15" />
               <text x="205" y="323.5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" fill="#1a1a1a">Embeddings · Prompt Tokens</text>
-
-              <!-- ==================== ZOOM CALLOUT TO COMPACT LoRA ==================== -->
-              <line x1="356" y1="184" x2="420" y2="108" stroke="#185733" stroke-width="1" stroke-dasharray="3,2.5" opacity="0.65" />
-              <line x1="356" y1="204" x2="420" y2="282" stroke="#185733" stroke-width="1" stroke-dasharray="3,2.5" opacity="0.65" />
-
-              <!-- ==================== COMPACT LoRA INSET ==================== -->
-              <rect x="420" y="108" width="204" height="174" fill="#ffffff" stroke="#185733" stroke-width="1.3" />
-              <text x="430" y="125" font-family="Cormorant Garamond, Georgia, serif" font-size="13.5" font-weight="700" fill="#185733">LoRA Adapter</text>
-              <text x="614" y="125" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" font-weight="500" fill="#185733">r = 32</text>
-
-              <!-- Output formula -->
-              <text x="522" y="143" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" fill="#6b450b">h = W₀x + BₗAₗx</text>
-
-              <!-- Merge + -->
-              <circle cx="522" cy="161" r="9" fill="#f5f0e0" stroke="#c19233" stroke-width="1.2" />
-              <text x="522" y="165" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700" fill="#6b450b">+</text>
-
-              <!-- Frozen W0 branch -->
-              <polyline points="522,250 522,243 472,243 472,235" fill="none" stroke="#1a1a1a" stroke-width="1.1" marker-end="url(#archArrow)" />
-              <rect x="440" y="182" width="64" height="50" fill="#f4f2ec" stroke="#1a1a1a" stroke-width="1.1" />
-              <text x="472" y="204" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="500" fill="#1a1a1a">W₀</text>
-              <text x="472" y="219" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" fill="#6b6860">frozen</text>
-              <polyline points="472,182 472,161 510,161" fill="none" stroke="#1a1a1a" stroke-width="1.1" marker-end="url(#archArrow)" />
-
-              <!-- Trainable A_l -> B_l branch -->
-              <polyline points="522,243 572,243 572,235" fill="none" stroke="#185733" stroke-width="1.2" marker-end="url(#archArrowGreen)" />
-              <rect x="542" y="213" width="60" height="19" fill="#e8f0ea" stroke="#185733" stroke-width="1.15" />
-              <text x="572" y="226" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="500" fill="#114025">Aₗ</text>
-              <line x1="572" y1="213" x2="572" y2="204" stroke="#185733" stroke-width="1.2" marker-end="url(#archArrowGreen)" />
-              <rect x="542" y="182" width="60" height="19" fill="#e8f0ea" stroke="#185733" stroke-width="1.15" />
-              <text x="572" y="195" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="500" fill="#114025">Bₗ</text>
-              <polyline points="572,182 572,161 534,161" fill="none" stroke="#185733" stroke-width="1.2" marker-end="url(#archArrowGreen)" />
-
-              <!-- Input x + per-layer note -->
-              <text x="522" y="260" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="500" fill="#1a1a1a">x</text>
-              <text x="522" y="274" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" fill="#6b6860">separate (Aₗ, Bₗ) per layer</text>
             </svg>
           </div>
         </div>
@@ -1865,10 +1851,6 @@
               </div>
             </div>
           </div>
-
-          <ul class="recipe-points">
-            <li><span class="problem-tag">Problem</span><strong>No thinking</strong> — human blog targets have no reasoning trace, so SFT trained at <code>effort=0.0</code>, breaking internal planning and hurting benchmark quality even as NLL dropped.</li>
-          </ul>
         </div>
 
         <!-- ========== INDENTED BRANCHES: DPO & HYBRID OPD ========== -->
@@ -1938,7 +1920,7 @@
             </div>
 
             <ul class="recipe-points">
-              <li><span class="problem-tag">Problem</span>Off-policy DPO over-compressed outputs to eliminate slop (<code>0.78/1k</code>), causing factual drop-off (<code>74%</code> metric recall) and collapsing win rate to <code>10.0%</code>.</li>
+              <li><span class="problem-tag">Problem</span>overcompressed outputs bc i didnt want slop</li>
             </ul>
           </div>
 
@@ -2077,73 +2059,91 @@
       <div class="cues-paper" id="grpoPipelineCard">
         <div class="fig-header">
           <div>
-            <h1 class="fig-title" style="font-size: 19px;">Training Pipeline: SFT → GRPO Run 1 → GRPO Run 2</h1>
+            <h1 class="fig-title" style="font-size: 19px;">Training Pipeline: Warm-Up (SFT / OPD) → GRPO Run 1 → Run 2 → Run 3</h1>
             <div class="fig-subtitle">LoRA (rank=32, MLP + attn + unembed) on Inkling-2-Mini</div>
           </div>
           <div class="fig-controls" style="gap: 6px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px;">
-            <span class="chip chip-gold">1. SFT</span>
+            <span class="chip chip-gold">1. SFT / OPD</span>
             <span style="color:#78716c;">→</span>
             <span class="chip chip-violet">2. GRPO Run 1</span>
             <span style="color:#78716c;">→</span>
-            <span class="chip chip-green">3. GRPO Run 2</span>
+            <span class="chip chip-green">3. GRPO Run 2 &amp; 3</span>
           </div>
         </div>
 
-        <div class="panel-grid" style="margin-top: 14px; grid-template-columns: minmax(260px, 0.85fr) minmax(360px, 1.45fr); align-items: start;">
-          <article class="panel-card">
-            <div class="panel-head">
-              <h3 class="panel-title">1. SFT Loss vs. Step (↓)</h3>
-              <div class="panel-chips">
-                <span class="chip chip-gold" id="chip-grpo-sft-val">Val —</span>
-                <span class="chip chip-violet" id="chip-grpo-sft-tr">Train —</span>
+        <div class="panel-grid" style="margin-top: 16px; gap: 28px; grid-template-columns: minmax(280px, 0.92fr) minmax(360px, 1.38fr); align-items: start;">
+          <div style="display:flex; flex-direction:column; gap: 24px; min-width: 0;">
+            <div class="grpo-chart-block">
+              <div class="panel-head">
+                <h3 class="panel-title">1a. SFT Loss vs. Step (↓)</h3>
+                <div class="panel-chips">
+                  <span class="chip chip-gold" id="chip-grpo-sft-val">Val —</span>
+                  <span class="chip chip-violet" id="chip-grpo-sft-tr">Train —</span>
+                </div>
+              </div>
+              <div>
+                <svg id="svg-grpo-sft-loss" class="plot-svg" viewBox="0 0 440 155" style="max-height: 155px;" role="img" aria-label="SFT Loss Curve"></svg>
+              </div>
+              <div class="panel-foot">
+                <span id="tip-grpo-sft">Amber = Val NLL · Violet = Train NLL</span>
               </div>
             </div>
-            <div class="plot-frame cues-dots" style="padding: 4px;">
-              <svg id="svg-grpo-sft-loss" class="plot-svg" viewBox="0 0 440 155" style="max-height: 155px;" role="img" aria-label="SFT Loss Curve"></svg>
-            </div>
-            <div class="panel-foot">
-              <span id="tip-grpo-sft">Amber = Val NLL · Violet = Train NLL</span>
-            </div>
-          </article>
 
-          <article class="panel-card" style="display:flex; flex-direction:column; gap:10px;">
+            <div class="grpo-chart-block">
+              <div class="panel-head">
+                <h3 class="panel-title">1b. OPD Warm-Up Loss (Rev-KL ↓)</h3>
+                <div class="panel-chips">
+                  <span class="chip chip-violet" id="chip-grpo-opd-kl">KL —</span>
+                  <span class="chip chip-green" id="chip-grpo-opd-status">—</span>
+                </div>
+              </div>
+              <div>
+                <svg id="svg-grpo-opd-loss" class="plot-svg" viewBox="0 0 440 165" style="max-height: 165px;" role="img" aria-label="OPD Warm-Up Reverse-KL Loss Curve"></svg>
+              </div>
+              <div class="panel-foot">
+                <span id="tip-grpo-opd">Hover any step · abstract_opd_v1 · green = saved ckpts (s6, s12)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grpo-chart-block" style="gap: 10px;">
             <div class="panel-head">
-              <h3 class="panel-title">2. GRPO Run 1 — Policy, Variables, Advantage &amp; Loss</h3>
+              <h3 class="panel-title">2. GRPO — Policy, Variables, Advantage &amp; Loss</h3>
               <span class="chip chip-violet">G=6 · bs=4</span>
             </div>
-            <div style="font-size: 12.5px; line-height: 1.55; color: #292524; padding: 0 2px;">
-              <div style="margin-bottom: 10px;">
+            <div style="font-size: 12.5px; line-height: 1.55; color: #292524;">
+              <div style="margin-bottom: 12px;">
                 <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: #78716c; font-weight: 600;">Policy &amp; Gated Reward</div>
-                <div style="font-family: 'Georgia', 'Times New Roman', serif; font-size: 13.5px; background: #faf8f4; border: 1px solid #e5e2d9; border-left: 3px solid #6d4c9f; border-radius: 6px; padding: 9px 12px; margin-top: 4px; overflow-x: auto; white-space: nowrap;">
+                <div style="font-family: 'Georgia', 'Times New Roman', serif; font-size: 13.5px; padding: 6px 0; margin-top: 2px; overflow-x: auto; white-space: nowrap;">
                   <i>R</i><sub>total</sub> = <i>g</i><sub>faith</sub> · <span style="font-size:15px;">(</span> 0.55 · <i>R</i><sub>h2h</sub> + 0.25 · <span style="display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; font-size:11.5px; line-height:1.15; margin:0 2px;"><span style="border-bottom:1px solid #292524; padding:0 3px;">min(<i>p</i><sub>real</sub>, 0.78)</span><span>0.78</span></span> + 0.20 · <i>R</i><sub>density</sub> <span style="font-size:15px;">)</span> − <i>P</i><sub>hall</sub> − <i>P</i><sub>fmt</sub> − <i>P</i><sub>slop</sub>
                 </div>
               </div>
-              <ul style="margin: 0 0 10px 16px; padding: 0; font-size: 12px; display:flex; flex-direction:column; gap:3px;">
+              <ul style="margin: 0 0 12px 16px; padding: 0; font-size: 12px; display:flex; flex-direction:column; gap:4px;">
                 <li><strong><i>g</i><sub>faith</sub></strong> (<code>faith_gate</code>): Multiplicative faithfulness gate — zeros out the win bonus on unsupported/fabricated claims.</li>
                 <li><strong><i>R</i><sub>h2h</sub></strong>: Privileged-info head-to-head win score vs. cached Frontier (<code>claude-sonnet-5-5</code>), judged by <code>gpt-4.1-mini</code> (randomized A/B).</li>
                 <li><strong><i>p</i><sub>real</sub></strong>: Format-normalized real-vs-LLM probability from <code>R_disc_v1</code>, clipped at <code>0.78</code> to prevent classifier-bait drift.</li>
                 <li><strong><i>R</i><sub>density</sub></strong>: Deterministic information density &amp; atomic key-result recall score.</li>
                 <li><strong><i>P</i><sub>hall</sub>, <i>P</i><sub>fmt</sub>, <i>P</i><sub>slop</sub></strong>: Additive penalties for hallucinated numbers, format violations, and LLM-slop markers.</li>
               </ul>
-              <div style="margin-bottom: 10px;">
+              <div style="margin-bottom: 12px;">
                 <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: #78716c; font-weight: 600;">Advantage (Group-Relative + Per-Token KL)</div>
-                <div style="font-family: 'Georgia', 'Times New Roman', serif; font-size: 13.5px; background: #faf8f4; border: 1px solid #e5e2d9; border-left: 3px solid #185733; border-radius: 6px; padding: 9px 12px; margin-top: 4px; overflow-x: auto; white-space: nowrap;">
+                <div style="font-family: 'Georgia', 'Times New Roman', serif; font-size: 13.5px; padding: 6px 0; margin-top: 2px; overflow-x: auto; white-space: nowrap;">
                   <i>A</i><sub><i>t</i></sub> = clip<span style="font-size:15px;">(</span> <span style="display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; font-size:11.5px; line-height:1.15; margin:0 2px;"><span style="border-bottom:1px solid #292524; padding:0 4px;"><i>R</i><sub>total</sub> − <i>μ</i><sub>group</sub></span><span><i>σ</i><sub>group</sub> + 10<sup>−6</sup></span></span> − <i>β</i> · log <span style="display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; font-size:11.5px; line-height:1.15; margin:0 2px;"><span style="border-bottom:1px solid #292524; padding:0 3px;"><i>π</i><sub><i>θ</i></sub>(<i>y</i><sub><i>t</i></sub> | <i>x</i>, <i>y</i><sub>&lt;<i>t</i></sub>)</span><span><i>π</i><sub>ref</sub>(<i>y</i><sub><i>t</i></sub> | <i>x</i>, <i>y</i><sub>&lt;<i>t</i></sub>)</span></span> , &nbsp;−4, &nbsp;4 <span style="font-size:15px;">)</span>
                 </div>
               </div>
               <div>
                 <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: #78716c; font-weight: 600;">Loss (Importance Sampling Policy Gradient)</div>
-                <div style="font-family: 'Georgia', 'Times New Roman', serif; font-size: 13.5px; background: #faf8f4; border: 1px solid #e5e2d9; border-left: 3px solid #9a6b16; border-radius: 6px; padding: 8px 12px; margin-top: 4px; overflow-x: auto; white-space: nowrap;">
+                <div style="font-family: 'Georgia', 'Times New Roman', serif; font-size: 13.5px; padding: 6px 0; margin-top: 2px; overflow-x: auto; white-space: nowrap;">
                   <span style="font-style:italic;">L</span>(<i>θ</i>) = − <b>E</b><sub><i>t</i></sub> <span style="font-size:15px;">[</span> <span style="display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; font-size:11.5px; line-height:1.15; margin:0 3px;"><span style="border-bottom:1px solid #292524; padding:0 3px;"><i>π</i><sub><i>θ</i></sub>(<i>y</i><sub><i>t</i></sub> | <i>x</i>, <i>y</i><sub>&lt;<i>t</i></sub>)</span><span><i>π</i><sub>old</sub>(<i>y</i><sub><i>t</i></sub> | <i>x</i>, <i>y</i><sub>&lt;<i>t</i></sub>)</span></span> · <i>A</i><sub><i>t</i></sub> <span style="font-size:15px;">]</span> &nbsp;&nbsp;<span style="font-family:'JetBrains Mono', ui-monospace, monospace; font-size:11px; color:#57534e;">(Adam, LR 4e-5 → 8e-6)</span>
                 </div>
               </div>
             </div>
-          </article>
+          </div>
         </div>
 
         <div class="fig-caption-bar" style="margin-top: 12px;">
           <p class="fig-caption">
-            <strong>3. GRPO Run 2:</strong> Co-evolves <code>R_disc_v2</code> with Run 1 rollouts as negatives, upweights hard-mined prompts (2.5×), and trains against a 70% Frontier / 30% Run 1 self-play opponent mix.
+            <strong>3. GRPO Run 2 &amp; Run 3:</strong> Run 2 co-evolves <code>R_disc_v2</code> with Run 1 rollouts as negatives, upweights hard-mined prompts (2.5×), and uses a 70% Frontier / 30% self-play mix. Run 3 (Iter 2) replaces SFT with the 12-step <code>abstract_opd_v1</code> OPD warm-up before hardened GRPO.
           </p>
         </div>
       </div>
@@ -2160,8 +2160,8 @@
           </div>
         </div>
 
-        <div class="panel-grid" style="margin-top: 14px;">
-          <article class="panel-card">
+        <div class="panel-grid" style="margin-top: 16px; gap: 26px;">
+          <div class="grpo-chart-block">
             <div class="panel-head">
               <h2 class="panel-title">GRPO Reward &amp; Head-to-Head vs. Frontier (↑)</h2>
               <div class="panel-chips">
@@ -2169,15 +2169,29 @@
                 <span class="chip chip-violet" id="chip-grpo-h2h">H2H —</span>
               </div>
             </div>
-            <div class="plot-frame cues-dots">
+            <div class="grpo-legend" aria-label="GRPO Reward legend">
+              <span class="grpo-legend-item">
+                <svg width="20" height="10" aria-hidden="true"><line x1="0" y1="5" x2="20" y2="5" stroke="#185733" stroke-width="2.2"/><circle cx="10" cy="5" r="2.8" fill="#ffffff" stroke="#185733" stroke-width="1.5"/></svg>
+                <span>Total Reward</span>
+              </span>
+              <span class="grpo-legend-item">
+                <svg width="20" height="10" aria-hidden="true"><line x1="0" y1="5" x2="20" y2="5" stroke="#6d4c9f" stroke-width="1.8"/><circle cx="10" cy="5" r="2.8" fill="#ffffff" stroke="#6d4c9f" stroke-width="1.5"/></svg>
+                <span>H2H Win Rate vs. Frontier</span>
+              </span>
+              <span class="grpo-legend-item">
+                <svg width="20" height="10" aria-hidden="true"><line x1="0" y1="5" x2="20" y2="5" stroke="#9a6b16" stroke-width="1.6" stroke-dasharray="3,2"/><circle cx="10" cy="5" r="2.8" fill="#ffffff" stroke="#9a6b16" stroke-width="1.5"/></svg>
+                <span>Real-Likeness (R_disc)</span>
+              </span>
+            </div>
+            <div>
               <svg id="svg-grpo-reward" class="plot-svg" viewBox="0 0 440 220" role="img" aria-label="GRPO Reward Curve"></svg>
             </div>
             <div class="panel-foot">
-              <span id="tip-grpo-rew">Hover any step · Green = Total Reward, Violet = H2H Win Rate vs Frontier, Amber = Real-Likeness (R_disc)</span>
+              <span id="tip-grpo-rew">Hover any step for exact metrics</span>
             </div>
-          </article>
+          </div>
 
-          <article class="panel-card">
+          <div class="grpo-chart-block">
             <div class="panel-head">
               <h2 class="panel-title">Faithfulness Gate &amp; Anti-Slop Discriminator (↑)</h2>
               <div class="panel-chips">
@@ -2185,13 +2199,27 @@
                 <span class="chip chip-gold" id="chip-grpo-disc">Real-P —</span>
               </div>
             </div>
-            <div class="plot-frame cues-dots">
+            <div class="grpo-legend" aria-label="Faithfulness and Discriminator legend">
+              <span class="grpo-legend-item">
+                <svg width="20" height="10" aria-hidden="true"><line x1="0" y1="5" x2="20" y2="5" stroke="#185733" stroke-width="2.2"/><circle cx="10" cy="5" r="2.8" fill="#ffffff" stroke="#185733" stroke-width="1.5"/></svg>
+                <span>Faithfulness Gate Pass Rate</span>
+              </span>
+              <span class="grpo-legend-item">
+                <svg width="20" height="10" aria-hidden="true"><line x1="0" y1="5" x2="20" y2="5" stroke="#9a6b16" stroke-width="1.9"/><circle cx="10" cy="5" r="2.8" fill="#ffffff" stroke="#9a6b16" stroke-width="1.5"/></svg>
+                <span>R_disc P(Real)</span>
+              </span>
+              <span class="grpo-legend-item">
+                <svg width="20" height="10" aria-hidden="true"><line x1="0" y1="5" x2="20" y2="5" stroke="#6d4c9f" stroke-width="1.6" stroke-dasharray="3,2"/><circle cx="10" cy="5" r="2.8" fill="#ffffff" stroke="#6d4c9f" stroke-width="1.5"/></svg>
+                <span>Avg Words / 250</span>
+              </span>
+            </div>
+            <div>
               <svg id="svg-grpo-guard" class="plot-svg" viewBox="0 0 440 220" role="img" aria-label="GRPO Faithfulness and Discriminator Curve"></svg>
             </div>
             <div class="panel-foot">
-              <span id="tip-grpo-guard">Hover any step · Green = Faithfulness Gate Pass Rate, Amber = R_disc P(Real), Dotted = Avg Words / 250</span>
+              <span id="tip-grpo-guard">Hover any step for exact metrics</span>
             </div>
-          </article>
+          </div>
         </div>
 
         <div class="fig-caption-bar">
@@ -2432,10 +2460,14 @@
       demoState[side].raw = false;
 
       try {
+        const ckptSel = document.getElementById('posttrainedModelSelect');
+        const payload = side === 'posttrained' && ckptSel && ckptSel.value
+          ? { prompt, checkpoint: ckptSel.value }
+          : { prompt };
         const res = await fetch(`/api/generate/${side}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ prompt }),
+          body: JSON.stringify(payload),
         });
         const data = await res.json().catch(() => ({}));
         stopDemoTimer(side);
@@ -2546,7 +2578,26 @@
             setChip('topPosttrainedChip', 'green', 'Post-Trained · API live');
             setChip('posttrainedStatusChip', 'green', 'API ready');
             document.getElementById('posttrainedTitle').textContent = data.posttrained.label || 'Post-Trained Model';
-            document.getElementById('posttrainedFootText').textContent = data.posttrained.model || 'Connected checkpoint';
+            document.getElementById('posttrainedFootText').textContent = data.posttrained.subtitle || data.posttrained.model || 'Connected checkpoint';
+            const sel = document.getElementById('posttrainedModelSelect');
+            if (sel && Array.isArray(data.posttrained.options) && sel.options.length === 0) {
+              for (const opt of data.posttrained.options) {
+                const el = document.createElement('option');
+                el.value = opt.id;
+                el.textContent = opt.label.replace(/^Post-Trained · /, '');
+                el.dataset.label = opt.label;
+                el.dataset.subtitle = opt.subtitle;
+                if (opt.id === data.posttrained.id) el.selected = true;
+                sel.appendChild(el);
+              }
+              sel.addEventListener('change', () => {
+                const chosen = sel.options[sel.selectedIndex];
+                if (chosen) {
+                  document.getElementById('posttrainedTitle').textContent = chosen.dataset.label || 'Post-Trained Model';
+                  document.getElementById('posttrainedFootText').textContent = chosen.dataset.subtitle || '';
+                }
+              });
+            }
             const body = document.getElementById('posttrainedBody');
             body.className = 'output-viewport cues-dots is-placeholder';
             body.innerHTML = `
@@ -3072,8 +3123,9 @@
     const DEFAULT_VISIBLE_BENCH_SERIES = new Set([
       'base_inkling_2_mini',
       'sft_v1_ep3',
-      'opd_v1_prompted',
+      'opd_hybrid_v2',
       'opd_hybrid_v2_prompted',
+      'opd_comm_v3',
       'abstract_opd_v1',
       'grpo_r3',
     ]);
@@ -3784,6 +3836,78 @@
         sftSvg.innerHTML = parts.join('');
         const defSftTip = document.getElementById('tip-grpo-sft').textContent;
         bindPlotHover(sftSvg, 'tip-grpo-sft', () => defSftTip);
+      }
+
+      // Render OPD Warm-Up Reverse-KL Loss graph (abstract_opd_v1)
+      const opdSvg = document.getElementById('svg-grpo-opd-loss');
+      if (opdSvg) {
+        const opd = data.opd_warm || {};
+        const hist = Array.isArray(opd.history) ? opd.history : [];
+        const ckptSteps = new Set((opd.checkpoints || []).map((c) => Number(c.step)));
+        const W = 440, H = 165, pad = { l: 46, r: 14, t: 12, b: 34 };
+        const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+        const maxStep = Math.max(2, Number(opd.total_steps) || hist.length || 12);
+        const vals = hist.map((p) => p.reverse_kl).filter((v) => typeof v === 'number');
+        const yMin = vals.length ? Math.max(0, Math.floor((Math.min(...vals) - 0.015) * 50) / 50) : 0.04;
+        const yMax = vals.length ? Math.ceil((Math.max(...vals) + 0.015) * 50) / 50 : 0.20;
+        const xOf = (s) => pad.l + ((s - 1) / Math.max(1, maxStep - 1)) * pw;
+        const yOf = (v) => pad.t + ((yMax - v) / Math.max(0.001, yMax - yMin)) * ph;
+        const parts = [];
+
+        for (let i = 0; i < 4; i++) {
+          const v = yMax - (i / 3) * (yMax - yMin);
+          const y = yOf(v);
+          parts.push(`<line x1="${pad.l}" y1="${y.toFixed(1)}" x2="${W - pad.r}" y2="${y.toFixed(1)}" stroke="#d9d5cc" stroke-dasharray="2.5,2.5" stroke-width="1"/>`);
+          parts.push(`<text x="${pad.l - 6}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" fill="#44403c">${v.toFixed(2)}</text>`);
+        }
+
+        for (const cs of ckptSteps) {
+          if (cs >= 1 && cs <= maxStep) {
+            const cx = xOf(cs);
+            parts.push(`<line x1="${cx.toFixed(1)}" y1="${pad.t}" x2="${cx.toFixed(1)}" y2="${H - pad.b}" stroke="#185733" stroke-dasharray="3,3" stroke-width="1.15"/>`);
+          }
+        }
+
+        parts.push(`<line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${H - pad.b}" stroke="#1a1a1a" stroke-width="1.3"/>`);
+        parts.push(`<line x1="${pad.l}" y1="${H - pad.b}" x2="${W - pad.r}" y2="${H - pad.b}" stroke="#1a1a1a" stroke-width="1.3"/>`);
+
+        const xTicks = [...new Set([1, 4, 6, 9, maxStep])].filter((s) => s >= 1 && s <= maxStep);
+        for (const s of xTicks) {
+          const x = xOf(s);
+          parts.push(`<line x1="${x.toFixed(1)}" y1="${H - pad.b}" x2="${x.toFixed(1)}" y2="${H - pad.b + 4}" stroke="#1a1a1a" stroke-width="1.1"/>`);
+          parts.push(`<text x="${x.toFixed(1)}" y="${H - pad.b + 15}" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" fill="#44403c">s${s}</text>`);
+        }
+        parts.push(`<text x="${(pad.l + pw / 2).toFixed(1)}" y="${H - 7}" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" fill="#1a1a1a">OPD Warm-Up Step</text>`);
+
+        if (hist.length) {
+          const polyPts = hist.map((p) => `${xOf(p.step).toFixed(1)},${yOf(p.reverse_kl).toFixed(1)}`);
+          const areaPts = [
+            `${xOf(hist[0].step).toFixed(1)},${(H - pad.b).toFixed(1)}`,
+            ...polyPts,
+            `${xOf(hist[hist.length - 1].step).toFixed(1)},${(H - pad.b).toFixed(1)}`,
+          ].join(' ');
+          parts.push(`<polygon fill="#6d4c9f" fill-opacity="0.09" points="${areaPts}"/>`);
+          parts.push(`<polyline fill="none" stroke="#6d4c9f" stroke-width="2.1" points="${polyPts.join(' ')}"/>`);
+
+          for (const p of hist) {
+            const isCkpt = ckptSteps.has(Number(p.step));
+            const tip = `OPD s${p.step} · rev_kl=${p.reverse_kl.toFixed(4)} · p_real=${(p.mean_disc ?? 0).toFixed(3)} · slop=${(p.avg_slop_per_1k ?? 0).toFixed(2)}/1k · ${Math.round(p.avg_words ?? 0)}w`;
+            parts.push(
+              `<circle class="plot-hit" cx="${xOf(p.step).toFixed(1)}" cy="${yOf(p.reverse_kl).toFixed(1)}" r="${isCkpt ? '4.4' : '3.3'}" fill="${isCkpt ? '#185733' : '#ffffff'}" stroke="${isCkpt ? '#1a1a1a' : '#6d4c9f'}" stroke-width="1.6" data-tip="${escapeHtml(tip)}"/>`
+            );
+          }
+
+          const firstKl = hist[0].reverse_kl;
+          const lastKl = hist[hist.length - 1].reverse_kl;
+          document.getElementById('chip-grpo-opd-kl').textContent = `KL ${firstKl.toFixed(3)}→${lastKl.toFixed(3)}`;
+          document.getElementById('chip-grpo-opd-status').textContent = `${hist.length}/${maxStep} done`;
+        } else {
+          parts.push(`<text x="${(pad.l + pw / 2).toFixed(1)}" y="${(pad.t + ph / 2).toFixed(1)}" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="#78716c">No OPD warm-up logs found</text>`);
+        }
+
+        opdSvg.innerHTML = parts.join('');
+        const defOpdTip = document.getElementById('tip-grpo-opd').textContent;
+        bindPlotHover(opdSvg, 'tip-grpo-opd', () => defOpdTip);
       }
 
       // Render held-out temporal benchmark summary table when ready
